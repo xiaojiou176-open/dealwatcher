@@ -13,16 +13,16 @@ import pytest
 
 from playwright.async_api import Error as PlaywrightError
 
-from dealwatcherer.core.ai_analyzer import AIAnalyzer
-from dealwatcherer.core.artifacts import ArtifactManager
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.core.pipeline import MonitoringPipeline
-from dealwatcherer.infra.config import Settings
-from dealwatcherer.legacy.db_repo import DatabaseRepository
-from dealwatcherer.infra.mailer import EmailNotifier
-from dealwatcherer.infra.obs.health_check import HealthMonitor
-from dealwatcherer.stores.base_adapter import BaseStoreAdapter
-from dealwatcherer.infra.playwright_client import PlaywrightClient
+from dealwatcher.core.ai_analyzer import AIAnalyzer
+from dealwatcher.core.artifacts import ArtifactManager
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.core.pipeline import MonitoringPipeline
+from dealwatcher.infra.config import Settings
+from dealwatcher.legacy.db_repo import DatabaseRepository
+from dealwatcher.infra.mailer import EmailNotifier
+from dealwatcher.infra.obs.health_check import HealthMonitor
+from dealwatcher.stores.base_adapter import BaseStoreAdapter
+from dealwatcher.infra.playwright_client import PlaywrightClient
 
 
 class _E2EAdapter(BaseStoreAdapter):
@@ -125,7 +125,7 @@ def _site_text(locale: str, key: str) -> str:
 
 @pytest.mark.asyncio
 async def test_e2e_pipeline_artifacts_ai(tmp_path) -> None:
-    db_path = tmp_path / "dealwatcherer.db"
+    db_path = tmp_path / "dealwatcher.db"
     settings = Settings(
         DB_PATH=db_path,
         USE_LLM=False,
@@ -204,7 +204,7 @@ async def test_e2e_playwright_local_site(tmp_path, monkeypatch) -> None:
 
     server, base_url = _start_http_server(site_dir)
     try:
-        db_path = tmp_path / "dealwatcherer.db"
+        db_path = tmp_path / "dealwatcher.db"
         settings = Settings(
             DB_PATH=db_path,
             USE_LLM=False,

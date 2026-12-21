@@ -1,6 +1,6 @@
 import pytest
 
-from dealwatcherer.stores.ranch99.discovery import Ranch99Discovery
+from dealwatcher.stores.ranch99.discovery import Ranch99Discovery
 
 
 class _FakeResponse:
@@ -45,7 +45,7 @@ async def test_ranch99_discovery_aggregates_sitemaps(monkeypatch) -> None:
         """,
     ]
     monkeypatch.setattr(
-        "dealwatcherer.stores.ranch99.discovery.httpx.AsyncClient",
+        "dealwatcher.stores.ranch99.discovery.httpx.AsyncClient",
         lambda **kwargs: _FakeClient(responses),
     )
 

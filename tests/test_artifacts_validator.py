@@ -1,8 +1,8 @@
 from datetime import datetime, timezone
 
-from dealwatcherer.core.artifacts import ArtifactManager
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.core.validator import DataValidator
+from dealwatcher.core.artifacts import ArtifactManager
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.core.validator import DataValidator
 
 
 def _build_offer(price: float, title: str = "Valid Title") -> Offer:

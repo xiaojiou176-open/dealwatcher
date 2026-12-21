@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xiaojiou176-open.github.io/dealwatcherer/sitemap.xml
+Sitemap: https://xiaojiou176-open.github.io/dealwatcher/sitemap.xml

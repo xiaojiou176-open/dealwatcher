@@ -7,7 +7,7 @@
       "client": "claude-code",
       "display_name": "Claude Code",
       "recipe_path": "docs/integrations/recipes/claude-code.md",
-      "recipe_markdown": "# Dealwatcher Recipe For Claude Code\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- Claude Code wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n- Official docs: `https://docs.anthropic.com/en/docs/claude-code/mcp`\n\n## Repo-owned launch command\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio\n```\n\n## Claude Code wrapper example\n\nClaude Code's MCP docs currently describe both:\n\n- project-scoped `.mcp.json` with `mcpServers`, `command`, `args`, and `env`\n- `claude mcp add --transport stdio --scope project <name> -- <command> [args...]`\n\nWhen the config file lives at the repo root, the current Dealwatcher translation looks like:\n\n```json\n{\n  \"mcpServers\": {\n    \"dealwatcherer\": {\n      \"command\": \"uv\",\n      \"args\": [\"run\", \"python\", \"-m\", \"dealwatcherer.mcp\", \"serve\", \"--transport\", \"stdio\"],\n      \"env\": {\n        \"PYTHONPATH\": \"src\"\n      }\n    }\n  }\n}\n```\n\nThe same example lives in repo-owned form at [`../examples/claude-code.mcp.json`](../examples/claude-code.mcp.json).\n\nIf you prefer the Claude Code CLI path, the current documented command shape translates to:\n\n```bash\nclaude mcp add --transport stdio --scope project -e PYTHONPATH=src \\\n  dealwatcherer -- uv run python -m dealwatcherer.mcp serve --transport stdio\n```\n\n## Evidence basis\n\n- Official docs: <https://docs.anthropic.com/en/docs/claude-code/mcp>\n- Verified wrapper surface in those docs:\n  - `.mcp.json`\n  - `mcpServers`\n  - `command`\n  - `args`\n  - `env`\n  - `claude mcp add --transport stdio`\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. `list_watch_tasks` or `list_watch_groups`\n5. `get_recovery_inbox` or `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- write-side MCP\n- hosted auth\n- official plugin wording\n- builder-facing recommendation wording\n",
+      "recipe_markdown": "# Dealwatcher Recipe For Claude Code\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- Claude Code wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n- Official docs: `https://docs.anthropic.com/en/docs/claude-code/mcp`\n\n## Repo-owned launch command\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio\n```\n\n## Claude Code wrapper example\n\nClaude Code's MCP docs currently describe both:\n\n- project-scoped `.mcp.json` with `mcpServers`, `command`, `args`, and `env`\n- `claude mcp add --transport stdio --scope project <name> -- <command> [args...]`\n\nWhen the config file lives at the repo root, the current Dealwatcher translation looks like:\n\n```json\n{\n  \"mcpServers\": {\n    \"dealwatcher\": {\n      \"command\": \"uv\",\n      \"args\": [\"run\", \"python\", \"-m\", \"dealwatcher.mcp\", \"serve\", \"--transport\", \"stdio\"],\n      \"env\": {\n        \"PYTHONPATH\": \"src\"\n      }\n    }\n  }\n}\n```\n\nThe same example lives in repo-owned form at [`../examples/claude-code.mcp.json`](../examples/claude-code.mcp.json).\n\nIf you prefer the Claude Code CLI path, the current documented command shape translates to:\n\n```bash\nclaude mcp add --transport stdio --scope project -e PYTHONPATH=src \\\n  dealwatcher -- uv run python -m dealwatcher.mcp serve --transport stdio\n```\n\n## Evidence basis\n\n- Official docs: <https://docs.anthropic.com/en/docs/claude-code/mcp>\n- Verified wrapper surface in those docs:\n  - `.mcp.json`\n  - `mcpServers`\n  - `command`\n  - `args`\n  - `env`\n  - `claude mcp add --transport stdio`\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. `list_watch_tasks` or `list_watch_groups`\n5. `get_recovery_inbox` or `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- write-side MCP\n- hosted auth\n- official plugin wording\n- builder-facing recommendation wording\n",
       "prompt_path": "docs/integrations/prompts/claude-code-starter.md",
       "skill_path": "docs/integrations/skills/claude-code-readonly-builder-skill.md",
       "config_wrapper_status": "official_wrapper_documented",
@@ -16,9 +16,9 @@
       "wrapper_source_url": "https://docs.anthropic.com/en/docs/claude-code/mcp",
       "wrapper_example_path": "docs/integrations/examples/claude-code.mcp.json",
       "wrapper_example_language": "json",
-      "wrapper_example_content": "{\n  \"mcpServers\": {\n    \"dealwatcherer\": {\n      \"command\": \"uv\",\n      \"args\": [\"run\", \"python\", \"-m\", \"dealwatcherer.mcp\", \"serve\", \"--transport\", \"stdio\"],\n      \"env\": {\n        \"PYTHONPATH\": \"src\"\n      }\n    }\n  }\n}\n",
+      "wrapper_example_content": "{\n  \"mcpServers\": {\n    \"dealwatcher\": {\n      \"command\": \"uv\",\n      \"args\": [\"run\", \"python\", \"-m\", \"dealwatcher.mcp\", \"serve\", \"--transport\", \"stdio\"],\n      \"env\": {\n        \"PYTHONPATH\": \"src\"\n      }\n    }\n  }\n}\n",
       "recommended_transport": "stdio",
-      "launch_command": "PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio",
+      "launch_command": "PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio",
       "safe_first_flow": [
         "get_runtime_readiness",
         "get_builder_starter_pack",
@@ -41,13 +41,13 @@
       "distribution_candidate": "marketplace_submission_candidate",
       "listing_status": "not_officially_listed",
       "repo_distribution_artifacts": [
-        "plugins/dealwatcherer-builder-pack/.claude-plugin/plugin.json",
+        "plugins/dealwatcher-builder-pack/.claude-plugin/plugin.json",
         ".claude-plugin/marketplace.json",
-        "plugins/dealwatcherer-builder-pack/.mcp.json",
-        "plugins/dealwatcherer-builder-pack/skills/dealwatcherer-readonly-builder/SKILL.md"
+        "plugins/dealwatcher-builder-pack/.mcp.json",
+        "plugins/dealwatcher-builder-pack/skills/dealwatcher-readonly-builder/SKILL.md"
       ],
       "read_surfaces": {
-        "cli": "PYTHONPATH=src uv run python -m dealwatcherer builder-client-config claude-code --json",
+        "cli": "PYTHONPATH=src uv run python -m dealwatcher builder-client-config claude-code --json",
         "http": "GET /api/runtime/builder-client-config/claude-code",
         "mcp_tool": "get_builder_client_config"
       },
@@ -64,7 +64,7 @@
       "client": "codex",
       "display_name": "Codex",
       "recipe_path": "docs/integrations/recipes/codex.md",
-      "recipe_markdown": "# Dealwatcher Recipe For Codex\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- Codex wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n- Official docs: `https://developers.openai.com/codex/mcp/`\n\n## Codex wrapper example\n\nCodex now has an official MCP config surface in `~/.codex/config.toml`.\nFor Dealwatcher, the cleanest current translation is to pair that official wrapper with the repo-owned HTTP-facing transport:\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport streamable-http\n```\n\nThe current Codex config then looks like:\n\n```toml\n[mcp_servers.dealwatcherer]\nurl = \"http://127.0.0.1:8000/mcp\"\n```\n\nYou can also register the same endpoint from the CLI:\n\n```bash\ncodex mcp add dealwatcherer --url http://127.0.0.1:8000/mcp\n```\n\nThe same example lives in repo-owned form at [`../examples/codex-mcp-config.toml`](../examples/codex-mcp-config.toml).\n\n## What is actually stable here\n\nThis repo verifies the Dealwatcher side of the handoff:\n\n- the local streamable HTTP launch command above\n- the read-only MCP inventory\n- the builder starter pack contract\n- the safe-first flow\n\nCodex's own docs now document the MCP page, the config file location, and the `mcp_servers.<name>` / `codex mcp add ... --url ...` shape directly.\nThat makes the wrapper syntax itself official, while Dealwatcher still keeps the product promise read-only-first and local-first.\n\n## Evidence basis\n\n- Official docs: <https://developers.openai.com/codex/mcp>\n- Officially documented wrapper surface:\n  - `~/.codex/config.toml`\n  - `[mcp_servers.<name>]`\n- `url`\n- `codex mcp add ... --url ...`\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. one watch/group detail read\n5. `get_recovery_inbox` or `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- \"Dealwatcher runs on Codex\"\n- packaged SDK claims\n- official plugin claims\n- write-side MCP assumptions\n",
+      "recipe_markdown": "# Dealwatcher Recipe For Codex\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- Codex wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n- Official docs: `https://developers.openai.com/codex/mcp/`\n\n## Codex wrapper example\n\nCodex now has an official MCP config surface in `~/.codex/config.toml`.\nFor Dealwatcher, the cleanest current translation is to pair that official wrapper with the repo-owned HTTP-facing transport:\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport streamable-http\n```\n\nThe current Codex config then looks like:\n\n```toml\n[mcp_servers.dealwatcher]\nurl = \"http://127.0.0.1:8000/mcp\"\n```\n\nYou can also register the same endpoint from the CLI:\n\n```bash\ncodex mcp add dealwatcher --url http://127.0.0.1:8000/mcp\n```\n\nThe same example lives in repo-owned form at [`../examples/codex-mcp-config.toml`](../examples/codex-mcp-config.toml).\n\n## What is actually stable here\n\nThis repo verifies the Dealwatcher side of the handoff:\n\n- the local streamable HTTP launch command above\n- the read-only MCP inventory\n- the builder starter pack contract\n- the safe-first flow\n\nCodex's own docs now document the MCP page, the config file location, and the `mcp_servers.<name>` / `codex mcp add ... --url ...` shape directly.\nThat makes the wrapper syntax itself official, while Dealwatcher still keeps the product promise read-only-first and local-first.\n\n## Evidence basis\n\n- Official docs: <https://developers.openai.com/codex/mcp>\n- Officially documented wrapper surface:\n  - `~/.codex/config.toml`\n  - `[mcp_servers.<name>]`\n- `url`\n- `codex mcp add ... --url ...`\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. one watch/group detail read\n5. `get_recovery_inbox` or `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- \"Dealwatcher runs on Codex\"\n- packaged SDK claims\n- official plugin claims\n- write-side MCP assumptions\n",
       "prompt_path": "docs/integrations/prompts/codex-starter.md",
       "skill_path": "docs/integrations/skills/codex-readonly-builder-skill.md",
       "config_wrapper_status": "official_wrapper_documented",
@@ -73,9 +73,9 @@
       "wrapper_source_url": "https://developers.openai.com/codex/mcp/",
       "wrapper_example_path": "docs/integrations/examples/codex-mcp-config.toml",
       "wrapper_example_language": "toml",
-      "wrapper_example_content": "[mcp_servers.dealwatcherer]\nurl = \"http://127.0.0.1:8000/mcp\"\n",
+      "wrapper_example_content": "[mcp_servers.dealwatcher]\nurl = \"http://127.0.0.1:8000/mcp\"\n",
       "recommended_transport": "streamable_http",
-      "launch_command": "PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport streamable-http",
+      "launch_command": "PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport streamable-http",
       "safe_first_flow": [
         "get_runtime_readiness",
         "get_builder_starter_pack",
@@ -98,13 +98,13 @@
       "distribution_candidate": "plugin_directory_candidate",
       "listing_status": "not_officially_listed",
       "repo_distribution_artifacts": [
-        "plugins/dealwatcherer-builder-pack/.codex-plugin/plugin.json",
+        "plugins/dealwatcher-builder-pack/.codex-plugin/plugin.json",
         "marketplace.json",
-        "plugins/dealwatcherer-builder-pack/.mcp.json",
-        "plugins/dealwatcherer-builder-pack/skills/dealwatcherer-readonly-builder/SKILL.md"
+        "plugins/dealwatcher-builder-pack/.mcp.json",
+        "plugins/dealwatcher-builder-pack/skills/dealwatcher-readonly-builder/SKILL.md"
       ],
       "read_surfaces": {
-        "cli": "PYTHONPATH=src uv run python -m dealwatcherer builder-client-config codex --json",
+        "cli": "PYTHONPATH=src uv run python -m dealwatcher builder-client-config codex --json",
         "http": "GET /api/runtime/builder-client-config/codex",
         "mcp_tool": "get_builder_client_config"
       },
@@ -122,7 +122,7 @@
       "client": "openhands",
       "display_name": "OpenHands",
       "recipe_path": "docs/integrations/recipes/openhands.md",
-      "recipe_markdown": "# Dealwatcher Recipe For OpenHands\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- OpenHands wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `observation-first`, `local-first`, `read-only-first`\n\n## Repo-owned launch command\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio\n```\n\n## OpenHands wrapper example\n\nOpenHands documents MCP server entries in `~/.openhands/config.toml`, including local `stdio_servers`.\nThe current local Dealwatcher translation looks like:\n\n```toml\n[mcp]\nstdio_servers = [\n  { name = \"dealwatcherer\", command = \"uv\", args = [\"run\", \"python\", \"-m\", \"dealwatcherer.mcp\", \"serve\", \"--transport\", \"stdio\"], env = { PYTHONPATH = \"src\" } }\n]\n```\n\nThe same example lives in repo-owned form at [`../examples/openhands-config.toml`](../examples/openhands-config.toml).\n\n## What is actually stable here\n\nThe stable part is the Dealwatcher side:\n\n- local stdio MCP launch\n- read-only builder surface\n- compare-first safe-first flow\n\nOpenHands' own docs also document broader MCP server management.\nDealwatcher keeps the story smaller here:\n\n- local-first\n- direct read-first MCP entry\n- no write-side expansion\n\n## Evidence basis\n\n- Official docs: <https://docs.openhands.dev/openhands/usage/cli/mcp-servers>\n- Officially documented wrapper surface:\n  - `~/.openhands/config.toml`\n  - `[mcp]`\n  - `stdio_servers`\n  - `command`\n  - `args`\n  - `env`\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. watch/group reads\n5. `get_recovery_inbox`\n6. `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- destructive automation by default\n- hosted auth claims\n- recommendation as a builder-facing feature\n",
+      "recipe_markdown": "# Dealwatcher Recipe For OpenHands\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- OpenHands wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `observation-first`, `local-first`, `read-only-first`\n\n## Repo-owned launch command\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio\n```\n\n## OpenHands wrapper example\n\nOpenHands documents MCP server entries in `~/.openhands/config.toml`, including local `stdio_servers`.\nThe current local Dealwatcher translation looks like:\n\n```toml\n[mcp]\nstdio_servers = [\n  { name = \"dealwatcher\", command = \"uv\", args = [\"run\", \"python\", \"-m\", \"dealwatcher.mcp\", \"serve\", \"--transport\", \"stdio\"], env = { PYTHONPATH = \"src\" } }\n]\n```\n\nThe same example lives in repo-owned form at [`../examples/openhands-config.toml`](../examples/openhands-config.toml).\n\n## What is actually stable here\n\nThe stable part is the Dealwatcher side:\n\n- local stdio MCP launch\n- read-only builder surface\n- compare-first safe-first flow\n\nOpenHands' own docs also document broader MCP server management.\nDealwatcher keeps the story smaller here:\n\n- local-first\n- direct read-first MCP entry\n- no write-side expansion\n\n## Evidence basis\n\n- Official docs: <https://docs.openhands.dev/openhands/usage/cli/mcp-servers>\n- Officially documented wrapper surface:\n  - `~/.openhands/config.toml`\n  - `[mcp]`\n  - `stdio_servers`\n  - `command`\n  - `args`\n  - `env`\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. watch/group reads\n5. `get_recovery_inbox`\n6. `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- destructive automation by default\n- hosted auth claims\n- recommendation as a builder-facing feature\n",
       "prompt_path": "docs/integrations/prompts/openhands-starter.md",
       "skill_path": "docs/integrations/skills/openhands-readonly-builder-skill.md",
       "config_wrapper_status": "official_wrapper_documented",
@@ -131,9 +131,9 @@
       "wrapper_source_url": "https://docs.openhands.dev/openhands/usage/cli/mcp-servers",
       "wrapper_example_path": "docs/integrations/examples/openhands-config.toml",
       "wrapper_example_language": "toml",
-      "wrapper_example_content": "[mcp]\nstdio_servers = [\n  { name = \"dealwatcherer\", command = \"uv\", args = [\"run\", \"python\", \"-m\", \"dealwatcherer.mcp\", \"serve\", \"--transport\", \"stdio\"], env = { PYTHONPATH = \"src\" } }\n]\n",
+      "wrapper_example_content": "[mcp]\nstdio_servers = [\n  { name = \"dealwatcher\", command = \"uv\", args = [\"run\", \"python\", \"-m\", \"dealwatcher.mcp\", \"serve\", \"--transport\", \"stdio\"], env = { PYTHONPATH = \"src\" } }\n]\n",
       "recommended_transport": "stdio",
-      "launch_command": "PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio",
+      "launch_command": "PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio",
       "safe_first_flow": [
         "get_runtime_readiness",
         "get_builder_starter_pack",
@@ -161,7 +161,7 @@
         "docs/integrations/recipes/openhands.md"
       ],
       "read_surfaces": {
-        "cli": "PYTHONPATH=src uv run python -m dealwatcherer builder-client-config openhands --json",
+        "cli": "PYTHONPATH=src uv run python -m dealwatcher builder-client-config openhands --json",
         "http": "GET /api/runtime/builder-client-config/openhands",
         "mcp_tool": "get_builder_client_config"
       },
@@ -178,7 +178,7 @@
       "client": "opencode",
       "display_name": "OpenCode",
       "recipe_path": "docs/integrations/recipes/opencode.md",
-      "recipe_markdown": "# Dealwatcher Recipe For OpenCode\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- OpenCode wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n\n## Repo-owned launch command\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio\n```\n\n## OpenCode wrapper example\n\nOpenCode documents local MCP entries inside `opencode.jsonc`.\nThe current Dealwatcher translation looks like:\n\n```jsonc\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"dealwatcherer\": {\n      \"type\": \"local\",\n      \"command\": [\"uv\", \"run\", \"python\", \"-m\", \"dealwatcherer.mcp\", \"serve\", \"--transport\", \"stdio\"],\n      \"environment\": {\n        \"PYTHONPATH\": \"src\"\n      },\n      \"enabled\": true\n    }\n  }\n}\n```\n\nThe same example lives in repo-owned form at [`../examples/opencode.jsonc`](../examples/opencode.jsonc).\n\n## What is actually stable here\n\nThe current repo verifies the Dealwatcher-side handoff:\n\n- local stdio launch\n- builder starter pack contract\n- prompt starter and skill card\n- safe-first flow\n\nOpenCode's docs now publish the local `mcp` config shape directly, so this wrapper can be treated as official syntax.\n\n## Evidence basis\n\n- Official docs: <https://opencode.ai/docs/mcp-servers/>\n- Current repo-owned contract:\n  - local Dealwatcher launch command\n  - builder starter pack contract\n  - prompt starter and skill card\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. watch/group/runtime/store truth reads\n\n## Stop line\n\nDo not translate this recipe into:\n\n- official OpenCode plugin wording\n- hosted control-plane wording\n- write-side operator control\n",
+      "recipe_markdown": "# Dealwatcher Recipe For OpenCode\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- OpenCode wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n\n## Repo-owned launch command\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio\n```\n\n## OpenCode wrapper example\n\nOpenCode documents local MCP entries inside `opencode.jsonc`.\nThe current Dealwatcher translation looks like:\n\n```jsonc\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"dealwatcher\": {\n      \"type\": \"local\",\n      \"command\": [\"uv\", \"run\", \"python\", \"-m\", \"dealwatcher.mcp\", \"serve\", \"--transport\", \"stdio\"],\n      \"environment\": {\n        \"PYTHONPATH\": \"src\"\n      },\n      \"enabled\": true\n    }\n  }\n}\n```\n\nThe same example lives in repo-owned form at [`../examples/opencode.jsonc`](../examples/opencode.jsonc).\n\n## What is actually stable here\n\nThe current repo verifies the Dealwatcher-side handoff:\n\n- local stdio launch\n- builder starter pack contract\n- prompt starter and skill card\n- safe-first flow\n\nOpenCode's docs now publish the local `mcp` config shape directly, so this wrapper can be treated as official syntax.\n\n## Evidence basis\n\n- Official docs: <https://opencode.ai/docs/mcp-servers/>\n- Current repo-owned contract:\n  - local Dealwatcher launch command\n  - builder starter pack contract\n  - prompt starter and skill card\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. watch/group/runtime/store truth reads\n\n## Stop line\n\nDo not translate this recipe into:\n\n- official OpenCode plugin wording\n- hosted control-plane wording\n- write-side operator control\n",
       "prompt_path": "docs/integrations/prompts/opencode-starter.md",
       "skill_path": "docs/integrations/skills/opencode-readonly-builder-skill.md",
       "config_wrapper_status": "official_wrapper_documented",
@@ -187,9 +187,9 @@
       "wrapper_source_url": "https://opencode.ai/docs/mcp-servers/",
       "wrapper_example_path": "docs/integrations/examples/opencode.jsonc",
       "wrapper_example_language": "jsonc",
-      "wrapper_example_content": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"dealwatcherer\": {\n      \"type\": \"local\",\n      \"enabled\": true,\n      \"command\": [\"uv\", \"run\", \"python\", \"-m\", \"dealwatcherer.mcp\", \"serve\", \"--transport\", \"stdio\"],\n      \"environment\": {\n        \"PYTHONPATH\": \"src\"\n      }\n    }\n  }\n}\n",
+      "wrapper_example_content": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"dealwatcher\": {\n      \"type\": \"local\",\n      \"enabled\": true,\n      \"command\": [\"uv\", \"run\", \"python\", \"-m\", \"dealwatcher.mcp\", \"serve\", \"--transport\", \"stdio\"],\n      \"environment\": {\n        \"PYTHONPATH\": \"src\"\n      }\n    }\n  }\n}\n",
       "recommended_transport": "stdio",
-      "launch_command": "PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio",
+      "launch_command": "PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio",
       "safe_first_flow": [
         "get_runtime_readiness",
         "get_builder_starter_pack",
@@ -217,7 +217,7 @@
         "docs/integrations/recipes/opencode.md"
       ],
       "read_surfaces": {
-        "cli": "PYTHONPATH=src uv run python -m dealwatcherer builder-client-config opencode --json",
+        "cli": "PYTHONPATH=src uv run python -m dealwatcher builder-client-config opencode --json",
         "http": "GET /api/runtime/builder-client-config/opencode",
         "mcp_tool": "get_builder_client_config"
       },
@@ -234,7 +234,7 @@
       "client": "openclaw",
       "display_name": "OpenClaw",
       "recipe_path": "docs/integrations/recipes/openclaw.md",
-      "recipe_markdown": "# Dealwatcher Recipe For OpenClaw\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- OpenClaw wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n\n## Repo-owned launch command\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio\n```\n\n## OpenClaw wrapper example\n\nOpenClaw's MCP docs currently document saved MCP server definitions under `mcp.servers`.\nThe current Dealwatcher translation looks like:\n\n```json\n{\n  \"mcp\": {\n    \"servers\": {\n      \"dealwatcherer\": {\n        \"command\": \"uv\",\n        \"args\": [\"run\", \"python\", \"-m\", \"dealwatcherer.mcp\", \"serve\", \"--transport\", \"stdio\"],\n        \"env\": {\n          \"PYTHONPATH\": \"src\"\n        }\n      }\n    }\n  }\n}\n```\n\nThe same example lives in repo-owned form at [`../examples/openclaw-mcp-servers.json`](../examples/openclaw-mcp-servers.json).\n\n## What is actually stable here\n\nThe stable part is the Dealwatcher side:\n\n- local MCP launch\n- builder starter pack contract\n- repo-owned prompt starter\n- repo-owned skill card\n- safe-first flow\n\nOpenClaw's own docs now publish both `openclaw mcp serve` and the saved `mcp.servers` registry shape, so this config wrapper can be treated as official syntax.\nThat still does **not** upgrade Dealwatcher into an OpenClaw runtime base or official plugin.\n\n## Evidence basis\n\n- Current repo-owned contract:\n  - local Dealwatcher launch command\n  - builder starter pack contract\n  - repo-owned prompt starter and skill card\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. watch/group reads\n5. `get_recovery_inbox` or `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- official plugin wording\n- runtime-base wording\n- write-side operator control\n- hosted control-plane guarantees\n",
+      "recipe_markdown": "# Dealwatcher Recipe For OpenClaw\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- OpenClaw wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n\n## Repo-owned launch command\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio\n```\n\n## OpenClaw wrapper example\n\nOpenClaw's MCP docs currently document saved MCP server definitions under `mcp.servers`.\nThe current Dealwatcher translation looks like:\n\n```json\n{\n  \"mcp\": {\n    \"servers\": {\n      \"dealwatcher\": {\n        \"command\": \"uv\",\n        \"args\": [\"run\", \"python\", \"-m\", \"dealwatcher.mcp\", \"serve\", \"--transport\", \"stdio\"],\n        \"env\": {\n          \"PYTHONPATH\": \"src\"\n        }\n      }\n    }\n  }\n}\n```\n\nThe same example lives in repo-owned form at [`../examples/openclaw-mcp-servers.json`](../examples/openclaw-mcp-servers.json).\n\n## What is actually stable here\n\nThe stable part is the Dealwatcher side:\n\n- local MCP launch\n- builder starter pack contract\n- repo-owned prompt starter\n- repo-owned skill card\n- safe-first flow\n\nOpenClaw's own docs now publish both `openclaw mcp serve` and the saved `mcp.servers` registry shape, so this config wrapper can be treated as official syntax.\nThat still does **not** upgrade Dealwatcher into an OpenClaw runtime base or official plugin.\n\n## Evidence basis\n\n- Current repo-owned contract:\n  - local Dealwatcher launch command\n  - builder starter pack contract\n  - repo-owned prompt starter and skill card\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. watch/group reads\n5. `get_recovery_inbox` or `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- official plugin wording\n- runtime-base wording\n- write-side operator control\n- hosted control-plane guarantees\n",
       "prompt_path": "docs/integrations/prompts/openclaw-starter.md",
       "skill_path": "docs/integrations/skills/openclaw-readonly-builder-skill.md",
       "config_wrapper_status": "official_wrapper_documented",
@@ -243,9 +243,9 @@
       "wrapper_source_url": "https://docs.openclaw.ai/cli/mcp",
       "wrapper_example_path": "docs/integrations/examples/openclaw-mcp-servers.json",
       "wrapper_example_language": "json",
-      "wrapper_example_content": "{\n  \"mcp\": {\n    \"servers\": {\n      \"dealwatcherer\": {\n        \"command\": \"uv\",\n        \"args\": [\"run\", \"python\", \"-m\", \"dealwatcherer.mcp\", \"serve\", \"--transport\", \"stdio\"],\n        \"env\": {\n          \"PYTHONPATH\": \"src\"\n        }\n      }\n    }\n  }\n}\n",
+      "wrapper_example_content": "{\n  \"mcp\": {\n    \"servers\": {\n      \"dealwatcher\": {\n        \"command\": \"uv\",\n        \"args\": [\"run\", \"python\", \"-m\", \"dealwatcher.mcp\", \"serve\", \"--transport\", \"stdio\"],\n        \"env\": {\n          \"PYTHONPATH\": \"src\"\n        }\n      }\n    }\n  }\n}\n",
       "recommended_transport": "stdio",
-      "launch_command": "PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio",
+      "launch_command": "PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio",
       "safe_first_flow": [
         "get_runtime_readiness",
         "get_builder_starter_pack",
@@ -259,7 +259,7 @@
         "Do not assume write-side MCP or operator automation is ready.",
         "Do not treat local-first proof surfaces as hosted control plane guarantees."
       ],
-      "plugin_status": "Repo-owned OpenClaw skill packet exists, but current public ClawHub search/API does not provide fresh listing proof for dealwatcherer-readonly-builder. Treat ClawHub as the intended host surface, not as confirmed live listing proof.",
+      "plugin_status": "Repo-owned OpenClaw skill packet exists, but current public ClawHub search/API does not provide fresh listing proof for dealwatcher-readonly-builder. Treat ClawHub as the intended host surface, not as confirmed live listing proof.",
       "distribution_surface_kind": "clawhub_public_registry",
       "official_public_surface": {
         "label": "OpenClaw ClawHub registry",
@@ -271,11 +271,11 @@
         "docs/integrations/prompts/openclaw-starter.md",
         "docs/integrations/skills/openclaw-readonly-builder-skill.md",
         "docs/integrations/recipes/openclaw.md",
-        "plugins/dealwatcherer-builder-pack/.claude-plugin/plugin.json",
-        "plugins/dealwatcherer-builder-pack/.codex-plugin/plugin.json"
+        "plugins/dealwatcher-builder-pack/.claude-plugin/plugin.json",
+        "plugins/dealwatcher-builder-pack/.codex-plugin/plugin.json"
       ],
       "read_surfaces": {
-        "cli": "PYTHONPATH=src uv run python -m dealwatcherer builder-client-config openclaw --json",
+        "cli": "PYTHONPATH=src uv run python -m dealwatcher builder-client-config openclaw --json",
         "http": "GET /api/runtime/builder-client-config/openclaw",
         "mcp_tool": "get_builder_client_config"
       },
@@ -297,7 +297,7 @@
     "openclaw"
   ],
   "read_surfaces": {
-    "cli": "PYTHONPATH=src uv run python -m dealwatcherer builder-client-config --all --json",
+    "cli": "PYTHONPATH=src uv run python -m dealwatcher builder-client-config --all --json",
     "http": "GET /api/runtime/builder-client-configs",
     "mcp_tool": "list_builder_client_configs"
   },

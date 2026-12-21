@@ -1,0 +1,6 @@
+{
+  "name": "dealwatcher-builder-pack",
+  "displayName": "Dealwatcher Builder Pack",
+  "description": "Read-only builder frontdoor for Dealwatcher with local MCP wiring and compare-first guidance.",
+  "version": "0.1.0"
+}

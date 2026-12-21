@@ -6,10 +6,10 @@ from datetime import datetime, timezone
 
 from sqlalchemy import select
 
-from dealwatcherer.application.urls import resolve_store_for_url
-from dealwatcherer.domain.enums import ResolutionStatus, WatchTaskStatus
-from dealwatcherer.infra.config import migrate_default_legacy_storage, settings
-from dealwatcherer.persistence.models import (
+from dealwatcher.application.urls import resolve_store_for_url
+from dealwatcher.domain.enums import ResolutionStatus, WatchTaskStatus
+from dealwatcher.infra.config import migrate_default_legacy_storage, settings
+from dealwatcher.persistence.models import (
     NotificationRule,
     PriceObservation,
     TaskRun,
@@ -18,7 +18,7 @@ from dealwatcherer.persistence.models import (
     WatchTarget,
     WatchTask,
 )
-from dealwatcherer.persistence.session import create_session_factory, init_product_database
+from dealwatcher.persistence.session import create_session_factory, init_product_database
 
 
 async def migrate() -> None:

@@ -3,12 +3,12 @@ from datetime import datetime, timezone
 
 import pytest
 
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.infra.config import Settings
-from dealwatcherer.stores.target import adapter as target_adapter_module
-from dealwatcherer.stores.target.adapter import TargetAdapter
-from dealwatcherer.stores.target.discovery import TargetDiscovery
-from dealwatcherer.stores.target.parser import TargetParser
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.infra.config import Settings
+from dealwatcher.stores.target import adapter as target_adapter_module
+from dealwatcher.stores.target.adapter import TargetAdapter
+from dealwatcher.stores.target.discovery import TargetDiscovery
+from dealwatcher.stores.target.parser import TargetParser
 
 
 class _FakePage:

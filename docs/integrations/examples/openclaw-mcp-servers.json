@@ -1,9 +1,9 @@
 {
   "mcp": {
     "servers": {
-      "dealwatcherer": {
+      "dealwatcher": {
         "command": "uv",
-        "args": ["run", "python", "-m", "dealwatcherer.mcp", "serve", "--transport", "stdio"],
+        "args": ["run", "python", "-m", "dealwatcher.mcp", "serve", "--transport", "stdio"],
         "env": {
           "PYTHONPATH": "src"
         }

@@ -9,14 +9,14 @@ from urllib.parse import urlparse
 
 from sqlalchemy import select
 
-from dealwatcherer.application.services import ProductService
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.infra.config import Settings
-from dealwatcherer.persistence.models import DeliveryEvent, PriceObservation, TaskRun, WatchTask
-from dealwatcherer.persistence.session import get_session_factory, init_product_database
-from dealwatcherer.persistence.store_bindings import sync_store_adapter_bindings
-from dealwatcherer.providers.cashback.base import CashbackQuoteResult
-from dealwatcherer.providers.email.base import EmailDispatchResult
+from dealwatcher.application.services import ProductService
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.infra.config import Settings
+from dealwatcher.persistence.models import DeliveryEvent, PriceObservation, TaskRun, WatchTask
+from dealwatcher.persistence.session import get_session_factory, init_product_database
+from dealwatcher.persistence.store_bindings import sync_store_adapter_bindings
+from dealwatcher.providers.cashback.base import CashbackQuoteResult
+from dealwatcher.providers.email.base import EmailDispatchResult
 
 
 class _SmokeCashbackProvider:

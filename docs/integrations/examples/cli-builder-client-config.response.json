@@ -2,7 +2,7 @@
   "client": "codex",
   "display_name": "Codex",
   "recipe_path": "docs/integrations/recipes/codex.md",
-  "recipe_markdown": "# Dealwatcher Recipe For Codex\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- Codex wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n- Official docs: `https://developers.openai.com/codex/mcp/`\n\n## Codex wrapper example\n\nCodex now has an official MCP config surface in `~/.codex/config.toml`.\nFor Dealwatcher, the cleanest current translation is to pair that official wrapper with the repo-owned HTTP-facing transport:\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport streamable-http\n```\n\nThe current Codex config then looks like:\n\n```toml\n[mcp_servers.dealwatcherer]\nurl = \"http://127.0.0.1:8000/mcp\"\n```\n\nYou can also register the same endpoint from the CLI:\n\n```bash\ncodex mcp add dealwatcherer --url http://127.0.0.1:8000/mcp\n```\n\nThe same example lives in repo-owned form at [`../examples/codex-mcp-config.toml`](../examples/codex-mcp-config.toml).\n\n## What is actually stable here\n\nThis repo verifies the Dealwatcher side of the handoff:\n\n- the local streamable HTTP launch command above\n- the read-only MCP inventory\n- the builder starter pack contract\n- the safe-first flow\n\nCodex's own docs now document the MCP page, the config file location, and the `mcp_servers.<name>` / `codex mcp add ... --url ...` shape directly.\nThat makes the wrapper syntax itself official, while Dealwatcher still keeps the product promise read-only-first and local-first.\n\n## Evidence basis\n\n- Official docs: <https://developers.openai.com/codex/mcp>\n- Officially documented wrapper surface:\n  - `~/.codex/config.toml`\n  - `[mcp_servers.<name>]`\n- `url`\n- `codex mcp add ... --url ...`\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. one watch/group detail read\n5. `get_recovery_inbox` or `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- \"Dealwatcher runs on Codex\"\n- packaged SDK claims\n- official plugin claims\n- write-side MCP assumptions\n",
+  "recipe_markdown": "# Dealwatcher Recipe For Codex\n\n## Honest status\n\n- Dealwatcher launch record: `repo-verified`\n- Codex wrapper syntax: `official_wrapper_documented`\n- Recipe kind: `official`\n- Current posture: `local-first`, `read-only-first`, `compare-first`\n- Official docs: `https://developers.openai.com/codex/mcp/`\n\n## Codex wrapper example\n\nCodex now has an official MCP config surface in `~/.codex/config.toml`.\nFor Dealwatcher, the cleanest current translation is to pair that official wrapper with the repo-owned HTTP-facing transport:\n\n```bash\nPYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport streamable-http\n```\n\nThe current Codex config then looks like:\n\n```toml\n[mcp_servers.dealwatcher]\nurl = \"http://127.0.0.1:8000/mcp\"\n```\n\nYou can also register the same endpoint from the CLI:\n\n```bash\ncodex mcp add dealwatcher --url http://127.0.0.1:8000/mcp\n```\n\nThe same example lives in repo-owned form at [`../examples/codex-mcp-config.toml`](../examples/codex-mcp-config.toml).\n\n## What is actually stable here\n\nThis repo verifies the Dealwatcher side of the handoff:\n\n- the local streamable HTTP launch command above\n- the read-only MCP inventory\n- the builder starter pack contract\n- the safe-first flow\n\nCodex's own docs now document the MCP page, the config file location, and the `mcp_servers.<name>` / `codex mcp add ... --url ...` shape directly.\nThat makes the wrapper syntax itself official, while Dealwatcher still keeps the product promise read-only-first and local-first.\n\n## Evidence basis\n\n- Official docs: <https://developers.openai.com/codex/mcp>\n- Officially documented wrapper surface:\n  - `~/.codex/config.toml`\n  - `[mcp_servers.<name>]`\n- `url`\n- `codex mcp add ... --url ...`\n\n## Safe-first flow\n\n1. `get_runtime_readiness`\n2. `get_builder_starter_pack`\n3. `compare_preview`\n4. one watch/group detail read\n5. `get_recovery_inbox` or `get_store_onboarding_cockpit`\n\n## Stop line\n\nDo not translate this recipe into:\n\n- \"Dealwatcher runs on Codex\"\n- packaged SDK claims\n- official plugin claims\n- write-side MCP assumptions\n",
   "prompt_path": "docs/integrations/prompts/codex-starter.md",
   "skill_path": "docs/integrations/skills/codex-readonly-builder-skill.md",
   "config_wrapper_status": "official_wrapper_documented",
@@ -11,9 +11,9 @@
   "wrapper_source_url": "https://developers.openai.com/codex/mcp/",
   "wrapper_example_path": "docs/integrations/examples/codex-mcp-config.toml",
   "wrapper_example_language": "toml",
-  "wrapper_example_content": "[mcp_servers.dealwatcherer]\nurl = \"http://127.0.0.1:8000/mcp\"\n",
+  "wrapper_example_content": "[mcp_servers.dealwatcher]\nurl = \"http://127.0.0.1:8000/mcp\"\n",
   "recommended_transport": "streamable_http",
-  "launch_command": "PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport streamable-http",
+  "launch_command": "PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport streamable-http",
   "safe_first_flow": [
     "get_runtime_readiness",
     "get_builder_starter_pack",
@@ -36,13 +36,13 @@
   "distribution_candidate": "plugin_directory_candidate",
   "listing_status": "not_officially_listed",
   "repo_distribution_artifacts": [
-    "plugins/dealwatcherer-builder-pack/.codex-plugin/plugin.json",
+    "plugins/dealwatcher-builder-pack/.codex-plugin/plugin.json",
     "marketplace.json",
-    "plugins/dealwatcherer-builder-pack/.mcp.json",
-    "plugins/dealwatcherer-builder-pack/skills/dealwatcherer-readonly-builder/SKILL.md"
+    "plugins/dealwatcher-builder-pack/.mcp.json",
+    "plugins/dealwatcher-builder-pack/skills/dealwatcher-readonly-builder/SKILL.md"
   ],
   "read_surfaces": {
-    "cli": "PYTHONPATH=src uv run python -m dealwatcherer builder-client-config codex --json",
+    "cli": "PYTHONPATH=src uv run python -m dealwatcher builder-client-config codex --json",
     "http": "GET /api/runtime/builder-client-config/codex",
     "mcp_tool": "get_builder_client_config"
   },

@@ -1,6 +1,6 @@
-from dealwatcherer.core.models import AnomalyReason, Offer, PriceContext
-from dealwatcherer.core.rules import RulesEngine
-from dealwatcherer.core.validator import DataValidator
+from dealwatcher.core.models import AnomalyReason, Offer, PriceContext
+from dealwatcher.core.rules import RulesEngine
+from dealwatcher.core.validator import DataValidator
 from datetime import datetime, timezone
 
 

@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from dealwatcherer.stores.weee.discovery import WeeeDiscovery
+from dealwatcher.stores.weee.discovery import WeeeDiscovery
 
 
 class _FakeLocator:

@@ -2,12 +2,12 @@ import sys
 
 import pytest
 
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.infra.config import Settings
-from dealwatcherer.stores.safeway import adapter as safeway_adapter_module
-from dealwatcherer.stores.safeway.adapter import SafewayAdapter
-from dealwatcherer.stores.safeway.discovery import SafewayDiscovery
-from dealwatcherer.stores.safeway.parser import SafewayParser
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.infra.config import Settings
+from dealwatcher.stores.safeway import adapter as safeway_adapter_module
+from dealwatcher.stores.safeway.adapter import SafewayAdapter
+from dealwatcher.stores.safeway.discovery import SafewayDiscovery
+from dealwatcher.stores.safeway.parser import SafewayParser
 
 
 class _FakePage:

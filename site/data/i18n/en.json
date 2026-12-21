@@ -978,8 +978,8 @@
       "statusProofSummary": "Public claims sit behind explicit repository evidence, proof pages, and verification gates.",
       "trackerTitle": "Generic tracker",
       "trackerSummary": "You paste one link, hope it is the right target, and only then discover whether the long-lived record is worth keeping.",
-      "dealwatchererTitle": "Dealwatcher",
-      "dealwatchererSummary": "You compare multiple URLs first, inspect normalized candidates, score inputs, and why-like / why-unlike reasons, then either create a single watch task or keep the candidates alive inside a compare-aware watch group.",
+      "dealwatcherTitle": "Dealwatcher",
+      "dealwatcherSummary": "You compare multiple URLs first, inspect normalized candidates, score inputs, and why-like / why-unlike reasons, then either create a single watch task or keep the candidates alive inside a compare-aware watch group.",
       "tableTitle": "Feature comparison",
       "tableSummary": "This is the shortest truthful way to explain why Dealwatcher is product-shaped instead of just scraper-shaped.",
       "columnCapability": "Capability",
@@ -1021,13 +1021,13 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Dealwatcher vs. Generic Price Trackers | Compare First, Then Track",
-        "url": "https://xiaojiou176-open.github.io/dealwatcherer/compare-vs-tracker.html",
+        "url": "https://xiaojiou176-open.github.io/dealwatcher/compare-vs-tracker.html",
         "description": "See how Dealwatcher differs from a generic price tracker by starting with Compare Preview, compare-aware watch groups, AI-assisted explanation, and proof-backed read-only surfaces for Codex, Claude Code, OpenHands, OpenCode, and OpenClaw.",
         "keywords": "Dealwatcher, generic price tracker, compare-first, Compare Preview, compare-aware watch groups, read-only proof surface, Claude Code, Codex, OpenHands, OpenCode, OpenClaw",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcherer/"
+          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
         },
         "about": [
           "Compare-first grocery price intelligence",
@@ -1082,9 +1082,9 @@
         "name": "Dealwatcher",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web, macOS, Linux, Windows",
-        "url": "https://xiaojiou176-open.github.io/dealwatcherer/",
+        "url": "https://xiaojiou176-open.github.io/dealwatcher/",
         "description": "Compare-first grocery price intelligence with a recommended first path of Compare Preview, then Proof, then local Quick Start, plus a specialist Builders route.",
-        "softwareHelp": "https://xiaojiou176-open.github.io/dealwatcherer/faq.html",
+        "softwareHelp": "https://xiaojiou176-open.github.io/dealwatcher/faq.html",
         "keywords": "Dealwatcher, Compare Preview, Proof, Quick Start, Builders, compare-first grocery price intelligence",
         "featureList": [
           "Compare-first grocery URL validation",
@@ -1197,13 +1197,13 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Dealwatcher Compare Preview | Compare First, Then Track",
-        "url": "https://xiaojiou176-open.github.io/dealwatcherer/compare-preview.html",
+        "url": "https://xiaojiou176-open.github.io/dealwatcher/compare-preview.html",
         "description": "Open a read-only sample compare preview, then choose Quick Start, Proof, or Builders depending on whether you want the local runtime, the verifier trail, or read-only agent wiring.",
         "keywords": "Dealwatcher Compare Preview, compare-first, read-only sample, Quick Start, Proof, Builders",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcherer/"
+          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
         },
         "about": [
           "Compare-first grocery URL validation",
@@ -1335,7 +1335,7 @@
         "@type": "TechArticle",
         "headline": "Dealwatcher Proof | AI Explanation, Recovery Guidance, and Read-Only MCP Evidence",
         "name": "Dealwatcher Proof | AI Explanation, Recovery Guidance, and Read-Only MCP Evidence",
-        "url": "https://xiaojiou176-open.github.io/dealwatcherer/proof.html",
+        "url": "https://xiaojiou176-open.github.io/dealwatcher/proof.html",
         "description": "See the proof behind Dealwatcher's AI-assisted compare explanations, read-only MCP/API access for Claude Code, Codex, OpenHands, OpenCode, OpenClaw, runtime commands, and recommendation boundaries.",
         "keywords": "Dealwatcher proof, read-only MCP, Claude Code, Codex, OpenHands, OpenCode, OpenClaw, AI-assisted explanation, compare-first",
         "about": [
@@ -1347,7 +1347,7 @@
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcherer/"
+          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
         }
       },
       "statusAdapterTitle": "Live adapter evidence",
@@ -1416,7 +1416,7 @@
       "claimRowAiProof": "Compare, watch-group, and recovery AI envelopes built on deterministic evidence anchors such as `decision_explain`, match reasons, `reason`, and `recommended_action`",
       "claimRowAiWhy": "Public visitors can verify that AI is used for explanation and decision support, not as a black-box replacement for product truth.",
       "claimRowMcpTitle": "Read-only MCP safe access is real",
-      "claimRowMcpProof": "`python -m dealwatcherer.mcp list-tools --json`, `python -m dealwatcherer.mcp client-starters --json`, `python -m dealwatcherer.mcp serve --transport stdio`, `GET /api/runtime/builder-starter-pack`, the registered read-only tool list in `src/dealwatcherer/mcp/server.py`, and the repo-native builder starter pack plus skill cards under `docs/integrations/`",
+      "claimRowMcpProof": "`python -m dealwatcher.mcp list-tools --json`, `python -m dealwatcher.mcp client-starters --json`, `python -m dealwatcher.mcp serve --transport stdio`, `GET /api/runtime/builder-starter-pack`, the registered read-only tool list in `src/dealwatcher/mcp/server.py`, and the repo-native builder starter pack plus skill cards under `docs/integrations/`",
       "claimRowMcpWhy": "Shows that agent access exists without turning the product into a write-capable automation surface.",
       "claimRowRecommendationTitle": "Recommendation is still deferred",
       "claimRowRecommendationProof": "The local Compare Preview runtime now ships a conservative recommendation card grounded in deterministic compare evidence, while broader task/group/MCP expansion still stays gated.",
@@ -1707,7 +1707,7 @@
         "@type": "TechArticle",
         "headline": "Dealwatcher Builders | Read-Only Builder Frontdoor and Runtime Route",
         "name": "Dealwatcher Builders",
-        "url": "https://xiaojiou176-open.github.io/dealwatcherer/builders.html",
+        "url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
         "description": "Use Dealwatcher as a local-first read-only decision backend through one honest route: human path first, machine path second, then local runtime export surfaces.",
         "keywords": "Dealwatcher builders, read-only builder frontdoor, llms.txt, sitemap.xml, builder starter pack JSON, Codex MCP, Claude Code MCP, OpenHands MCP, OpenCode MCP, OpenClaw MCP",
         "about": [
@@ -1722,7 +1722,7 @@
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcherer/"
+          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
         }
       }
     },
@@ -1793,7 +1793,7 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Dealwatcher Use Cases",
-        "url": "https://xiaojiou176-open.github.io/dealwatcherer/use-cases.html",
+        "url": "https://xiaojiou176-open.github.io/dealwatcher/use-cases.html",
         "description": "Use-case overview for compare-first grocery comparison, compare-aware watch groups, cashback-aware tracking, AI-assisted explanation, and operator recovery.",
         "about": [
           "Cross-store grocery comparison",
@@ -1805,7 +1805,7 @@
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcherer/"
+          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
         }
       }
     },
@@ -1935,7 +1935,7 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Dealwatcher Community",
-        "url": "https://xiaojiou176-open.github.io/dealwatcherer/community.html",
+        "url": "https://xiaojiou176-open.github.io/dealwatcher/community.html",
         "description": "Public entrypoints for Dealwatcher discussions, roadmap questions, store requests, release updates, and support flows.",
         "about": [
           "GitHub Discussions",
@@ -1946,7 +1946,7 @@
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcherer/"
+          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
         }
       }
     },
@@ -1966,12 +1966,12 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Dealwatcher | Page not found",
-        "url": "https://xiaojiou176-open.github.io/dealwatcherer/404.html",
+        "url": "https://xiaojiou176-open.github.io/dealwatcher/404.html",
         "description": "The page you asked for does not exist. Use the Dealwatcher home page, quick start, or FAQ instead.",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcherer/"
+          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
         }
       }
     }

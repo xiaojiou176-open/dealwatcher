@@ -3,13 +3,13 @@ from datetime import datetime, timezone
 
 import pytest
 
-from dealwatcherer.core.models import Offer, PriceContext, SkipReason
-from dealwatcherer.infra.config import Settings
-from dealwatcherer.stores.base_adapter import SkipParse
-from dealwatcherer.stores.weee import adapter as weee_adapter_module
-from dealwatcherer.stores.weee.adapter import WeeeAdapter
-from dealwatcherer.stores.weee.discovery import WeeeDiscovery
-from dealwatcherer.stores.weee.parser import WeeeParser
+from dealwatcher.core.models import Offer, PriceContext, SkipReason
+from dealwatcher.infra.config import Settings
+from dealwatcher.stores.base_adapter import SkipParse
+from dealwatcher.stores.weee import adapter as weee_adapter_module
+from dealwatcher.stores.weee.adapter import WeeeAdapter
+from dealwatcher.stores.weee.discovery import WeeeDiscovery
+from dealwatcher.stores.weee.parser import WeeeParser
 
 
 class _FakePage:

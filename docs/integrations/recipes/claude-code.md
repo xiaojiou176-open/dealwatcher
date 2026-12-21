@@ -11,7 +11,7 @@
 ## Repo-owned launch command
 
 ```bash
-PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio
+PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio
 ```
 
 ## Claude Code wrapper example
@@ -26,9 +26,9 @@ When the config file lives at the repo root, the current Dealwatcher translation
 ```json
 {
   "mcpServers": {
-    "dealwatcherer": {
+    "dealwatcher": {
       "command": "uv",
-      "args": ["run", "python", "-m", "dealwatcherer.mcp", "serve", "--transport", "stdio"],
+      "args": ["run", "python", "-m", "dealwatcher.mcp", "serve", "--transport", "stdio"],
       "env": {
         "PYTHONPATH": "src"
       }
@@ -43,7 +43,7 @@ If you prefer the Claude Code CLI path, the current documented command shape tra
 
 ```bash
 claude mcp add --transport stdio --scope project -e PYTHONPATH=src \
-  dealwatcherer -- uv run python -m dealwatcherer.mcp serve --transport stdio
+  dealwatcher -- uv run python -m dealwatcher.mcp serve --transport stdio
 ```
 
 ## Evidence basis

@@ -1,4 +1,4 @@
-Usage: python -m dealwatcherer <command> [...].
+Usage: python -m dealwatcher <command> [...].
 
 Runtime commands:
   server             Run the FastAPI product API.

@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from dealwatcherer.core.models import SkipReason
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.core.artifacts import ArtifactManager
-from dealwatcherer.stores.base_adapter import BaseStoreAdapter, SkipParse, safe_parse
-import dealwatcherer.stores as stores
+from dealwatcher.core.models import SkipReason
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.core.artifacts import ArtifactManager
+from dealwatcher.stores.base_adapter import BaseStoreAdapter, SkipParse, safe_parse
+import dealwatcher.stores as stores
 
 
 class _DummyAdapter(BaseStoreAdapter):
@@ -100,7 +100,7 @@ async def test_base_adapter_test_adapter(monkeypatch, capsys) -> None:
                 unit_price_info={},
             )
 
-    monkeypatch.setattr("dealwatcherer.stores.base_adapter.PlaywrightClient", _Client)
+    monkeypatch.setattr("dealwatcher.stores.base_adapter.PlaywrightClient", _Client)
     monkeypatch.setitem(stores.STORE_REGISTRY, "dummy", _Adapter)
 
     await BaseStoreAdapter.test_adapter("https://example.com/product")
@@ -134,7 +134,7 @@ async def test_base_adapter_test_adapter_parse_none(monkeypatch, capsys) -> None
         async def parse_product(self, url: str):
             return None
 
-    monkeypatch.setattr("dealwatcherer.stores.base_adapter.PlaywrightClient", _Client)
+    monkeypatch.setattr("dealwatcher.stores.base_adapter.PlaywrightClient", _Client)
     monkeypatch.setitem(stores.STORE_REGISTRY, "dummy", _Adapter)
 
     await BaseStoreAdapter.test_adapter("https://example.com/product")

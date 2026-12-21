@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PYPROJECT = ROOT / "pyproject.toml"
 README = ROOT / "README.md"
 SERVER_JSON = ROOT / "server.json"
-EXPECTED_MCP_NAME = "io.github.xiaojiou176-open/dealwatcherer"
+EXPECTED_MCP_NAME = "io.github.xiaojiou176-open/dealwatcher"
 
 REQUIRED_URLS = {
     "Homepage",
@@ -23,8 +23,8 @@ REQUIRED_URLS = {
 }
 
 REQUIRED_SCRIPTS = {
-    "dealwatcherer": "dealwatcherer.cli:main",
-    "dealwatcherer-mcp": "dealwatcherer.mcp.server:main",
+    "dealwatcher": "dealwatcher.cli:main",
+    "dealwatcher-mcp": "dealwatcher.mcp.server:main",
 }
 
 REQUIRED_SERVER_FIELDS = {
