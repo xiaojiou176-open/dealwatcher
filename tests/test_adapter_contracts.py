@@ -4,21 +4,21 @@ from pathlib import Path
 
 import pytest
 
-from dealwatcherer.core.models import PriceContext
-from dealwatcherer.core.validator import DataValidator
-from dealwatcherer.infra.config import PROJECT_ROOT
-from dealwatcherer.stores import (
+from dealwatcher.core.models import PriceContext
+from dealwatcher.core.validator import DataValidator
+from dealwatcher.infra.config import PROJECT_ROOT
+from dealwatcher.stores import (
     STORE_CAPABILITY_REGISTRY,
     STORE_REGISTRY,
     derive_missing_capabilities,
     derive_runtime_binding_blockers,
     is_runtime_binding_eligible,
 )
-from dealwatcherer.stores.ranch99.parser import Ranch99Parser
-from dealwatcherer.stores.safeway.parser import SafewayParser
-from dealwatcherer.stores.target.parser import TargetParser
-from dealwatcherer.stores.walmart.parser import WalmartParser
-from dealwatcherer.stores.weee.parser import WeeeParser
+from dealwatcher.stores.ranch99.parser import Ranch99Parser
+from dealwatcher.stores.safeway.parser import SafewayParser
+from dealwatcher.stores.target.parser import TargetParser
+from dealwatcher.stores.walmart.parser import WalmartParser
+from dealwatcher.stores.weee.parser import WeeeParser
 
 
 class _FakeLocator:

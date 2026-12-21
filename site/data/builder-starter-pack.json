@@ -7,15 +7,15 @@
     "builder_posture": "read-only-first"
   },
   "launch_contract": {
-    "cli_discovery": "PYTHONPATH=src uv run python -m dealwatcherer --help",
-    "cli_builder_starter_pack": "PYTHONPATH=src uv run python -m dealwatcherer builder-starter-pack --json",
-    "cli_builder_client_config": "PYTHONPATH=src uv run python -m dealwatcherer builder-client-config <client> --json",
-    "cli_builder_client_configs": "PYTHONPATH=src uv run python -m dealwatcherer builder-client-config --all --json",
-    "http_server": "PYTHONPATH=src uv run python -m dealwatcherer server",
-    "mcp_inventory": "PYTHONPATH=src uv run python -m dealwatcherer.mcp list-tools --json",
-    "mcp_client_starters": "PYTHONPATH=src uv run python -m dealwatcherer.mcp client-starters --json",
-    "mcp_stdio": "PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio",
-    "mcp_streamable_http": "PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport streamable-http",
+    "cli_discovery": "PYTHONPATH=src uv run python -m dealwatcher --help",
+    "cli_builder_starter_pack": "PYTHONPATH=src uv run python -m dealwatcher builder-starter-pack --json",
+    "cli_builder_client_config": "PYTHONPATH=src uv run python -m dealwatcher builder-client-config <client> --json",
+    "cli_builder_client_configs": "PYTHONPATH=src uv run python -m dealwatcher builder-client-config --all --json",
+    "http_server": "PYTHONPATH=src uv run python -m dealwatcher server",
+    "mcp_inventory": "PYTHONPATH=src uv run python -m dealwatcher.mcp list-tools --json",
+    "mcp_client_starters": "PYTHONPATH=src uv run python -m dealwatcher.mcp client-starters --json",
+    "mcp_stdio": "PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio",
+    "mcp_streamable_http": "PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport streamable-http",
     "mcp_streamable_http_endpoint": "http://127.0.0.1:8000/mcp",
     "http_builder_client_config": "GET /api/runtime/builder-client-config/{client}",
     "http_builder_client_configs": "GET /api/runtime/builder-client-configs",
@@ -121,7 +121,7 @@
     "openclaw": "mcp_servers_registry_json"
   },
   "skill_pack": {
-    "path": "docs/integrations/skills/dealwatcherer-readonly-builder-skill.md",
+    "path": "docs/integrations/skills/dealwatcher-readonly-builder-skill.md",
     "intent": "Copyable builder skill card for coding agents that should stay inside the current read-only Dealwatcher contract."
   },
   "docs": {
@@ -130,61 +130,61 @@
     "prompt_starters": "docs/integrations/prompt-starters.md",
     "examples": "docs/integrations/examples/README.md",
     "skills": "docs/integrations/skills/README.md",
-    "substrate_phase1": "docs/roadmaps/dealwatcherer-api-mcp-substrate-phase1.md"
+    "substrate_phase1": "docs/roadmaps/dealwatcher-api-mcp-substrate-phase1.md"
   },
   "public_builder_page": "site/builders.html",
   "warning": "This static builder starter pack mirrors repo-owned starter and distribution-candidate metadata for the public proof surface. It does not prove a hosted runtime, official listing, or write-capable MCP surface.",
   "repo_distribution_artifacts": {
-    "claude_code_bundle": "plugins/dealwatcherer-builder-pack/.claude-plugin/plugin.json",
-    "codex_bundle": "plugins/dealwatcherer-builder-pack/.codex-plugin/plugin.json",
+    "claude_code_bundle": "plugins/dealwatcher-builder-pack/.claude-plugin/plugin.json",
+    "codex_bundle": "plugins/dealwatcher-builder-pack/.codex-plugin/plugin.json",
     "claude_marketplace": ".claude-plugin/marketplace.json",
     "codex_marketplace": "marketplace.json"
   },
   "docs_urls": {
-    "builder_pack": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/README.md",
-    "config_recipes": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/config-recipes.md",
-    "prompt_starters": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/prompt-starters.md",
-    "examples": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/examples/README.md",
-    "skills": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/skills/README.md",
-    "substrate_phase1": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/roadmaps/dealwatcherer-api-mcp-substrate-phase1.md"
+    "builder_pack": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/README.md",
+    "config_recipes": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/config-recipes.md",
+    "prompt_starters": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/prompt-starters.md",
+    "examples": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/examples/README.md",
+    "skills": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/skills/README.md",
+    "substrate_phase1": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/roadmaps/dealwatcher-api-mcp-substrate-phase1.md"
   },
-  "public_builder_page_url": "https://xiaojiou176-open.github.io/dealwatcherer/builders.html",
+  "public_builder_page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
   "client_starter_urls": {
-    "claude_code": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/prompts/claude-code-starter.md",
-    "codex": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/prompts/codex-starter.md",
-    "openhands": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/prompts/openhands-starter.md",
-    "opencode": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/prompts/opencode-starter.md",
-    "openclaw": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/prompts/openclaw-starter.md"
+    "claude_code": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/prompts/claude-code-starter.md",
+    "codex": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/prompts/codex-starter.md",
+    "openhands": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/prompts/openhands-starter.md",
+    "opencode": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/prompts/opencode-starter.md",
+    "openclaw": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/prompts/openclaw-starter.md"
   },
   "client_skill_card_urls": {
-    "claude_code": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/skills/claude-code-readonly-builder-skill.md",
-    "codex": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/skills/codex-readonly-builder-skill.md",
-    "openhands": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/skills/openhands-readonly-builder-skill.md",
-    "opencode": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/skills/opencode-readonly-builder-skill.md",
-    "openclaw": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/skills/openclaw-readonly-builder-skill.md"
+    "claude_code": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/skills/claude-code-readonly-builder-skill.md",
+    "codex": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/skills/codex-readonly-builder-skill.md",
+    "openhands": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/skills/openhands-readonly-builder-skill.md",
+    "opencode": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/skills/opencode-readonly-builder-skill.md",
+    "openclaw": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/skills/openclaw-readonly-builder-skill.md"
   },
   "client_adapter_recipe_urls": {
-    "claude_code": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/recipes/claude-code.md",
-    "codex": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/recipes/codex.md",
-    "openhands": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/recipes/openhands.md",
-    "opencode": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/recipes/opencode.md",
-    "openclaw": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/recipes/openclaw.md"
+    "claude_code": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/recipes/claude-code.md",
+    "codex": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/recipes/codex.md",
+    "openhands": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/recipes/openhands.md",
+    "opencode": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/recipes/opencode.md",
+    "openclaw": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/recipes/openclaw.md"
   },
   "client_wrapper_example_urls": {
-    "claude_code": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/examples/claude-code.mcp.json",
-    "codex": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/examples/codex-mcp-config.toml",
-    "openhands": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/examples/openhands-config.toml",
-    "opencode": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/examples/opencode.jsonc",
-    "openclaw": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/docs/integrations/examples/openclaw-mcp-servers.json"
+    "claude_code": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/examples/claude-code.mcp.json",
+    "codex": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/examples/codex-mcp-config.toml",
+    "openhands": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/examples/openhands-config.toml",
+    "opencode": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/examples/opencode.jsonc",
+    "openclaw": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/examples/openclaw-mcp-servers.json"
   },
   "export_kind": "public_builder_starter_pack",
   "static_surface": "github_pages_proof",
-  "page_url": "https://xiaojiou176-open.github.io/dealwatcherer/builders.html",
-  "mirror_url": "https://xiaojiou176-open.github.io/dealwatcherer/data/builder-starter-pack.json",
+  "page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
+  "mirror_url": "https://xiaojiou176-open.github.io/dealwatcher/data/builder-starter-pack.json",
   "repo_distribution_artifact_urls": {
-    "claude_code_bundle": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/plugins/dealwatcherer-builder-pack/.claude-plugin/plugin.json",
-    "codex_bundle": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/plugins/dealwatcherer-builder-pack/.codex-plugin/plugin.json",
-    "claude_marketplace": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/.claude-plugin/marketplace.json",
-    "codex_marketplace": "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/marketplace.json"
+    "claude_code_bundle": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/plugins/dealwatcher-builder-pack/.claude-plugin/plugin.json",
+    "codex_bundle": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/plugins/dealwatcher-builder-pack/.codex-plugin/plugin.json",
+    "claude_marketplace": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/.claude-plugin/marketplace.json",
+    "codex_marketplace": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/marketplace.json"
   }
 }

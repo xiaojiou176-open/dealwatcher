@@ -1,17 +1,17 @@
 {
-  "name": "dealwatcherer",
+  "name": "dealwatcher",
   "transport": "stdio",
   "command": "uv",
   "args": [
     "run",
     "python",
     "-m",
-    "dealwatcherer.mcp",
+    "dealwatcher.mcp",
     "serve",
     "--transport",
     "stdio"
   ],
-  "cwd": "/absolute/path/to/dealwatcherer",
+  "cwd": "/absolute/path/to/dealwatcher",
   "env": {
     "PYTHONPATH": "src"
   },

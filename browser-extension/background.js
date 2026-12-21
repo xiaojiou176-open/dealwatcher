@@ -1,4 +1,4 @@
-const CONTEXT_MENU_ID = "dealwatcherer-open-compare";
+const CONTEXT_MENU_ID = "dealwatcher-open-compare";
 const DEFAULT_BASE_URL = "http://127.0.0.1:5173";
 
 function normalizeBaseUrl(raw) {
@@ -7,15 +7,15 @@ function normalizeBaseUrl(raw) {
 }
 
 async function getBaseUrl() {
-  const payload = await chrome.storage.sync.get({ dealwatchererBaseUrl: DEFAULT_BASE_URL });
-  return normalizeBaseUrl(payload.dealwatchererBaseUrl);
+  const payload = await chrome.storage.sync.get({ dealwatcherBaseUrl: DEFAULT_BASE_URL });
+  return normalizeBaseUrl(payload.dealwatcherBaseUrl);
 }
 
 function buildCompareUrl(baseUrl, submittedUrl) {
   const target = new URL(baseUrl);
   target.hash = "#compare";
   if (submittedUrl) {
-    target.searchParams.set("dealwatcherer_submitted_url", submittedUrl);
+    target.searchParams.set("dealwatcher_submitted_url", submittedUrl);
   }
   return target.toString();
 }

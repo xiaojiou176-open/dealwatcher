@@ -1,12 +1,12 @@
 {
-  "name": "dealwatcherer-builders",
+  "name": "dealwatcher-builders",
   "owner": {
     "name": "xiaojiou176-open"
   },
   "plugins": [
     {
-      "name": "dealwatcherer-builder-pack",
-      "source": "./plugins/dealwatcherer-builder-pack"
+      "name": "dealwatcher-builder-pack",
+      "source": "./plugins/dealwatcher-builder-pack"
     }
   ]
 }

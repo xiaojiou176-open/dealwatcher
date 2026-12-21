@@ -11,21 +11,21 @@ from scripts.shared.browser_instance_identity import (
 
 def test_build_browser_identity_page_html_contains_required_fields() -> None:
     html = build_browser_identity_page_html(
-        repo_label="dealwatcherer",
-        repo_root="/tmp/dealwatcherer",
+        repo_label="dealwatcher",
+        repo_root="/tmp/dealwatcher",
         cdp_url="http://127.0.0.1:9333",
         cdp_port=9333,
         user_data_dir="/tmp/chrome-user-data",
-        profile_name="dealwatcherer",
+        profile_name="dealwatcher",
         profile_directory="Profile 21",
         accent="#0f766e",
         monogram="DW",
         quick_links=[("Target account", "https://www.target.com/account")],
     )
 
-    assert "dealwatcherer · 9333 · browser lane" in html
+    assert "dealwatcher · 9333 · browser lane" in html
     assert "http://127.0.0.1:9333" in html
-    assert "/tmp/dealwatcherer" in html
+    assert "/tmp/dealwatcher" in html
     assert "/tmp/chrome-user-data" in html
     assert "Profile 21" in html
     assert "Target account" in html
@@ -42,7 +42,7 @@ def test_write_browser_identity_page_writes_under_runtime_cache(tmp_path: Path) 
         cdp_url="http://127.0.0.1:9333",
         cdp_port=9333,
         user_data_dir="/tmp/chrome-user-data",
-        profile_name="dealwatcherer",
+        profile_name="dealwatcher",
         profile_directory="Profile 21",
         quick_links=[("Walmart account", "https://www.walmart.com/account")],
     )

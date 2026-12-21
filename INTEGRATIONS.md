@@ -6,8 +6,8 @@ Start here:
 
 - [`llms-install.md`](./llms-install.md)
 - [`docs/integrations/README.md`](./docs/integrations/README.md)
-- [`docs/roadmaps/dealwatcherer-api-mcp-substrate-phase1.md`](./docs/roadmaps/dealwatcherer-api-mcp-substrate-phase1.md)
-- [`plugins/dealwatcherer-builder-pack/README.md`](./plugins/dealwatcherer-builder-pack/README.md)
+- [`docs/roadmaps/dealwatcher-api-mcp-substrate-phase1.md`](./docs/roadmaps/dealwatcher-api-mcp-substrate-phase1.md)
+- [`plugins/dealwatcher-builder-pack/README.md`](./plugins/dealwatcher-builder-pack/README.md)
 
 Truthful status:
 

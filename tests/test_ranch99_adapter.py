@@ -2,12 +2,12 @@ import sys
 
 import pytest
 
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.infra.config import Settings
-from dealwatcherer.stores.ranch99 import adapter as ranch99_adapter_module
-from dealwatcherer.stores.ranch99.adapter import Ranch99Adapter
-from dealwatcherer.stores.ranch99.discovery import Ranch99Discovery
-from dealwatcherer.stores.ranch99.parser import Ranch99Parser
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.infra.config import Settings
+from dealwatcher.stores.ranch99 import adapter as ranch99_adapter_module
+from dealwatcher.stores.ranch99.adapter import Ranch99Adapter
+from dealwatcher.stores.ranch99.discovery import Ranch99Discovery
+from dealwatcher.stores.ranch99.parser import Ranch99Parser
 
 
 class _FakePage:

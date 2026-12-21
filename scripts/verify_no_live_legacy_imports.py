@@ -7,15 +7,15 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = [
-    ROOT / "src/dealwatcherer/api",
-    ROOT / "src/dealwatcherer/application",
-    ROOT / "src/dealwatcherer/worker",
-    ROOT / "src/dealwatcherer/persistence",
+    ROOT / "src/dealwatcher/api",
+    ROOT / "src/dealwatcher/application",
+    ROOT / "src/dealwatcher/worker",
+    ROOT / "src/dealwatcher/persistence",
     ROOT / "scripts/product_smoke.py",
     ROOT / "scripts/smoke_product.sh",
 ]
 PATTERNS = [
-    re.compile(r"\bfrom\s+dealwatcherer\.legacy\.db_repo\s+import\b"),
+    re.compile(r"\bfrom\s+dealwatcher\.legacy\.db_repo\s+import\b"),
     re.compile(r"\bDatabaseRepository\b"),
     re.compile(r"\blegacy-import\b"),
     re.compile(r"\blegacy-maintenance\b"),

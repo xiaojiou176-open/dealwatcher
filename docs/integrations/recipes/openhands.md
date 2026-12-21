@@ -10,7 +10,7 @@
 ## Repo-owned launch command
 
 ```bash
-PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio
+PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio
 ```
 
 ## OpenHands wrapper example
@@ -21,7 +21,7 @@ The current local Dealwatcher translation looks like:
 ```toml
 [mcp]
 stdio_servers = [
-  { name = "dealwatcherer", command = "uv", args = ["run", "python", "-m", "dealwatcherer.mcp", "serve", "--transport", "stdio"], env = { PYTHONPATH = "src" } }
+  { name = "dealwatcher", command = "uv", args = ["run", "python", "-m", "dealwatcher.mcp", "serve", "--transport", "stdio"], env = { PYTHONPATH = "src" } }
 ]
 ```
 

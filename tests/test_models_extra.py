@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from dealwatcherer.core.models import AnomalyReason, DealEvent, Offer, PriceContext, RunStats
+from dealwatcher.core.models import AnomalyReason, DealEvent, Offer, PriceContext, RunStats
 
 
 def test_price_context_hash_stable() -> None:

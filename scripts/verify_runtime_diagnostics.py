@@ -7,17 +7,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 FORBIDDEN_SNIPPETS = {
-    ROOT / "src" / "dealwatcherer" / "application" / "services.py": [
+    ROOT / "src" / "dealwatcher" / "application" / "services.py": [
         "run.error_message = str(exc)",
         "task.last_error_message = str(exc)",
     ],
 }
 
 ALLOWED_PRINT_FILES = {
-    ROOT / "src" / "dealwatcherer" / "cli.py",
-    ROOT / "src" / "dealwatcherer" / "mcp" / "server.py",
-    ROOT / "src" / "dealwatcherer" / "runtime_preflight.py",
-    ROOT / "src" / "dealwatcherer" / "stores" / "base_adapter.py",
+    ROOT / "src" / "dealwatcher" / "cli.py",
+    ROOT / "src" / "dealwatcher" / "mcp" / "server.py",
+    ROOT / "src" / "dealwatcher" / "runtime_preflight.py",
+    ROOT / "src" / "dealwatcher" / "stores" / "base_adapter.py",
 }
 
 

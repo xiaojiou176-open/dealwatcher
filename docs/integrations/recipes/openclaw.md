@@ -10,7 +10,7 @@
 ## Repo-owned launch command
 
 ```bash
-PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio
+PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio
 ```
 
 ## OpenClaw wrapper example
@@ -22,9 +22,9 @@ The current Dealwatcher translation looks like:
 {
   "mcp": {
     "servers": {
-      "dealwatcherer": {
+      "dealwatcher": {
         "command": "uv",
-        "args": ["run", "python", "-m", "dealwatcherer.mcp", "serve", "--transport", "stdio"],
+        "args": ["run", "python", "-m", "dealwatcher.mcp", "serve", "--transport", "stdio"],
         "env": {
           "PYTHONPATH": "src"
         }

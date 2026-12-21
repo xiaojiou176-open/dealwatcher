@@ -19,9 +19,9 @@ REQUIRED_SNIPPETS = {
         "Verification Lanes",
         "Compare Preview",
         "compare-aware watch group",
-        "python -m dealwatcherer server",
-        "python -m dealwatcherer worker",
-        "python -m dealwatcherer bootstrap-owner",
+        "python -m dealwatcher server",
+        "python -m dealwatcher worker",
+        "python -m dealwatcher bootstrap-owner",
     ],
     ROOT / "CONTRIBUTING.md": [
         "Keep changes surgical",

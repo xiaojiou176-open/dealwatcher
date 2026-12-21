@@ -1,6 +1,6 @@
 import pytest
 
-from dealwatcherer.stores.walmart.discovery import WalmartDiscovery
+from dealwatcher.stores.walmart.discovery import WalmartDiscovery
 
 
 @pytest.mark.asyncio

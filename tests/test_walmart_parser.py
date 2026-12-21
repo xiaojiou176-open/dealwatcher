@@ -1,9 +1,9 @@
 import pytest
 
-from dealwatcherer.core.models import PriceContext, SkipReason
-from dealwatcherer.core.validator import DataValidator
-from dealwatcherer.stores.base_adapter import SkipParse
-from dealwatcherer.stores.walmart.parser import WalmartParser
+from dealwatcher.core.models import PriceContext, SkipReason
+from dealwatcher.core.validator import DataValidator
+from dealwatcher.stores.base_adapter import SkipParse
+from dealwatcher.stores.walmart.parser import WalmartParser
 
 
 class _FakePage:

@@ -2,31 +2,31 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Dealwatcher Updates</title>
   <subtitle>Canonical release and changelog entrypoints for Dealwatcher.</subtitle>
-  <link href="https://xiaojiou176-open.github.io/dealwatcherer/feed.xml" rel="self" />
-  <link href="https://xiaojiou176-open.github.io/dealwatcherer/" />
-  <id>https://xiaojiou176-open.github.io/dealwatcherer/feed.xml</id>
+  <link href="https://xiaojiou176-open.github.io/dealwatcher/feed.xml" rel="self" />
+  <link href="https://xiaojiou176-open.github.io/dealwatcher/" />
+  <id>https://xiaojiou176-open.github.io/dealwatcher/feed.xml</id>
   <updated>2026-03-25T11:02:00Z</updated>
   <author>
     <name>Dealwatcher</name>
   </author>
   <entry>
     <title>Latest release notes</title>
-    <link href="https://github.com/xiaojiou176-open/dealwatcherer/releases/latest" />
-    <id>https://github.com/xiaojiou176-open/dealwatcherer/releases/latest</id>
+    <link href="https://github.com/xiaojiou176-open/dealwatcher/releases/latest" />
+    <id>https://github.com/xiaojiou176-open/dealwatcher/releases/latest</id>
     <updated>2026-03-27T00:00:00Z</updated>
     <summary>The stable entrypoint for the newest Dealwatcher release notes and public change summary. Latest tagged release: v0.1.2.</summary>
   </entry>
   <entry>
     <title>Release history</title>
-    <link href="https://github.com/xiaojiou176-open/dealwatcherer/releases" />
-    <id>https://github.com/xiaojiou176-open/dealwatcherer/releases</id>
+    <link href="https://github.com/xiaojiou176-open/dealwatcher/releases" />
+    <id>https://github.com/xiaojiou176-open/dealwatcher/releases</id>
     <updated>2026-03-27T00:00:00Z</updated>
     <summary>The canonical GitHub release history for Dealwatcher without copying version text into site pages.</summary>
   </entry>
   <entry>
     <title>Changelog</title>
-    <link href="https://github.com/xiaojiou176-open/dealwatcherer/blob/main/CHANGELOG.md" />
-    <id>https://github.com/xiaojiou176-open/dealwatcherer/blob/main/CHANGELOG.md</id>
+    <link href="https://github.com/xiaojiou176-open/dealwatcher/blob/main/CHANGELOG.md" />
+    <id>https://github.com/xiaojiou176-open/dealwatcher/blob/main/CHANGELOG.md</id>
     <updated>2026-03-27T00:00:00Z</updated>
     <summary>The repository changelog remains the written release ledger behind the public release surface.</summary>
   </entry>

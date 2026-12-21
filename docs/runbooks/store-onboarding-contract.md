@@ -17,10 +17,10 @@ This runbook does not define "how to write elegant code." It defines:
 
 Every new store must provide all of the following:
 
-1. A live adapter in `src/dealwatcherer/stores/<store>/adapter.py`
+1. A live adapter in `src/dealwatcher/stores/<store>/adapter.py`
 2. A parser contract path covered by `tests/test_adapter_contracts.py`
-3. An entry in `src/dealwatcherer/stores/manifest.py`
-4. A registry entry in `src/dealwatcherer/stores/__init__.py`
+3. An entry in `src/dealwatcher/stores/manifest.py`
+4. A registry entry in `src/dealwatcher/stores/__init__.py`
 5. A clear answer to:
    - how discovery works
    - how parsing works
@@ -169,8 +169,8 @@ New stores should stay disabled by default until:
 
 ## Related files
 
-- [`src/dealwatcherer/stores/manifest.py`](../../src/dealwatcherer/stores/manifest.py)
-- [`src/dealwatcherer/stores/__init__.py`](../../src/dealwatcherer/stores/__init__.py)
-- [`src/dealwatcherer/persistence/store_bindings.py`](../../src/dealwatcherer/persistence/store_bindings.py)
+- [`src/dealwatcher/stores/manifest.py`](../../src/dealwatcher/stores/manifest.py)
+- [`src/dealwatcher/stores/__init__.py`](../../src/dealwatcher/stores/__init__.py)
+- [`src/dealwatcher/persistence/store_bindings.py`](../../src/dealwatcher/persistence/store_bindings.py)
 - [`tests/test_adapter_contracts.py`](../../tests/test_adapter_contracts.py)
 - [`scripts/verify_store_capability_registry.py`](../../scripts/verify_store_capability_registry.py)

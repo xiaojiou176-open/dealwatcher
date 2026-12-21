@@ -16,7 +16,7 @@ def test_scan_repository_flags_shell_primitives(tmp_path: Path) -> None:
         "\n".join(
             [
                 "killall Google Chrome",
-                "pkill -f dealwatcherer",
+                "pkill -f dealwatcher",
                 "kill -9 12345",
             ]
         ),

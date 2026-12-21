@@ -8,12 +8,12 @@ from pathlib import Path
 import pytest
 from sqlalchemy import select
 
-from dealwatcherer.application import services as services_module
-from dealwatcherer.application.services import ProductService
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.infra.config import Settings, settings
-import dealwatcherer.persistence.store_bindings as store_bindings_module
-from dealwatcherer.persistence.models import (
+from dealwatcher.application import services as services_module
+from dealwatcher.application.services import ProductService
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.infra.config import Settings, settings
+import dealwatcher.persistence.store_bindings as store_bindings_module
+from dealwatcher.persistence.models import (
     CanonicalProduct,
     DeliveryEvent,
     EffectivePriceSnapshot,
@@ -25,10 +25,10 @@ from dealwatcherer.persistence.models import (
     WatchGroupRun,
     WatchTask,
 )
-from dealwatcherer.persistence.session import create_session_factory, get_session_factory, init_product_database
-from dealwatcherer.persistence.store_bindings import sync_store_adapter_bindings
-from dealwatcherer.providers.cashback.base import CashbackQuoteResult
-from dealwatcherer.providers.email.base import EmailDispatchResult
+from dealwatcher.persistence.session import create_session_factory, get_session_factory, init_product_database
+from dealwatcher.persistence.store_bindings import sync_store_adapter_bindings
+from dealwatcher.providers.cashback.base import CashbackQuoteResult
+from dealwatcher.providers.email.base import EmailDispatchResult
 
 
 class _FakeCashbackProvider:
@@ -2023,7 +2023,7 @@ async def test_product_service_watch_group_detail_includes_fake_ai_explain(tmp_p
             ZIP_CODE="98004",
             USE_LLM=True,
             AI_PROVIDER="fake",
-            AI_MODEL="dealwatcherer-fake-v1",
+            AI_MODEL="dealwatcher-fake-v1",
             AI_GROUP_EXPLAIN_ENABLED=True,
         ),
         cashback_provider=_FakeCashbackProvider(),
@@ -2437,9 +2437,9 @@ async def test_product_service_builder_starter_pack_reports_current_builder_cont
     payload = await service.get_builder_starter_pack()
 
     assert payload["surface_version"] == "phase1"
-    assert payload["launch_contract"]["mcp_inventory"].endswith("dealwatcherer.mcp list-tools --json")
-    assert payload["launch_contract"]["cli_builder_starter_pack"].endswith("dealwatcherer builder-starter-pack --json")
-    assert payload["launch_contract"]["mcp_client_starters"].endswith("dealwatcherer.mcp client-starters --json")
+    assert payload["launch_contract"]["mcp_inventory"].endswith("dealwatcher.mcp list-tools --json")
+    assert payload["launch_contract"]["cli_builder_starter_pack"].endswith("dealwatcher builder-starter-pack --json")
+    assert payload["launch_contract"]["mcp_client_starters"].endswith("dealwatcher.mcp client-starters --json")
     assert payload["client_starters"]["openclaw"] == "docs/integrations/prompts/openclaw-starter.md"
     assert (
         payload["client_skill_cards"]["openclaw"]
@@ -2459,13 +2459,13 @@ async def test_product_service_builder_starter_pack_reports_current_builder_cont
     assert payload["client_wrapper_examples"]["openclaw"] == "docs/integrations/examples/openclaw-mcp-servers.json"
     assert payload["client_wrapper_sources"]["openclaw"] == "https://docs.openclaw.ai/cli/mcp"
     assert payload["client_wrapper_surfaces"]["openhands"] == "config_toml_mcp_stdio_servers"
-    assert payload["launch_contract"]["mcp_streamable_http"].endswith("dealwatcherer.mcp serve --transport streamable-http")
+    assert payload["launch_contract"]["mcp_streamable_http"].endswith("dealwatcher.mcp serve --transport streamable-http")
     assert payload["launch_contract"]["mcp_streamable_http_endpoint"] == "http://127.0.0.1:8000/mcp"
     assert "write-side MCP" in payload["deferred"]
     assert payload["docs"]["config_recipes"] == "docs/integrations/config-recipes.md"
     assert payload["docs"]["skills"] == "docs/integrations/skills/README.md"
     assert payload["public_builder_page"] == "site/builders.html"
-    assert payload["skill_pack"]["path"] == "docs/integrations/skills/dealwatcherer-readonly-builder-skill.md"
+    assert payload["skill_pack"]["path"] == "docs/integrations/skills/dealwatcher-readonly-builder-skill.md"
 
 
 @pytest.mark.asyncio
@@ -2611,7 +2611,7 @@ async def test_product_service_store_onboarding_cockpit_reports_real_store_truth
     assert payload["onboarding_contract"]["runtime_binding_truth"] != []
     assert payload["onboarding_contract"]["limited_support_contract"] != []
     assert "./scripts/test.sh -q tests/test_adapter_contracts.py" in payload["onboarding_contract"]["verification_commands"]
-    assert payload["onboarding_contract"]["required_files"][0]["path_template"] == "src/dealwatcherer/stores/<store>/adapter.py"
+    assert payload["onboarding_contract"]["required_files"][0]["path_template"] == "src/dealwatcher/stores/<store>/adapter.py"
 
 
 @pytest.mark.asyncio
@@ -2921,7 +2921,7 @@ async def test_product_service_recovery_inbox_includes_fake_ai_copilot(tmp_path)
             ZIP_CODE="98004",
             USE_LLM=True,
             AI_PROVIDER="fake",
-            AI_MODEL="dealwatcherer-fake-v1",
+            AI_MODEL="dealwatcher-fake-v1",
             AI_RECOVERY_COPILOT_ENABLED=True,
         ),
     )

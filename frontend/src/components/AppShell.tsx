@@ -96,7 +96,7 @@ export function AppShell(props: { children: ComponentChildren }) {
   ];
 
   return (
-    <div class="shell-root bg-mesh grid-fade" data-theme="dealwatcherer">
+    <div class="shell-root bg-mesh grid-fade" data-theme="dealwatcher">
       <a class="skip-link" href="#main-content">
         {t("common.skipToMain")}
       </a>

@@ -1,4 +1,4 @@
 [mcp]
 stdio_servers = [
-  { name = "dealwatcherer", command = "uv", args = ["run", "python", "-m", "dealwatcherer.mcp", "serve", "--transport", "stdio"], env = { PYTHONPATH = "src" } }
+  { name = "dealwatcher", command = "uv", args = ["run", "python", "-m", "dealwatcher.mcp", "serve", "--transport", "stdio"], env = { PYTHONPATH = "src" } }
 ]

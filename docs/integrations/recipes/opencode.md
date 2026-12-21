@@ -10,7 +10,7 @@
 ## Repo-owned launch command
 
 ```bash
-PYTHONPATH=src uv run python -m dealwatcherer.mcp serve --transport stdio
+PYTHONPATH=src uv run python -m dealwatcher.mcp serve --transport stdio
 ```
 
 ## OpenCode wrapper example
@@ -22,9 +22,9 @@ The current Dealwatcher translation looks like:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "dealwatcherer": {
+    "dealwatcher": {
       "type": "local",
-      "command": ["uv", "run", "python", "-m", "dealwatcherer.mcp", "serve", "--transport", "stdio"],
+      "command": ["uv", "run", "python", "-m", "dealwatcher.mcp", "serve", "--transport", "stdio"],
       "environment": {
         "PYTHONPATH": "src"
       },

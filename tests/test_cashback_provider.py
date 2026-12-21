@@ -3,8 +3,8 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from dealwatcherer.providers.cashback.base import CashbackQuotePayload
-from dealwatcherer.providers.cashback.cashback_monitor import CashbackMonitorProvider
+from dealwatcher.providers.cashback.base import CashbackQuotePayload
+from dealwatcher.providers.cashback.cashback_monitor import CashbackMonitorProvider
 
 
 class _FakeClient:
@@ -28,7 +28,7 @@ class _FakeClient:
 
 @pytest.mark.asyncio
 async def test_cashback_monitor_provider_parses_percent(monkeypatch) -> None:
-    monkeypatch.setattr("dealwatcherer.providers.cashback.cashback_monitor.httpx.AsyncClient", _FakeClient)
+    monkeypatch.setattr("dealwatcher.providers.cashback.cashback_monitor.httpx.AsyncClient", _FakeClient)
     provider = CashbackMonitorProvider()
     quote = await provider.fetch_quote(
         CashbackQuotePayload(
