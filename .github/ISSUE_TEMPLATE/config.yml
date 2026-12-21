@@ -1,14 +1,14 @@
 blank_issues_enabled: false
 contact_links:
   - name: Ask a usage question
-    url: https://github.com/xiaojiou176-open/dealwatcherer/discussions/categories/q-a
+    url: https://github.com/xiaojiou176-open/dealwatcher/discussions/categories/q-a
     about: Ask product usage questions in Discussions / Q&A.
   - name: Release notes and product updates
-    url: https://github.com/xiaojiou176-open/dealwatcherer/discussions
+    url: https://github.com/xiaojiou176-open/dealwatcher/discussions
     about: Follow public product updates and release notes.
   - name: Security issue
-    url: https://github.com/xiaojiou176-open/dealwatcherer/security/advisories/new
+    url: https://github.com/xiaojiou176-open/dealwatcher/security/advisories/new
     about: Report security vulnerabilities privately.
   - name: Product support
-    url: https://github.com/xiaojiou176-open/dealwatcherer/blob/main/SUPPORT.md
+    url: https://github.com/xiaojiou176-open/dealwatcher/blob/main/SUPPORT.md
     about: Read support guidance before opening an issue.

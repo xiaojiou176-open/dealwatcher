@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from dealwatcherer.jobs.artifact_audit import ArtifactAuditJob
+from dealwatcher.jobs.artifact_audit import ArtifactAuditJob
 
 
 def _write_ndjson(path: Path, entries: list[dict]) -> None:
@@ -286,7 +286,7 @@ def test_artifact_audit_job_cli_main(monkeypatch, tmp_path: Path) -> None:
         ],
     )
 
-    from dealwatcherer.jobs import artifact_audit
+    from dealwatcher.jobs import artifact_audit
 
     try:
         artifact_audit.main()

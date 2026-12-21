@@ -19,9 +19,9 @@ COPY . /app
 
 RUN uv sync --frozen --no-dev --no-editable
 RUN python -m playwright install chromium
-RUN useradd --create-home --home-dir /home/dealwatcherer --shell /usr/sbin/nologin dealwatcherer \
-    && chown -R dealwatcherer:dealwatcherer /app
+RUN useradd --create-home --home-dir /home/dealwatcher --shell /usr/sbin/nologin dealwatcher \
+    && chown -R dealwatcher:dealwatcher /app
 
-USER dealwatcherer
+USER dealwatcher
 
-CMD ["python", "-m", "dealwatcherer", "server"]
+CMD ["python", "-m", "dealwatcher", "server"]

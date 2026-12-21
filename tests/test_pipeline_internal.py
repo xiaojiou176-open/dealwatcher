@@ -2,10 +2,10 @@ from datetime import datetime, timezone
 
 import pytest
 
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.core.pipeline import MonitoringPipeline
-from dealwatcherer.infra.config import Settings
-from dealwatcherer.stores.base_adapter import BaseStoreAdapter
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.core.pipeline import MonitoringPipeline
+from dealwatcher.infra.config import Settings
+from dealwatcher.stores.base_adapter import BaseStoreAdapter
 
 
 class _DummyRepo:

@@ -1,6 +1,6 @@
 import pytest
 
-from dealwatcherer.stores.safeway.discovery import SafewayDiscovery
+from dealwatcher.stores.safeway.discovery import SafewayDiscovery
 
 
 @pytest.mark.asyncio

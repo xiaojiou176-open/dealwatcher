@@ -1,8 +1,8 @@
 import pytest
 
-from dealwatcherer.core.models import PriceContext, SkipReason
-from dealwatcherer.stores.base_adapter import SkipParse
-from dealwatcherer.stores.safeway.parser import SafewayParser
+from dealwatcher.core.models import PriceContext, SkipReason
+from dealwatcher.stores.base_adapter import SkipParse
+from dealwatcher.stores.safeway.parser import SafewayParser
 
 
 class _FakePage:

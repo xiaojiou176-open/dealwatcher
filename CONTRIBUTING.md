@@ -28,13 +28,15 @@ The goal is not to add noise. The best contribution is one that makes Dealwatche
 ./scripts/bootstrap.sh
 cp .env.example .env
 python3 scripts/install_git_hooks.py
-PYTHONPATH=src uv run python -m dealwatcherer maintenance --dry-run
+PYTHONPATH=src uv run python -m dealwatcher maintenance --dry-run
 pre-commit run --all-files
 ```
 
 ## Canonical Toolchain
 
 - Python: use `uv sync --frozen --group dev`; `.venv` remains the repo-local environment created and managed by uv.
+
+  If pytest stops during collection with `No module named 'sqlalchemy'`, run that sync from the repository root and retry with `./scripts/test.sh -q tests/test_docs_truth_paths.py`. The script uses `.venv/bin/python` when present. No global Python installation needs to change.
 - Frontend Node: use **Node 22.x** from the repository `.nvmrc`.
 - Package manager: use `corepack` + `pnpm`, with the canonical repo-local store at `.pnpm-store`.
 
@@ -58,7 +60,7 @@ boundary.
 ```bash
 nvm use
 corepack enable
-PYTHONPATH=src uv run python -m dealwatcherer maintenance --dry-run
+PYTHONPATH=src uv run python -m dealwatcher maintenance --dry-run
 pre-commit run --all-files
 ```
 
@@ -114,7 +116,7 @@ uvx --from zizmor==1.23.1 zizmor --persona regular --no-progress .github/workflo
 If your branch touches runtime hygiene, cache cleanup, or repo-local rebuildables, also run:
 
 ```bash
-PYTHONPATH=src uv run python -m dealwatcherer maintenance --dry-run
+PYTHONPATH=src uv run python -m dealwatcher maintenance --dry-run
 python3 scripts/cleanup_local_rebuildables.py --dry-run
 python3 scripts/verify_host_process_safety.py
 ```
@@ -210,7 +212,7 @@ trufflehog git --no-update file://"$PWD"
 
 Repository note:
 
-- `.gitleaksignore` is intentionally kept to suppress the known `server-main` false positive in `src/dealwatcherer/server.py`.
+- `.gitleaksignore` is intentionally kept to suppress the known `server-main` false positive in `src/dealwatcher/server.py`.
 - `.gitleaks.toml` now excludes gitignored local-only namespaces such as `.agents/`, `.codex/`, `.claude/`, and `.runtime-cache/` from filesystem-style scans so `gitleaks dir .` stays focused on the public/tracked surface instead of local developer noise.
 - Do not add new suppressions unless the finding is reproducibly false and the reason is documented in the pull request.
 
@@ -224,14 +226,14 @@ Repository note:
 
 Dealwatcher's canonical maintainer browser lane is now a repo-owned Google Chrome instance:
 
-- dedicated root: `~/.cache/dealwatcherer/browser/chrome-user-data`
-- canonical profile: `dealwatcherer` / `Profile 21`
+- dedicated root: `~/.cache/dealwatcher/browser/chrome-user-data`
+- canonical profile: `dealwatcher` / `Profile 21`
 - canonical CDP lane: `http://127.0.0.1:9333`
 
 Use the launcher first:
 
 ```bash
-./scripts/launch_dealwatcherer_chrome.sh
+./scripts/launch_dealwatcher_chrome.sh
 ```
 
 That helper launches or reuses one dedicated Dealwatcher browser lane and ensures:
@@ -243,13 +245,13 @@ That helper launches or reuses one dedicated Dealwatcher browser lane and ensure
 If you only need to re-anchor the current browser lane tabs without relaunching Chrome:
 
 ```bash
-python3 scripts/open_dealwatcherer_account_pages.py --env-file .env
+python3 scripts/open_dealwatcher_account_pages.py --env-file .env
 ```
 
 If you want a lightweight login-state snapshot after attach:
 
 ```bash
-PYTHONPATH=src .venv/bin/python scripts/report_dealwatcherer_login_state.py --env-file .env --json
+PYTHONPATH=src .venv/bin/python scripts/report_dealwatcher_login_state.py --env-file .env --json
 ```
 
 Optional human-facing identity overrides:

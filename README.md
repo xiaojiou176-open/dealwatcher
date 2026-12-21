@@ -2,16 +2,16 @@
   <img src="https://em-content.zobj.net/source/apple/391/shopping-bags_1f6cd-fe0f.png" width="120" alt="shopping bags" />
 </p>
 
-<h1 align="center">dealwatcherer</h1>
+<h1 align="center">dealwatcher</h1>
 
 <p align="center">
   <strong>let prices fight, you sit and watch</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/xiaojiou176-open/dealwatcherer/stargazers"><img src="https://img.shields.io/github/stars/xiaojiou176-open/dealwatcherer?style=flat&color=yellow" alt="Stars"></a>
-  <a href="https://github.com/xiaojiou176-open/dealwatcherer/commits/main"><img src="https://img.shields.io/github/last-commit/xiaojiou176-open/dealwatcherer?style=flat" alt="Last Commit"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/xiaojiou176-open/dealwatcherer?style=flat" alt="License"></a>
+  <a href="https://github.com/xiaojiou176-open/dealwatcher/stargazers"><img src="https://img.shields.io/github/stars/xiaojiou176-open/dealwatcher?style=flat&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/xiaojiou176-open/dealwatcher/commits/main"><img src="https://img.shields.io/github/last-commit/xiaojiou176-open/dealwatcher?style=flat" alt="Last Commit"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/xiaojiou176-open/dealwatcher?style=flat" alt="License"></a>
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 ---
 
-dealwatcherer watches the products you care about across vendors, replays history, and tells you when to pull the trigger. Browser extension and dashboard included.
+dealwatcher watches the products you care about across vendors, replays history, and tells you when to pull the trigger. Browser extension and dashboard included.
 
 ```
 ┌──────────────────────────────────────┐
@@ -41,10 +41,10 @@ dealwatcherer watches the products you care about across vendors, replays histor
 
 | Surface | What |
 |---|---|
-| `dealwatcherer core` | Price-monitoring engine. Crawl, normalize, score, alert. |
-| `dealwatcherer frontend` | Compare-first dashboard. See the deal, not the noise. |
-| `browser extension` | Right-click any product. dealwatcherer does the rest. |
-| `dealwatcherer worker` | Scheduled checks, alembic-backed history. |
+| `dealwatcher core` | Price-monitoring engine. Crawl, normalize, score, alert. |
+| `dealwatcher frontend` | Compare-first dashboard. See the deal, not the noise. |
+| `browser extension` | Right-click any product. dealwatcher does the rest. |
+| `dealwatcher worker` | Scheduled checks, alembic-backed history. |
 | `public skills` | Drop into Claude/Codex/OpenClaw and let the agent shop. |
 
 > [!IMPORTANT]
@@ -53,14 +53,14 @@ dealwatcherer watches the products you care about across vendors, replays histor
 ## Install
 
 ```bash
-git clone https://github.com/xiaojiou176-open/dealwatcherer.git
-cd dealwatcherer
+git clone https://github.com/xiaojiou176-open/dealwatcher.git
+cd dealwatcher
 # follow the per-stack quickstart in INSTALL.md or docs/
 ```
 
 Three commands. No `curl | sh`. No login. Read what you run.
 
-Install break? Open your favorite agent and say *"Read AGENTS.md and bootstrap dealwatcherer for me."* Agent fix own brain. Long version: [`docs/`](./docs/).
+Install break? Open your favorite agent and say *"Read AGENTS.md and bootstrap dealwatcher for me."* Agent fix own brain. Long version: [`docs/`](./docs/).
 
 ## How It Work
 
@@ -69,7 +69,7 @@ The repo is seven layers — exactly the seven commits in `git log`. New work go
 | Layer | What |
 |---|---|
 | `chore: scaffold` | License, governance, hygiene gates, CI scaffolding. |
-| `feat(core)` | The primary engine. The reason dealwatcherer exists. |
+| `feat(core)` | The primary engine. The reason dealwatcher exists. |
 | `feat(modules)` | Packages, adapters, services, plugins. The second floor. |
 | `feat(contracts)` | Schemas, configs, public boundaries. Other code talks here. |
 | `test:` | Receipts. Everything in this layer must run. |
@@ -80,14 +80,14 @@ The repo is seven layers — exactly the seven commits in `git log`. New work go
 
 ## Ecosystem
 
-dealwatcherer lives in the **yard family**: seven yards. one philosophy: structured input, structured output, structured proof.
+dealwatcher lives in the **yard family**: seven yards. one philosophy: structured input, structured output, structured proof.
 
 | Repo | What |
 |---|---|
 | [**switchyard**](https://github.com/xiaojiou176-open/switchyard) | model & agent runtime switch board |
 | [**browserclickyard**](https://github.com/xiaojiou176-open/browserclickyard) | your AI clicks, your browser obeys |
 | [**noteyard**](https://github.com/xiaojiou176-open/noteyard) | your Apple Notes never really die |
-| [**dealwatcherer**](https://github.com/xiaojiou176-open/dealwatcherer) *(you here)* | let prices fight, you sit and watch |
+| [**dealwatcher**](https://github.com/xiaojiou176-open/dealwatcher) *(you here)* | let prices fight, you sit and watch |
 | [**docyard**](https://github.com/xiaojiou176-open/docyard) | docs site in, markdown out, no scraping by hand |
 | [**fileyard**](https://github.com/xiaojiou176-open/fileyard) | messy folders in, organized library out |
 | [**proofyard**](https://github.com/xiaojiou176-open/proofyard) | every claim ships with its receipt |
@@ -100,11 +100,11 @@ Cross-family taste:
 
 ## Star This Repo
 
-If dealwatcherer saves you a click, an hour, or a headache — star costs zero. Fair trade. ⭐
+If dealwatcher saves you a click, an hour, or a headache — star costs zero. Fair trade. ⭐
 
-[![Star History Chart](https://api.star-history.com/svg?repos=xiaojiou176-open/dealwatcherer&type=Date)](https://star-history.com/#xiaojiou176-open/dealwatcherer&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=xiaojiou176-open/dealwatcher&type=Date)](https://star-history.com/#xiaojiou176-open/dealwatcher&Date)
 
-## Also by Yifeng[Terry] Yu
+## Also by xiaojiou176
 
 - **[switchyard](https://github.com/xiaojiou176-open/switchyard)** — model & agent runtime switch board
 - **[browserclickyard](https://github.com/xiaojiou176-open/browserclickyard)** — your AI clicks, your browser obeys

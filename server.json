@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.xiaojiou176-open/dealwatcherer",
+  "name": "io.github.xiaojiou176-open/dealwatcher",
   "title": "Dealwatcher",
   "description": "Local-first grocery price intelligence with a read-only MCP server.",
-  "websiteUrl": "https://xiaojiou176-open.github.io/dealwatcherer/",
+  "websiteUrl": "https://xiaojiou176-open.github.io/dealwatcher/",
   "repository": {
-    "url": "https://github.com/xiaojiou176-open/dealwatcherer",
+    "url": "https://github.com/xiaojiou176-open/dealwatcher",
     "source": "github"
   },
   "version": "1.0.1",
   "packages": [
     {
       "registryType": "pypi",
-      "identifier": "dealwatcherer",
+      "identifier": "dealwatcher",
       "version": "1.0.1",
       "transport": {
         "type": "stdio"

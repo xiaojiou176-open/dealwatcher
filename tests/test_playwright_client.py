@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from dealwatcherer.infra import playwright_client
-from dealwatcherer.infra.playwright_client import PlaywrightClient
+from dealwatcher.infra import playwright_client
+from dealwatcher.infra.playwright_client import PlaywrightClient
 
 
 class _FakePage:

@@ -12,7 +12,7 @@ Current skill cards:
 
 - `claude-code-readonly-builder-skill.md`
 - `codex-readonly-builder-skill.md`
-- `dealwatcherer-readonly-builder-skill.md`
+- `dealwatcher-readonly-builder-skill.md`
 - `openhands-readonly-builder-skill.md`
 - `opencode-readonly-builder-skill.md`
 - `openclaw-readonly-builder-skill.md`

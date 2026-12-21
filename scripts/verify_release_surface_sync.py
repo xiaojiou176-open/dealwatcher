@@ -13,9 +13,9 @@ SITE_BUILDERS = ROOT / "site" / "builders.html"
 SITE_LLMS = ROOT / "site" / "llms.txt"
 SITE_PROOF = ROOT / "site" / "proof.html"
 SITE_FEED = ROOT / "site" / "feed.xml"
-LATEST_RELEASE_URL = "https://github.com/xiaojiou176-open/dealwatcherer/releases/latest"
-RELEASE_HISTORY_URL = "https://github.com/xiaojiou176-open/dealwatcherer/releases"
-CHANGELOG_URL = "https://github.com/xiaojiou176-open/dealwatcherer/blob/main/CHANGELOG.md"
+LATEST_RELEASE_URL = "https://github.com/xiaojiou176-open/dealwatcher/releases/latest"
+RELEASE_HISTORY_URL = "https://github.com/xiaojiou176-open/dealwatcher/releases"
+CHANGELOG_URL = "https://github.com/xiaojiou176-open/dealwatcher/blob/main/CHANGELOG.md"
 
 
 def extract_latest_release_tag(changelog: str) -> str | None:

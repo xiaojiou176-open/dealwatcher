@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from dealwatcherer.core.artifacts import ArtifactManager
-from dealwatcherer.core.models import DealEvent, Offer, PriceContext
+from dealwatcher.core.artifacts import ArtifactManager
+from dealwatcher.core.models import DealEvent, Offer, PriceContext
 
 
 def _deal(drop_pct: float, title: str = "Item") -> DealEvent:

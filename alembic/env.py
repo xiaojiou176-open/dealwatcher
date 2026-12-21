@@ -5,9 +5,9 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from dealwatcherer.infra.config import settings
-from dealwatcherer.persistence.base import Base
-from dealwatcherer.persistence import models  # noqa: F401
+from dealwatcher.infra.config import settings
+from dealwatcher.persistence.base import Base
+from dealwatcher.persistence import models  # noqa: F401
 
 config = context.config
 if not config.get_main_option("sqlalchemy.url"):

@@ -2,12 +2,12 @@ import sys
 
 import pytest
 
-from dealwatcherer.core.models import Offer, PriceContext
-from dealwatcherer.infra.config import Settings
-from dealwatcherer.stores.walmart import adapter as walmart_adapter_module
-from dealwatcherer.stores.walmart.adapter import WalmartAdapter
-from dealwatcherer.stores.walmart.discovery import WalmartDiscovery
-from dealwatcherer.stores.walmart.parser import WalmartParser
+from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.infra.config import Settings
+from dealwatcher.stores.walmart import adapter as walmart_adapter_module
+from dealwatcher.stores.walmart.adapter import WalmartAdapter
+from dealwatcher.stores.walmart.discovery import WalmartDiscovery
+from dealwatcher.stores.walmart.parser import WalmartParser
 
 
 class _FakePage:

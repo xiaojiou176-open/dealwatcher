@@ -55,7 +55,7 @@ def main() -> int:
         discussions_status, discussions_payload = fetch_graphql(
             """
             query {
-              repository(owner: "xiaojiou176-open", name: "dealwatcherer") {
+              repository(owner: "xiaojiou176-open", name: "dealwatcher") {
                 discussions(first: 20, orderBy: {field: UPDATED_AT, direction: DESC}) {
                   nodes {
                     url

@@ -1,15 +1,15 @@
 from __future__ import annotations
 
-import dealwatcherer.application.urls as url_module
+import dealwatcher.application.urls as url_module
 
-from dealwatcherer.application.urls import normalize_url, resolve_store_for_url
-from dealwatcherer.compare.matching import (
+from dealwatcher.application.urls import normalize_url, resolve_store_for_url
+from dealwatcher.compare.matching import (
     build_candidate_key,
     build_candidate_snapshot,
     build_match_details,
     compute_match_score,
 )
-from dealwatcherer.stores.walmart.adapter import WalmartAdapter
+from dealwatcher.stores.walmart.adapter import WalmartAdapter
 
 
 def test_normalize_url_strips_query_and_fragment() -> None:
