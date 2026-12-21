@@ -30,8 +30,17 @@ def iter_files(target: Path) -> list[Path]:
 
 def main() -> int:
     failures: list[str] = []
+    scanned = 0
     for target in TARGETS:
-        for path in iter_files(target):
+        if not target.exists():
+            failures.append(f"{target.relative_to(ROOT)}: declared target does not exist")
+            continue
+        files = iter_files(target)
+        if not files:
+            failures.append(f"{target.relative_to(ROOT)}: target matched 0 scannable files")
+            continue
+        for path in files:
+            scanned += 1
             text = path.read_text(encoding="utf-8")
             for lineno, line in enumerate(text.splitlines(), start=1):
                 for pattern in PATTERNS:
@@ -39,13 +48,16 @@ def main() -> int:
                         rel = path.relative_to(ROOT)
                         failures.append(f"{rel}:{lineno}: live runtime path references legacy bridge: {line.strip()}")
 
+    if scanned == 0:
+        failures.append("scanned 0 files across all targets")
+
     if failures:
-        print("live runtime legacy bridge references are forbidden:", file=sys.stderr)
+        print("live runtime legacy bridge check failed:", file=sys.stderr)
         for item in failures:
             print(item, file=sys.stderr)
         return 1
 
-    print("no live runtime legacy bridge references found")
+    print(f"no live runtime legacy bridge references found ({scanned} files scanned)")
     return 0
 
 
