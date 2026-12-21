@@ -32,6 +32,8 @@ ALLOWED_TRACKED_MARKDOWN = {
     "SUPPORT.md",
     "THIRD_PARTY.md",
     "CLAUDE.md",
+    "REVIEW.md",
+    "docs/runbooks/agent-runtime-governance.md",
     "docs/integrations/README.md",
     "docs/integrations/config-recipes.md",
     "docs/integrations/examples/README.md",
