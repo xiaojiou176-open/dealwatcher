@@ -39,6 +39,7 @@ ALLOWED_ROOT_ENTRIES = {
     "THIRD_PARTY.md",
     "CLAUDE.md",
     "AGENTS.md",
+    "REVIEW.md",
     "alembic",
     "alembic.ini",
     "CHANGELOG.md",
