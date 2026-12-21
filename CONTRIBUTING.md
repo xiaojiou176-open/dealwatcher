@@ -35,6 +35,8 @@ pre-commit run --all-files
 ## Canonical Toolchain
 
 - Python: use `uv sync --frozen --group dev`; `.venv` remains the repo-local environment created and managed by uv.
+
+  If pytest stops during collection with `No module named 'sqlalchemy'`, run that sync from the repository root and retry with `./scripts/test.sh -q tests/test_docs_truth_paths.py`. The script uses `.venv/bin/python` when present. No global Python installation needs to change.
 - Frontend Node: use **Node 22.x** from the repository `.nvmrc`.
 - Package manager: use `corepack` + `pnpm`, with the canonical repo-local store at `.pnpm-store`.
 
