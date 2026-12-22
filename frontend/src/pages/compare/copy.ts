@@ -162,6 +162,7 @@ export const COMPARE_COPY = {
     },
     fetched: { en: "fetched", },
     fetchFailed: { en: "fetch failed", },
+    outOfStock: { en: "out of stock", },
     unsupported: { en: "limited support", },
     storeDisabled: { en: "store disabled", },
     unknownStore: { en: "unknown-store", },
@@ -183,6 +184,9 @@ export const COMPARE_COPY = {
     },
     fetchFailedSummary: {
       en: "The URL is supported, but the fetch still failed, so this row should not drive a durable decision yet.",
+    },
+    outOfStockSummary: {
+      en: "The item is out of stock, so this row has no live offer to compare yet.",
     },
     unsupportedSummary: {
       en: "This URL did not resolve into a supported compare target.",

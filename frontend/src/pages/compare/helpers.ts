@@ -200,6 +200,8 @@ export function getComparisonStatusLabel(locale: AppLocale, t: (key: string) => 
       return resolveCompareCopy(t, locale, "compare.candidatePanel.storeDisabled", COMPARE_COPY.candidatePanel.storeDisabled);
     case "offer_fetch_failed":
       return resolveCompareCopy(t, locale, "compare.candidatePanel.fetchFailed", COMPARE_COPY.candidatePanel.fetchFailed);
+    case "out_of_stock":
+      return resolveCompareCopy(t, locale, "compare.candidatePanel.outOfStock", COMPARE_COPY.candidatePanel.outOfStock);
     case "unsupported_store_host":
     case "unsupported_store_path":
       return resolveCompareCopy(t, locale, "compare.candidatePanel.unsupported", COMPARE_COPY.candidatePanel.unsupported);
@@ -219,6 +221,7 @@ export function getComparisonStatusTone(item: ComparePreviewComparison): string 
     case "store_disabled":
       return "badge-outline";
     case "offer_fetch_failed":
+    case "out_of_stock":
       return "badge-warning";
     default:
       return "badge-error";
@@ -247,6 +250,8 @@ export function getComparisonSummary(locale: AppLocale, t: (key: string) => stri
       return resolveCompareCopy(t, locale, "compare.candidatePanel.fetchedSummary", COMPARE_COPY.candidatePanel.fetchedSummary);
     case "offer_fetch_failed":
       return resolveCompareCopy(t, locale, "compare.candidatePanel.fetchFailedSummary", COMPARE_COPY.candidatePanel.fetchFailedSummary);
+    case "out_of_stock":
+      return resolveCompareCopy(t, locale, "compare.candidatePanel.outOfStockSummary", COMPARE_COPY.candidatePanel.outOfStockSummary);
     case "store_disabled":
       return resolveCompareCopy(t, locale, "compare.candidatePanel.storeDisabledSummary", COMPARE_COPY.candidatePanel.storeDisabledSummary);
     case "unsupported_store_path":

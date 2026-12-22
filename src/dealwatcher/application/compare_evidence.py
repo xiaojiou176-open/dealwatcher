@@ -207,6 +207,16 @@ def build_compare_support_contract(
         can_create_watch_group = False
         cashback_supported = False
         notifications_supported = False
+    elif intake_status == "out_of_stock":
+        summary = (
+            "The store and URL path are supported, but the item is out of stock, so there is no live offer to compare. "
+            "Keep the row as review/evidence until it is available again."
+        )
+        next_step = "Retry compare after the item is back in stock, or submit another product URL."
+        can_create_watch_task = False
+        can_create_watch_group = False
+        cashback_supported = False
+        notifications_supported = False
     elif intake_status == "offer_fetch_failed":
         summary = (
             "The store and URL path are supported, but this compare run did not fetch live offer evidence. "
