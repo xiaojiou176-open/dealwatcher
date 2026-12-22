@@ -12,10 +12,11 @@ from sqlalchemy import select
 from dealwatcher.application import services as services_module
 from dealwatcher.api import deps
 from dealwatcher.api.app import create_app
-from dealwatcher.core.models import Offer, PriceContext
+from dealwatcher.core.models import Offer, PriceContext, SkipReason
 from dealwatcher.infra.config import settings
 from dealwatcher.persistence.models import StoreAdapterBinding, TaskRun, WatchGroup, WatchGroupRun, WatchTask
 from dealwatcher.providers.cashback.base import CashbackQuoteResult
+from dealwatcher.stores.base_adapter import SkipParse
 
 
 class _ApiFakeEmailProvider:
@@ -1064,15 +1065,80 @@ def test_product_api_task_health_controls_and_signal(tmp_path, monkeypatch) -> N
 
 
 @pytest.mark.asyncio
+async def test_product_api_compare_preview_reports_out_of_stock_row(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(settings, "DATABASE_URL", f"sqlite+aiosqlite:///{tmp_path / 'out-of-stock.db'}")
+    monkeypatch.setattr(settings, "ENABLED_STORES", ["weee", "ranch99"])
+    monkeypatch.setattr(settings, "SMTP_HOST", "")
+    app = create_app()
+
+    async def _fake_fetch_offer(product_url, store_key, *, zip_code):
+        if store_key == "ranch99":
+            raise SkipParse(SkipReason.OUT_OF_STOCK)
+        return Offer(
+            store_id="weee",
+            product_key="5869",
+            title="Asian Honey Pears 3ct",
+            url=product_url,
+            price=4.2,
+            original_price=None,
+            fetch_at=datetime.now(timezone.utc),
+            context=PriceContext(region=zip_code),
+            unit_price_info={"raw": "3ct"},
+        )
+
+    with TestClient(app) as client:
+        monkeypatch.setattr(deps.get_product_service(), "_fetch_offer", _fake_fetch_offer)
+        response = client.post(
+            "/api/compare/preview",
+            json={
+                "submitted_urls": [
+                    "https://www.sayweee.com/zh/product/Asian-Honey-Pears-3ct/5869",
+                    "https://www.99ranch.com/product-details/1615424/8899/078895126389",
+                ],
+                "zip_code": "98004",
+            },
+        )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["resolved_count"] == 1
+    row = next(item for item in payload["comparisons"] if item["store_key"] == "ranch99")
+    assert row["supported"] is True
+    assert row["fetch_succeeded"] is False
+    assert row["error_code"] == "out_of_stock"
+    assert row["support_contract"]["intake_status"] == "out_of_stock"
+    assert "out of stock" in row["support_contract"]["summary"]
+    assert row["support_contract"]["can_create_watch_task"] is False
+
+
+@pytest.mark.asyncio
 async def test_product_api_rejects_disabled_store_targets(tmp_path, monkeypatch) -> None:
     db_url = f"sqlite+aiosqlite:///{tmp_path / 'disabled-store.db'}"
     monkeypatch.setattr(settings, "DATABASE_URL", db_url)
     monkeypatch.setattr(settings, "OWNER_EMAIL", "owner@example.com")
     monkeypatch.setattr(settings, "SMTP_HOST", "")
+    monkeypatch.setattr(settings, "ENABLED_STORES", ["weee", "ranch99"])
     app = create_app()
+
+    fetched_stores: list[str] = []
+
+    async def _fake_fetch_offer(product_url, store_key, *, zip_code):
+        fetched_stores.append(store_key)
+        return Offer(
+            store_id=store_key,
+            product_key="078895126389",
+            title="Asian Honey Pears 3 ct",
+            url=product_url,
+            price=4.5,
+            original_price=None,
+            fetch_at=datetime.now(timezone.utc),
+            context=PriceContext(region=zip_code),
+            unit_price_info={"raw": "3ct"},
+        )
 
     with TestClient(app) as client:
         service = deps.get_product_service()
+        monkeypatch.setattr(service, "_fetch_offer", _fake_fetch_offer)
         async with service.session_factory() as session:
             binding = await session.scalar(
                 select(StoreAdapterBinding).where(StoreAdapterBinding.store_key == "weee").limit(1)
@@ -1100,6 +1166,7 @@ async def test_product_api_rejects_disabled_store_targets(tmp_path, monkeypatch)
         assert weee_comparison["error_code"] == "store_disabled"
         assert weee_comparison["support_contract"]["intake_status"] == "store_disabled"
         assert weee_comparison["support_contract"]["can_create_watch_task"] is False
+        assert fetched_stores == ["ranch99"]
 
         create_response = client.post(
             "/api/watch-tasks",

@@ -945,7 +945,11 @@ class ProductService:
                 )
                 continue
 
-            offer = await self._fetch_offer(resolved.product_url, resolved.store_key, zip_code=zip_code)
+            skip_reason: str | None = None
+            try:
+                offer = await self._fetch_offer(resolved.product_url, resolved.store_key, zip_code=zip_code)
+            except SkipParse as exc:
+                offer, skip_reason = None, exc.reason.value
             if offer is None:
                 comparisons.append(
                     {
@@ -954,10 +958,10 @@ class ProductService:
                         "store_key": resolved.store_key,
                         "normalized_url": resolved.product_url,
                         "fetch_succeeded": False,
-                        "error_code": "offer_fetch_failed",
+                        "error_code": skip_reason or "offer_fetch_failed",
                         "support_contract": self._build_compare_support_contract(
                             store_key=resolved.store_key,
-                            intake_status="offer_fetch_failed",
+                            intake_status=skip_reason or "offer_fetch_failed",
                         ),
                     }
                 )
