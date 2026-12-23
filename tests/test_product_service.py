@@ -148,7 +148,7 @@ async def test_product_service_create_and_run_watch_task(tmp_path, monkeypatch) 
             select(EffectivePriceSnapshot).where(EffectivePriceSnapshot.watch_task_id == task.id)
         )
         assert effective is not None
-        assert effective.effective_price == pytest.approx(3.78, rel=1e-6)
+        assert effective.effective_price == pytest.approx(4.2, rel=1e-6)
 
         delivery = await session.scalar(select(DeliveryEvent).where(DeliveryEvent.watch_task_id == task.id))
         assert delivery is not None
@@ -628,10 +628,10 @@ async def test_product_service_create_and_run_safeway_watch_group_with_cashback(
 
         detail = await service.get_watch_group_detail(session, group_id)
         assert detail["group"]["member_count"] == 2
-        assert detail["group"]["current_winner_effective_price"] == pytest.approx(4.94, rel=1e-6)
-        assert detail["decision_explain"]["reason"]["code"] == "lowest_effective_price_with_cashback"
+        assert detail["group"]["current_winner_effective_price"] == pytest.approx(5.49, rel=1e-6)
+        assert detail["decision_explain"]["reason"]["code"] == "lowest_effective_price"
         assert detail["decision_explain"]["winner"]["store_key"] == "safeway"
-        assert detail["decision_explain"]["winner"]["cashback_amount"] == pytest.approx(0.55, rel=1e-6)
+        assert detail["decision_explain"]["winner"]["cashback_amount"] == 0.0
 
     assert [payload.merchant_key for payload in cashback.payloads] == ["safeway", "safeway"]
 
@@ -879,8 +879,8 @@ async def test_product_service_create_and_run_walmart_watch_group_with_cashback(
         detail = await service.get_watch_group_detail(session, group_id)
         assert detail["group"]["member_count"] == 2
         assert detail["decision_explain"]["winner"]["store_key"] == "walmart"
-        assert detail["decision_explain"]["winner"]["cashback_amount"] == pytest.approx(0.37, rel=1e-6)
-        assert detail["decision_explain"]["reason"]["code"] == "lowest_effective_price_with_cashback"
+        assert detail["decision_explain"]["winner"]["cashback_amount"] == 0.0
+        assert detail["decision_explain"]["reason"]["code"] == "lowest_effective_price"
         assert detail["decision_explain"]["runner_up"]["store_key"] == "walmart"
         assert detail["deliveries"][0]["status"] == "sent"
 
@@ -1887,7 +1887,7 @@ async def test_product_service_create_and_run_watch_group(tmp_path, monkeypatch)
         run = await service.run_watch_group(session, group_id, triggered_by="manual")
         await session.commit()
         assert run.status == "succeeded"
-        assert run.winner_effective_price == pytest.approx(3.78, rel=1e-6)
+        assert run.winner_effective_price == pytest.approx(4.2, rel=1e-6)
 
         group = await session.get(WatchGroup, group_id)
         assert group is not None
@@ -1899,19 +1899,19 @@ async def test_product_service_create_and_run_watch_group(tmp_path, monkeypatch)
 
         detail = await service.get_watch_group_detail(session, group_id)
         assert detail["group"]["member_count"] == 2
-        assert detail["group"]["current_winner_effective_price"] == pytest.approx(3.78, rel=1e-6)
+        assert detail["group"]["current_winner_effective_price"] == pytest.approx(4.2, rel=1e-6)
         assert any(member["is_current_winner"] for member in detail["members"])
         assert detail["deliveries"][0]["status"] == "sent"
         assert detail["decision_explain"]["winner"]["store_key"] == "weee"
         assert detail["decision_explain"]["runner_up"]["store_key"] == "ranch99"
-        assert detail["decision_explain"]["comparison"]["effective_price_delta"] == pytest.approx(0.26, rel=1e-6)
+        assert detail["decision_explain"]["comparison"]["effective_price_delta"] == pytest.approx(0.29, rel=1e-6)
         assert detail["decision_explain"]["reliability"] == "strong"
-        assert detail["decision_explain"]["reason"]["code"] == "lowest_effective_price_with_cashback"
+        assert detail["decision_explain"]["reason"]["code"] == "lowest_effective_price"
         assert detail["decision_explain"]["winner"]["member_id"] == detail["group"]["current_winner_member_id"]
         assert detail["decision_explain"]["runner_up"]["member_id"] == run.runner_up_member_id
         assert detail["decision_explain"]["runner_up"]["loss_reasons"][0]["field"] == "effective_price"
-        assert detail["decision_explain"]["runner_up"]["loss_reasons"][0]["delta"] == pytest.approx(0.26, rel=1e-6)
-        assert detail["decision_explain"]["spread"]["amount"] == pytest.approx(0.26, rel=1e-6)
+        assert detail["decision_explain"]["runner_up"]["loss_reasons"][0]["delta"] == pytest.approx(0.29, rel=1e-6)
+        assert detail["decision_explain"]["spread"]["amount"] == pytest.approx(0.29, rel=1e-6)
         assert detail["decision_explain"]["member_outcomes"][0]["outcome"] in {"winner", "runner_up"}
         assert detail["decision_explain"]["risk_note_items"][0]["code"] == "close_price_spread"
         assert detail["ai_decision_explain"]["status"] == "disabled"
@@ -1996,13 +1996,13 @@ async def test_product_service_create_and_run_safeway_watch_group(tmp_path, monk
         run = await service.run_watch_group(session, group_id, triggered_by="manual")
         await session.commit()
         assert run.status == "succeeded"
-        assert run.winner_effective_price == pytest.approx(4.94, rel=1e-6)
+        assert run.winner_effective_price == pytest.approx(5.49, rel=1e-6)
 
         detail = await service.get_watch_group_detail(session, group_id)
         assert detail["group"]["member_count"] == 2
         assert detail["decision_explain"]["winner"]["store_key"] == "safeway"
-        assert detail["decision_explain"]["reason"]["code"] == "lowest_effective_price_with_cashback"
-        assert detail["decision_explain"]["winner"]["cashback_amount"] == pytest.approx(0.55, rel=1e-6)
+        assert detail["decision_explain"]["reason"]["code"] == "lowest_effective_price"
+        assert detail["decision_explain"]["winner"]["cashback_amount"] == 0.0
 
     assert cashback.payloads
     assert {payload.merchant_key for payload in cashback.payloads} == {"safeway"}
@@ -3138,3 +3138,95 @@ async def test_non_positive_price_is_treated_as_unparsed(tmp_path, monkeypatch) 
     monkeypatch.setitem(services_module.STORE_REGISTRY, "weee", _ZeroPriceAdapter)
 
     assert await service._fetch_offer("https://example.com/p", "weee", zip_code="98004") is None
+
+
+@pytest.mark.asyncio
+async def test_unverified_cashback_never_lowers_the_alert_or_ranking_price(tmp_path, monkeypatch) -> None:
+    class _FullRebateProvider(_FakeCashbackProvider):
+        async def fetch_quote(self, payload):
+            # The page parser takes the first percent on the page, e.g. "100% secure".
+            return replace(await super().fetch_quote(payload), rate_value=100.0)
+
+    db_url = f"sqlite+aiosqlite:///{tmp_path / 'unverified-cashback.db'}"
+    await init_product_database(db_url)
+    session_factory = get_session_factory(db_url)
+    service = ProductService(
+        session_factory=session_factory,
+        settings=Settings(
+            DATABASE_URL=db_url,
+            RUNS_DIR=tmp_path / "runs",
+            OWNER_EMAIL="owner@example.com",
+            SMTP_HOST="",
+            ZIP_CODE="98004",
+        ),
+        cashback_provider=_FullRebateProvider(),
+        email_provider=_FakeEmailProvider(),
+    )
+
+    async def _fake_fetch_offer(*args, **kwargs):
+        return Offer(
+            store_id="weee",
+            product_key="5869",
+            title="Asian Honey Pears 3ct",
+            url="https://www.sayweee.com/zh/product/Asian-Honey-Pears-3ct/5869",
+            price=4.2,
+            original_price=5.5,
+            fetch_at=datetime.now(timezone.utc),
+            context=PriceContext(region="98004"),
+            unit_price_info={"raw": "3ct"},
+        )
+
+    monkeypatch.setattr(service, "_fetch_offer", _fake_fetch_offer)
+
+    async with session_factory() as session:
+        task = await service.create_watch_task(
+            session,
+            submitted_url="https://www.sayweee.com/zh/product/Asian-Honey-Pears-3ct/5869",
+            zip_code="98004",
+            cadence_minutes=60,
+            threshold_type="effective_price_below",
+            threshold_value=1.0,
+            cooldown_minutes=30,
+            recipient_email="owner@example.com",
+        )
+        await session.commit()
+
+    async with session_factory() as session:
+        run = await service.run_watch_task(session, task.id, triggered_by="manual")
+        await session.commit()
+        assert run.status == "succeeded"
+        assert await session.scalar(select(DeliveryEvent)) is None
+        snapshot = await session.scalar(select(EffectivePriceSnapshot))
+        assert (snapshot.cashback_amount, snapshot.effective_price) == (0.0, 4.2)
+        detail = await service.get_watch_task_detail(session, task.id)
+        assert detail["cashback_quotes"][0]["rate_value"] == 100.0
+
+    async with session_factory() as session:
+        group = await service.create_watch_group(
+            session,
+            title="Pears",
+            zip_code="98004",
+            cadence_minutes=60,
+            threshold_type="effective_price_below",
+            threshold_value=1.0,
+            cooldown_minutes=30,
+            recipient_email="owner@example.com",
+            notifications_enabled=True,
+            candidates=[
+                {
+                    "submitted_url": f"https://www.sayweee.com/zh/product/Asian-Honey-Pears-3ct/{product_id}",
+                    "title_snapshot": "Asian Honey Pears 3ct",
+                    "store_key": "weee",
+                    "candidate_key": f"asian honey pears {product_id}",
+                }
+                for product_id in ("5869", "5870")
+            ],
+        )
+        await session.commit()
+
+    async with session_factory() as session:
+        run = await service.run_watch_group(session, group.id, triggered_by="manual")
+        await session.commit()
+        assert run.status == "succeeded"
+        assert (run.winner_effective_price, run.decision_reason) == (4.2, "lowest_effective_price")
+        assert await session.scalar(select(DeliveryEvent)) is None

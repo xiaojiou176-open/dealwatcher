@@ -333,8 +333,8 @@ async def test_product_api_create_and_run_safeway_watch_group(tmp_path, monkeypa
         payload = detail_response.json()
         assert payload["group"]["member_count"] == 2
         assert payload["decision_explain"]["winner"]["store_key"] == "safeway"
-        assert payload["decision_explain"]["reason"]["code"] == "lowest_effective_price_with_cashback"
-        assert payload["decision_explain"]["winner"]["cashback_amount"] == pytest.approx(0.55, rel=1e-6)
+        assert payload["decision_explain"]["reason"]["code"] == "lowest_effective_price"
+        assert payload["decision_explain"]["winner"]["cashback_amount"] == 0.0
 
     assert cashback.payloads
     assert {payload.merchant_key for payload in cashback.payloads} == {"safeway"}
@@ -1384,8 +1384,8 @@ async def test_product_api_create_and_run_walmart_watch_group_with_cashback(tmp_
         payload = detail_response.json()
         assert payload["group"]["member_count"] == 2
         assert payload["decision_explain"]["winner"]["store_key"] == "walmart"
-        assert payload["decision_explain"]["winner"]["cashback_amount"] == pytest.approx(0.37, rel=1e-6)
-        assert payload["decision_explain"]["reason"]["code"] == "lowest_effective_price_with_cashback"
+        assert payload["decision_explain"]["winner"]["cashback_amount"] == 0.0
+        assert payload["decision_explain"]["reason"]["code"] == "lowest_effective_price"
 
     assert {payload.merchant_key for payload in cashback.payloads} == {"walmart"}
 
@@ -1476,10 +1476,10 @@ async def test_product_api_create_and_run_safeway_watch_group_with_cashback(tmp_
         detail_response = client.get(f"/api/watch-groups/{group_id}")
         assert detail_response.status_code == 200
         payload = detail_response.json()
-        assert payload["group"]["current_winner_effective_price"] == pytest.approx(6.29, rel=1e-6)
+        assert payload["group"]["current_winner_effective_price"] == pytest.approx(6.99, rel=1e-6)
         assert payload["decision_explain"]["winner"]["store_key"] == "safeway"
         safeway_member = next(item for item in payload["runs"][0]["member_results"] if item["store_key"] == "safeway")
-        assert safeway_member["cashback_amount"] == pytest.approx(0.7, rel=1e-6)
+        assert safeway_member["cashback_amount"] == 0.0
         assert safeway_member["cashback_quote"]["merchant_key"] == "safeway"
 
 

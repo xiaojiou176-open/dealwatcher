@@ -11,6 +11,7 @@ from dealwatcher.providers.cashback.base import CashbackQuotePayload, CashbackQu
 
 _PERCENT_RE = re.compile(r"(?P<value>\d+(?:\.\d+)?)\s*%")
 _FLAT_RE = re.compile(r"\$(?P<value>\d+(?:\.\d+)?)")
+_UNVERIFIED = "UNVERIFIED: first figure on the CashbackMonitor store page; not counted in price"
 
 
 @dataclass(slots=True)
@@ -37,7 +38,7 @@ class CashbackMonitorProvider:
                 merchant_key=payload.merchant_key,
                 rate_type="percent",
                 rate_value=float(percent_match.group("value")),
-                conditions_text="Parsed from CashbackMonitor store page",
+                conditions_text=_UNVERIFIED,
                 source_url=str(response.url),
                 confidence=0.6,
             )
@@ -49,7 +50,7 @@ class CashbackMonitorProvider:
                 merchant_key=payload.merchant_key,
                 rate_type="flat",
                 rate_value=float(flat_match.group("value")),
-                conditions_text="Parsed from CashbackMonitor store page",
+                conditions_text=_UNVERIFIED,
                 source_url=str(response.url),
                 confidence=0.5,
             )
