@@ -16,8 +16,8 @@ from dealwatcher.stores.base_adapter import SkipParse
 _TCIN_IN_URL_RE: Final[re.Pattern[str]] = re.compile(r"/A-(?P<tcin>\d{6,})/?$", re.IGNORECASE)
 _ESCAPED_TCIN_RE_TEMPLATE: Final[str] = r'(?:\\)?"tcin(?:\\)?":(?:\\)?"?{tcin}"?'
 _JSON_QUOTE_RE: Final[str] = r'(?:\\"|")?'
-_PRICE_NUMBER_RE: Final[re.Pattern[str]] = re.compile(r"\d+(?:\.\d+)?")
-_DOM_PRICE_RE: Final[re.Pattern[str]] = re.compile(r"\$(?P<value>\d+(?:\.\d{1,2})?)")
+_PRICE_NUMBER_RE: Final[re.Pattern[str]] = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
+_DOM_PRICE_RE: Final[re.Pattern[str]] = re.compile(r"\$(?P<value>\d+(?:,\d{3})*(?:\.\d{1,2})?)")
 _CURRENT_RETAIL_RE: Final[re.Pattern[str]] = re.compile(
     _JSON_QUOTE_RE + r"current_retail" + _JSON_QUOTE_RE + r":(?P<value>\d+(?:\.\d+)?)"
 )
@@ -193,7 +193,7 @@ class TargetParser:
         price_match = _PRICE_NUMBER_RE.search(formatted.group("value"))
         if price_match is None:
             return None
-        return round(float(price_match.group(0)), 2)
+        return round(float(price_match.group(0).replace(",", "")), 2)
 
     @staticmethod
     def _extract_original_price(text: str, current_price: float | None) -> float | None:
@@ -220,7 +220,7 @@ class TargetParser:
         match = _DOM_PRICE_RE.search(window)
         if match is None:
             return None
-        return round(float(match.group("value")), 2)
+        return round(float(match.group("value").replace(",", "")), 2)
 
     async def _refresh_price_surface(
         self,
