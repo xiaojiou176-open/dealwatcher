@@ -1318,27 +1318,22 @@ class ProductService:
             )
             session.add(observation)
 
-            cashback_amount = 0.0
             cashback_quote = await self._fetch_cashback_quote(task, target)
             if cashback_quote is not None:
                 session.add(cashback_quote)
-                if cashback_quote.rate_type == "percent":
-                    cashback_amount = round(offer.price * cashback_quote.rate_value / 100.0, 2)
-                else:
-                    cashback_amount = cashback_quote.rate_value
-            effective_price = max(offer.price - cashback_amount, 0.0)
+            # Cashback quotes are unverified page text: shown, never subtracted from the price.
+            effective_price = offer.price
             signal = self._build_task_price_signal(
                 history_prices=history_prices,
                 previous_observation=previous_observation,
                 observation=observation,
-                effective_price=effective_price,
             )
             session.add(
                 EffectivePriceSnapshot(
                     watch_task_id=task.id,
                     task_run_id=run.id,
                     listed_price=offer.price,
-                    cashback_amount=cashback_amount,
+                    cashback_amount=0.0,
                     effective_price=effective_price,
                     currency=offer.context.currency,
                     previous_listed_price=signal["previous_listed_price"],
@@ -2722,7 +2717,6 @@ class ProductService:
         history_prices: list[float],
         previous_observation: PriceObservation | None,
         observation: PriceObservation,
-        effective_price: float,
     ) -> dict[str, Any]:
         previous_listed_price = previous_observation.listed_price if previous_observation is not None else None
         delta_amount = None
@@ -2743,8 +2737,6 @@ class ProductService:
             reasons.append(f"anomaly:{anomaly_reason.value}")
         if delta_amount is not None and delta_amount > 0:
             reasons.append(f"price_drop:{delta_amount:.2f}")
-        if effective_price < observation.listed_price:
-            reasons.append("cashback_improved_effective_price")
         if not reasons:
             reasons.append("tracked_observation")
 

@@ -62,13 +62,6 @@ async def collect_watch_group_member_results(
             if offer is None:
                 raise ValueError("offer_not_parsed")
             cashback_quote = await fetch_cashback_quote_for_target(target.store_key, target.product_url)
-            cashback_amount = 0.0
-            if cashback_quote is not None:
-                if cashback_quote["rate_type"] == "percent":
-                    cashback_amount = round(offer.price * float(cashback_quote["rate_value"]) / 100.0, 2)
-                else:
-                    cashback_amount = float(cashback_quote["rate_value"])
-            effective_price = max(offer.price - cashback_amount, 0.0)
             results.append(
                 {
                     "member_id": member.id,
@@ -77,8 +70,9 @@ async def collect_watch_group_member_results(
                     "title_snapshot": offer.title,
                     "candidate_key": member.candidate_key,
                     "listed_price": offer.price,
-                    "effective_price": effective_price,
-                    "cashback_amount": cashback_amount,
+                    # Cashback quotes are unverified page text: shown, never subtracted from the price.
+                    "effective_price": offer.price,
+                    "cashback_amount": 0.0,
                     "source_url": offer.url,
                     "observed_at": offer.fetch_at.isoformat(),
                     "status": TaskRunStatus.SUCCEEDED.value,
@@ -181,8 +175,6 @@ def build_group_decision_reason(
         return "winner_changed_to_lower_effective_price"
     if runner_up is None:
         return "single_successful_candidate"
-    if float(winner["effective_price"]) < float(winner["listed_price"]):
-        return "lowest_effective_price_with_cashback"
     return "lowest_effective_price"
 
 
