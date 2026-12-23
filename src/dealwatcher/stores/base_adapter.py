@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import asyncio
 import functools
 import hashlib
 from html.parser import HTMLParser
@@ -63,7 +62,6 @@ class BaseStoreAdapter(ABC):
     base_url: str
     cashback_merchant_key: ClassVar[str | None] = None
     FAILURE_DIR_NAME: ClassVar[str] = "failures"
-    _failure_index_lock: ClassVar[asyncio.Lock | None] = None
 
     def __init__(self, client: PlaywrightClient, settings: Settings) -> None:
         self.client = client
@@ -261,43 +259,22 @@ class BaseStoreAdapter(ABC):
             return "unknown"
         return re.sub(r"[^a-zA-Z0-9._:-]+", "_", text)
 
-    @classmethod
-    def _get_failure_index_lock(cls) -> asyncio.Lock:
-        if cls._failure_index_lock is None:
-            cls._failure_index_lock = asyncio.Lock()
-        return cls._failure_index_lock
-
     async def _append_failure_index(self, run_dir: Path, entry: dict) -> None:
         index_json = run_dir / "failures_index.ndjson"
         index_md = run_dir / "failures_index.md"
-        lock = self._get_failure_index_lock()
-
+        line = (
+            f"- {entry.get('captured_at')} "
+            f"[{self.store_id}]({entry.get('html_path', '')}) "
+            f"(screenshot: {entry.get('screenshot_path', '')}) "
+            f"(text: {entry.get('text_path', '')}) "
+            f"{entry.get('reason')} {entry.get('url')}\n"
+        )
         try:
-            async with lock:
-                try:
-                    with index_json.open("a", encoding="utf-8") as handle:
-                        handle.write(
-                            json.dumps(entry, ensure_ascii=False) + "\n"
-                        )
-                except OSError as exc:
-                    self.logger.warning("Failed to append failure index json: %s", exc)
-
-                try:
-                    html_path = entry.get("html_path", "")
-                    screenshot_path = entry.get("screenshot_path", "")
-                    text_path = entry.get("text_path", "")
-                    line = (
-                        f"- {entry.get('captured_at')} "
-                        f"[{self.store_id}]({html_path}) "
-                        f"(screenshot: {screenshot_path}) "
-                        f"(text: {text_path}) "
-                        f"{entry.get('reason')} {entry.get('url')}\n"
-                    )
-                    with index_md.open("a", encoding="utf-8") as handle:
-                        handle.write(line)
-                except OSError as exc:
-                    self.logger.warning("Failed to append failure index md: %s", exc)
-        except Exception as exc:
+            with index_json.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            with index_md.open("a", encoding="utf-8") as handle:
+                handle.write(line)
+        except OSError as exc:
             self.logger.warning("Failed to append failure index: %s", exc)
 
     @staticmethod

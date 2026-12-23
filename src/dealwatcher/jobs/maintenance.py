@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import fcntl
 import json
 import logging
 import os
@@ -18,11 +19,6 @@ from dealwatcher.infra.config import (
     DEFAULT_RUNS_DIR,
 )
 from dealwatcher.legacy.db_repo import DatabaseRepository
-
-try:
-    import fcntl
-except ImportError:  # pragma: no cover - POSIX-only locking is sufficient for current runtime targets.
-    fcntl = None
 
 
 #########################################################
@@ -102,14 +98,11 @@ def maintenance_lock(lock_path: Path) -> Iterator[bool]:
     handle = lock_path.open("a+", encoding="utf-8")
     acquired = False
     try:
-        if fcntl is None:
+        try:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
             acquired = True
-        else:
-            try:
-                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-                acquired = True
-            except BlockingIOError:
-                acquired = False
+        except BlockingIOError:
+            pass
         if acquired:
             handle.seek(0)
             handle.truncate()
@@ -125,7 +118,7 @@ def maintenance_lock(lock_path: Path) -> Iterator[bool]:
             handle.flush()
         yield acquired
     finally:
-        if acquired and fcntl is not None:
+        if acquired:
             fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
         handle.close()
 

@@ -384,15 +384,6 @@ class RuntimeReadinessCheckResponse(BaseModel):
     detail: dict[str, Any] = Field(default_factory=dict)
 
 
-class RuntimeReadinessResponse(BaseModel):
-    generated_at: str
-    overall_status: str
-    required_ready_count: int = Field(ge=0)
-    warning_count: int = Field(ge=0)
-    blocked_count: int = Field(ge=0)
-    checks: list[RuntimeReadinessCheckResponse] = Field(default_factory=list)
-
-
 class RecoveryInboxItemResponse(BaseModel):
     kind: str = Field(pattern="^(task|group)$")
     id: str

@@ -110,10 +110,9 @@ class EmailNotifier:
                 return True
             except Exception as exc:
                 self.logger.exception("Email send failed (attempt %s): %s", attempt, exc)
-                if attempt >= _RETRY_ATTEMPTS:
-                    self.logger.error("Email send failed after retries, giving up.")
-                    return False
-                time.sleep(_RETRY_BASE_DELAY * attempt)
+                if attempt < _RETRY_ATTEMPTS:
+                    time.sleep(_RETRY_BASE_DELAY * attempt)
+        self.logger.error("Email send failed after retries, giving up.")
         return False
 
     #########################################################
@@ -155,15 +154,11 @@ class EmailNotifier:
     ) -> None:
         context = ssl.create_default_context()
 
-        try:
-            with smtplib.SMTP(host, port, timeout=_SMTP_TIMEOUT) as smtp:
+        with smtplib.SMTP(host, port, timeout=_SMTP_TIMEOUT) as smtp:
+            smtp.ehlo()
+            if smtp.has_extn("starttls"):
+                smtp.starttls(context=context)
                 smtp.ehlo()
-                if smtp.has_extn("starttls"):
-                    smtp.starttls(context=context)
-                    smtp.ehlo()
-                if username and password:
-                    smtp.login(username, password)
-                smtp.send_message(message, from_addr=sender, to_addrs=list(recipients))
-        except smtplib.SMTPException as exc:
-            self.logger.exception("SMTP error: %s", exc)
-            raise
+            if username and password:
+                smtp.login(username, password)
+            smtp.send_message(message, from_addr=sender, to_addrs=list(recipients))
