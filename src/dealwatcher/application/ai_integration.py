@@ -1,14 +1,51 @@
 from __future__ import annotations
 
 import json
+import os
+import re
+import urllib.parse
 from dataclasses import dataclass, field
 import logging
+from pathlib import Path
 from typing import Any, Protocol
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from dealwatcher.infra.config import Settings
+
+_LOCAL_BRIDGE_HEADER = "x-webai-bridge-token"
+_LOCAL_BRIDGE_TOKEN_RELATIVE = Path("Library/Application Support/com.terry.webai-bridge/local-token")
+
+
+def _strip_one_trailing_break(text: str) -> str:
+    if text.endswith("\r\n"):
+        return text[:-2]
+    if text.endswith("\n") or text.endswith("\r"):
+        return text[:-1]
+    return text
+
+
+def local_bridge_token(url: str) -> str | None:
+    """Token for a loopback /v1/runtime URL, or None. Do not log the return value.
+
+    Read from WEBAI_BRIDGE_LOCAL_TOKEN_FILE when that variable is set, otherwise
+    from ~/Library/Application Support/com.terry.webai-bridge/local-token.
+    """
+    try:
+        parts = urllib.parse.urlsplit(url)
+        if (
+            parts.scheme != "http"
+            or parts.hostname not in ("127.0.0.1", "localhost")
+            or not parts.path.startswith("/v1/runtime/")
+        ):
+            return None
+        configured = os.environ.get("WEBAI_BRIDGE_LOCAL_TOKEN_FILE")
+        path = Path(configured) if configured else Path.home() / _LOCAL_BRIDGE_TOKEN_RELATIVE
+        token = _strip_one_trailing_break(path.read_text(encoding="ascii"))
+    except (OSError, ValueError, RuntimeError):
+        return None
+    return token if re.fullmatch(r"[0-9a-f]{64}", token) else None
 
 
 @dataclass(slots=True, frozen=True)
@@ -100,6 +137,13 @@ class AiProviderError(RuntimeError):
 
 @dataclass(slots=True)
 class SwitchyardServiceNarrativeProvider:
+    """Call the local Switchyard runtime.
+
+    A loopback /v1/runtime request sends x-webai-bridge-token. The token is read
+    from WEBAI_BRIDGE_LOCAL_TOKEN_FILE when set, otherwise from
+    ~/Library/Application Support/com.terry.webai-bridge/local-token. It is not
+    sent to any other host, not followed across a redirect, and not printed.
+    """
     settings: Settings
     provider_name: str = "switchyard_service"
     model_name: str | None = None
@@ -159,9 +203,17 @@ class SwitchyardServiceNarrativeProvider:
             endpoint = f"{base_url}/v1/runtime/byok/invoke"
 
         timeout_seconds = max(float(self.settings.AI_TIMEOUT_SECONDS), 1.0)
+        token = local_bridge_token(endpoint)
+        client_kwargs: dict[str, Any] = {"timeout": timeout_seconds}
+        request_headers: dict[str, str] | None = None
+        if token:
+            # A redirect or an environment proxy would carry the header off-box.
+            client_kwargs["follow_redirects"] = False
+            client_kwargs["trust_env"] = False
+            request_headers = {_LOCAL_BRIDGE_HEADER: token}
         try:
-            async with httpx.AsyncClient(timeout=timeout_seconds) as client:
-                response = await client.post(endpoint, json=payload)
+            async with httpx.AsyncClient(**client_kwargs) as client:
+                response = await client.post(endpoint, json=payload, headers=request_headers)
                 response.raise_for_status()
         except httpx.TimeoutException as exc:
             raise AiProviderError("timeout", "The Switchyard service timed out.") from exc
