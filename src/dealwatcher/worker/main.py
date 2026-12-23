@@ -38,6 +38,7 @@ async def _run_housekeeping() -> None:
                 logs_dir=settings.LOGS_DIR,
                 operator_dir=settings.OPERATOR_ARTIFACTS_DIR,
                 external_cache_dir=settings.EXTERNAL_CACHE_DIR,
+                chrome_user_data_dir=settings.CHROME_USER_DATA_DIR,
                 runs_keep_days=settings.RUNS_KEEP_DAYS,
                 reports_keep_days=settings.REPORTS_KEEP_DAYS,
                 log_retention_days=settings.LOG_RETENTION_DAYS,

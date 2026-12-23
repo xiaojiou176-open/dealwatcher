@@ -12,7 +12,6 @@ from pathlib import Path
 from typing import Final, Iterator
 
 from dealwatcher.infra.config import (
-    DEFAULT_DEDICATED_CHROME_USER_DATA_DIR,
     DEFAULT_EXTERNAL_CACHE_DIR,
     DEFAULT_LOGS_DIR,
     DEFAULT_OPERATOR_DIR,
@@ -141,6 +140,7 @@ class MaintenanceJob:
     logs_dir: Path = _LOGS_DIR
     operator_dir: Path = DEFAULT_OPERATOR_DIR
     external_cache_dir: Path = DEFAULT_EXTERNAL_CACHE_DIR
+    chrome_user_data_dir: str = ""
     backups_dir: Path | None = None
     runs_keep_days: int = 30
     reports_keep_days: int = 30
@@ -512,25 +512,21 @@ class MaintenanceJob:
             if path.exists():
                 candidates.append(path)
         browser_root = self.external_cache_dir / "browser"
-        protected_browser_root = self._persistent_browser_profile_root()
         if browser_root.exists():
+            protected = self._protected_cache_roots()
             for child in sorted(browser_root.iterdir(), key=lambda item: item.name):
-                if child == protected_browser_root:
+                resolved = child.resolve()
+                if any(resolved == root or resolved in root.parents or root in resolved.parents for root in protected):
                     continue
                 candidates.append(child)
         return candidates
 
-    def _persistent_browser_profile_root(self) -> Path:
-        if self.external_cache_dir == DEFAULT_EXTERNAL_CACHE_DIR:
-            return DEFAULT_DEDICATED_CHROME_USER_DATA_DIR
-        return self.external_cache_dir / "browser" / "chrome-user-data"
-
     def _protected_cache_roots(self) -> list[Path]:
-        protected: list[Path] = []
-        browser_root = self._persistent_browser_profile_root()
-        if browser_root.exists():
-            protected.append(browser_root.resolve())
-        return protected
+        """Browser profiles hold signed-in sessions: the dedicated default plus the configured one."""
+        roots = [self.external_cache_dir / "browser" / "chrome-user-data"]
+        if self.chrome_user_data_dir:
+            roots.append(Path(self.chrome_user_data_dir).expanduser())
+        return [root.resolve() for root in roots if root.exists()]
 
     #########################################################
     # Backups Cleanup

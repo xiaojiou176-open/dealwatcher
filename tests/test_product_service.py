@@ -2991,3 +2991,150 @@ async def test_product_service_recovery_inbox_includes_fake_ai_copilot(tmp_path)
     )
     assert payload["ai_copilot"]["status"] == "ok"
     assert payload["ai_copilot"]["provider"]["provider"] == "fake"
+
+
+async def _service_with_due_tasks(tmp_path, *, count: int = 1, email_provider=None):
+    db_url = f"sqlite+aiosqlite:///{tmp_path / 'resilience.db'}"
+    await init_product_database(db_url)
+    session_factory = get_session_factory(db_url)
+    service = ProductService(
+        session_factory=session_factory,
+        settings=Settings(
+            DATABASE_URL=db_url,
+            RUNS_DIR=tmp_path / "runs",
+            OWNER_EMAIL="owner@example.com",
+            SMTP_HOST="",
+            ZIP_CODE="98004",
+        ),
+        cashback_provider=_FakeCashbackProvider(),
+        email_provider=email_provider or _FakeEmailProvider(),
+    )
+    task_ids = []
+    async with session_factory() as session:
+        for index in range(count):
+            task = await service.create_watch_task(
+                session,
+                submitted_url=f"https://www.sayweee.com/zh/product/Pears-{index}/{5869 + index}",
+                zip_code="98004",
+                cadence_minutes=60,
+                threshold_type="price_below",
+                threshold_value=4.5,
+                cooldown_minutes=240,
+                recipient_email="owner@example.com",
+            )
+            task.next_run_at = datetime.now(timezone.utc) - timedelta(minutes=1)
+            task_ids.append(task.id)
+        await session.commit()
+    return service, session_factory, task_ids
+
+
+def _cheap_offer() -> Offer:
+    return Offer(
+        store_id="weee",
+        product_key="5869",
+        title="Asian Honey Pears 3ct",
+        url="https://www.sayweee.com/zh/product/Pears-0/5869",
+        price=4.2,
+        original_price=5.5,
+        fetch_at=datetime.now(timezone.utc),
+        context=PriceContext(region="98004"),
+        unit_price_info={"raw": "3ct"},
+    )
+
+
+@pytest.mark.asyncio
+async def test_unparsed_offer_finishes_the_run_and_does_not_lock_the_task(tmp_path, monkeypatch) -> None:
+    service, session_factory, (task_id,) = await _service_with_due_tasks(tmp_path)
+
+    async def _no_offer(*args, **kwargs):
+        return None
+
+    monkeypatch.setattr(service, "_fetch_offer", _no_offer)
+
+    for _ in range(2):
+        async with session_factory() as session:
+            run = await service.run_watch_task(session, task_id, triggered_by="manual")
+            await session.commit()
+            assert (run.status, run.error_code) == ("failed", "offer_not_parsed")
+
+    async with session_factory() as session:
+        detail = await service.get_watch_task_detail(session, task_id)
+        assert detail["task"]["last_failure_kind"] == "fetch_failed"
+        assert detail["task"]["consecutive_failures"] == 2
+
+
+@pytest.mark.asyncio
+async def test_abandoned_run_is_closed_and_a_running_one_does_not_starve_other_tasks(tmp_path, monkeypatch) -> None:
+    service, session_factory, (abandoned_id, busy_id) = await _service_with_due_tasks(tmp_path, count=2)
+    now = datetime.now(timezone.utc)
+    async with session_factory() as session:
+        session.add(TaskRun(watch_task_id=abandoned_id, status="running", started_at=now - timedelta(hours=2)))
+        session.add(TaskRun(watch_task_id=busy_id, status="running", started_at=now))
+        await session.commit()
+
+    async def _offer(*args, **kwargs):
+        return _cheap_offer()
+
+    monkeypatch.setattr(service, "_fetch_offer", _offer)
+
+    runs = await service.process_due_tasks()
+
+    assert [(item["task_id"], item["status"]) for item in runs] == [(abandoned_id, "succeeded")]
+    async with session_factory() as session:
+        old = await session.scalar(select(TaskRun).where(TaskRun.error_code == "run_abandoned"))
+        assert (old.watch_task_id, old.status) == (abandoned_id, "failed")
+
+
+@pytest.mark.asyncio
+async def test_failed_alert_delivery_is_retried_on_the_next_run(tmp_path, monkeypatch) -> None:
+    class _FlakyEmailProvider(_FakeEmailProvider):
+        calls = 0
+
+        async def send(self, payload):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("smtp_down")
+            return await super().send(payload)
+
+    email = _FlakyEmailProvider()
+    service, session_factory, (task_id,) = await _service_with_due_tasks(tmp_path, email_provider=email)
+
+    async def _offer(*args, **kwargs):
+        return _cheap_offer()
+
+    monkeypatch.setattr(service, "_fetch_offer", _offer)
+
+    for _ in range(3):
+        async with session_factory() as session:
+            await service.run_watch_task(session, task_id, triggered_by="manual")
+            await session.commit()
+
+    # failed, retried and sent, then suppressed by the cooldown
+    assert email.calls == 2
+
+
+@pytest.mark.asyncio
+async def test_non_positive_price_is_treated_as_unparsed(tmp_path, monkeypatch) -> None:
+    service, _, _ = await _service_with_due_tasks(tmp_path)
+
+    class _Client:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+    class _ZeroPriceAdapter:
+        def __init__(self, client, settings) -> None:
+            pass
+
+        async def parse_product(self, url):
+            return replace(_cheap_offer(), price=0.0)
+
+    monkeypatch.setattr(services_module, "PlaywrightClient", _Client)
+    monkeypatch.setitem(services_module.STORE_REGISTRY, "weee", _ZeroPriceAdapter)
+
+    assert await service._fetch_offer("https://example.com/p", "weee", zip_code="98004") is None

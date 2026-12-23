@@ -462,3 +462,25 @@ async def test_budget_cleanup_preserves_persistent_browser_root(tmp_path: Path) 
     assert dedicated_browser_root.exists() is True
     assert (external_cache_dir / "temp").exists() is False
     assert "budget_exceeded_but_protected" not in summary.notes
+
+
+@pytest.mark.asyncio
+async def test_budget_cleanup_preserves_configured_chrome_profile(tmp_path: Path) -> None:
+    external_cache_dir = tmp_path / ".external-cache"
+    profile = external_cache_dir / "browser" / "custom" / "chrome-data"
+    profile.mkdir(parents=True)
+    (profile / "Cookies").write_text("x" * 2048, encoding="utf-8")
+
+    await MaintenanceJob(
+        repo=None,
+        runs_dir=tmp_path / ".runtime-cache" / "runs",
+        logs_dir=tmp_path / ".runtime-cache" / "logs",
+        operator_dir=tmp_path / ".runtime-cache" / "operator",
+        external_cache_dir=external_cache_dir,
+        chrome_user_data_dir=str(profile),
+        cache_budget_bytes=100,
+        clean_runtime=True,
+        clean_legacy=False,
+    ).run()
+
+    assert (profile / "Cookies").is_file()

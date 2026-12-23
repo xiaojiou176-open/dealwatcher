@@ -101,7 +101,7 @@ class Ranch99Parser:
     def _extract_price(variant: dict[str, Any]) -> float | None:
         for key in ("salePrice", "price", "retailPrice"):
             value = variant.get(key)
-            if value in (None, ""):
+            if value in (None, "") or float(value) <= 0:  # salePrice 0 means "no sale"
                 continue
             return float(value)
         return None

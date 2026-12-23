@@ -19,10 +19,13 @@ class CashbackMonitorProvider:
 
     async def fetch_quote(self, payload: CashbackQuotePayload) -> CashbackQuoteResult | None:
         url = self.base_url.format(merchant_key=payload.merchant_key)
-        async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as client:
-            response = await client.get(url)
-            if response.status_code >= 400:
-                return None
+        try:
+            async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as client:
+                response = await client.get(url)
+        except httpx.HTTPError:  # a third-party outage must not fail the price watch
+            return None
+        if response.status_code >= 400:
+            return None
 
         parser = HTMLParser(response.text)
         body_text = parser.body.text(separator=" ", strip=True) if parser.body else response.text
