@@ -33,7 +33,7 @@ def should_notify_task(
     if previous_observation is None or previous_observation.listed_price <= 0:
         return False
     drop_pct = ((previous_observation.listed_price - observation.listed_price) / previous_observation.listed_price) * 100
-    return drop_pct >= task.threshold_value
+    return round(drop_pct, 9) >= task.threshold_value
 
 
 def should_notify_group(
@@ -54,7 +54,7 @@ def should_notify_group(
     if previous_run is None or previous_run.winner_effective_price is None or previous_run.winner_effective_price <= 0:
         return False
     drop_pct = ((previous_run.winner_effective_price - effective_price) / previous_run.winner_effective_price) * 100
-    return drop_pct >= group.threshold_value
+    return round(drop_pct, 9) >= group.threshold_value
 
 
 async def dispatch_task_notifications(
