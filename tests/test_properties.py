@@ -6,6 +6,7 @@ import random
 from dataclasses import replace
 from types import SimpleNamespace
 
+import httpx
 import pytest
 from sqlalchemy import select
 
@@ -13,7 +14,10 @@ from dealwatcher.application import services as services_module
 from dealwatcher.application.runtime_notifications import should_notify_group, should_notify_task
 from dealwatcher.application.runtime_watch_groups import collect_watch_group_member_results, pick_watch_group_winner
 from dealwatcher.core.models import SkipReason
+from dealwatcher.jobs.maintenance import MaintenanceJob
 from dealwatcher.persistence.models import TaskRun
+from dealwatcher.providers.cashback.base import CashbackQuotePayload
+from dealwatcher.providers.cashback.cashback_monitor import CashbackMonitorProvider
 from dealwatcher.stores.base_adapter import SkipParse
 from dealwatcher.stores.ranch99.parser import Ranch99Parser
 from dealwatcher.stores.target.parser import TargetParser
@@ -191,3 +195,44 @@ async def test_every_skip_reason_becomes_a_compare_row(reason, tmp_path, monkeyp
     url = "https://www.sayweee.com/zh/product/Pears/5869"
     result = await service.compare_product_urls(submitted_urls=[url, url + "1"], zip_code="98004")
     assert [row["error_code"] for row in result["comparisons"]] == [reason.value] * 2
+
+
+@pytest.mark.asyncio
+async def test_no_cashback_network_error_fails_the_watch(monkeypatch):
+    """947425c: a third-party outage yields no quote, never an exception."""
+
+    def _subclasses(cls):
+        for sub in cls.__subclasses__():
+            yield sub
+            yield from _subclasses(sub)
+
+    errors = [cls for cls in _subclasses(httpx.HTTPError) if cls is not httpx.HTTPStatusError]
+    for error in errors:
+
+        async def _get(*_args, _error=error, **_kwargs):
+            raise _error("down")
+
+        monkeypatch.setattr(httpx.AsyncClient, "get", _get)
+        payload = CashbackQuotePayload(merchant_key="weee", product_url="u")
+        assert await CashbackMonitorProvider().fetch_quote(payload) is None, error
+    assert len(errors) > 10
+
+
+@pytest.mark.parametrize("depth", range(1, 6))
+def test_cache_cleanup_never_offers_the_configured_chrome_profile(depth, tmp_path):
+    """947425c: the profile is protected wherever it sits under the browser cache."""
+    cache = tmp_path / ".external-cache"
+    profile = cache.joinpath("browser", *[f"d{i}" for i in range(depth)])
+    profile.mkdir(parents=True)
+    (cache / "browser" / "disposable").mkdir()
+    job = MaintenanceJob(
+        repo=None,
+        runs_dir=tmp_path / "runs",
+        logs_dir=tmp_path / "logs",
+        operator_dir=tmp_path / "operator",
+        external_cache_dir=cache,
+        chrome_user_data_dir=str(profile),
+    )
+    candidates = [path.resolve() for path in job._external_cache_budget_candidates()]
+    assert (cache / "browser" / "disposable").resolve() in candidates
+    assert not [c for c in candidates if c == profile.resolve() or c in profile.resolve().parents]
