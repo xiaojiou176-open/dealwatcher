@@ -67,7 +67,7 @@ def test_prices_with_thousands_separators_are_read_whole():
 
 @pytest.mark.parametrize("seed", range(3))
 def test_ranch99_never_reports_a_non_positive_price(seed):
-    """947425c: salePrice 0 means no sale."""
+    """SalePrice 0 means no sale."""
     rng = random.Random(seed)
     values = [None, "", 0, "0", -1, 0.01, "4.99", 12]
     for _ in range(2000):
@@ -78,7 +78,7 @@ def test_ranch99_never_reports_a_non_positive_price(seed):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("seed", range(4))
 async def test_cashback_quotes_never_change_alert_or_ranking_prices(seed):
-    """c02bb53: unverified cashback is shown, never subtracted."""
+    """Unverified cashback is shown, never subtracted."""
     rng = random.Random(seed)
     listed = [round(rng.uniform(0.01, 500), 2) for _ in range(rng.randrange(1, 6))]
 
@@ -112,7 +112,7 @@ async def test_cashback_quotes_never_change_alert_or_ranking_prices(seed):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("seed", range(6))
 async def test_random_send_and_fetch_failures_keep_alerting(seed, tmp_path, monkeypatch):
-    """947425c: no run stays RUNNING, failed sends start no cooldown, exactly one mail gets through."""
+    """No run stays RUNNING, failed sends start no cooldown, exactly one mail gets through."""
     rng = random.Random(seed)
     state = {"mail_down": True, "fetch": "ok"}
 
@@ -153,7 +153,7 @@ async def test_random_send_and_fetch_failures_keep_alerting(seed, tmp_path, monk
 
 @pytest.mark.asyncio
 async def test_any_non_positive_price_is_unparsed(tmp_path, monkeypatch):
-    """947425c, through the real _fetch_offer."""
+    """Through the real _fetch_offer."""
     service, _, _ = await _service_with_due_tasks(tmp_path)
     current = {}
 
@@ -185,7 +185,7 @@ async def test_any_non_positive_price_is_unparsed(tmp_path, monkeypatch):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("reason", list(SkipReason))
 async def test_every_skip_reason_becomes_a_compare_row(reason, tmp_path, monkeypatch):
-    """8b41818: one unavailable item never fails the whole preview."""
+    """One unavailable item never fails the whole preview."""
     service, _, _ = await _service_with_due_tasks(tmp_path)
 
     async def _skip(*_args, **_kwargs):
@@ -199,7 +199,7 @@ async def test_every_skip_reason_becomes_a_compare_row(reason, tmp_path, monkeyp
 
 @pytest.mark.asyncio
 async def test_no_cashback_network_error_fails_the_watch(monkeypatch):
-    """947425c: a third-party outage yields no quote, never an exception."""
+    """A third-party outage yields no quote, never an exception."""
 
     def _subclasses(cls):
         for sub in cls.__subclasses__():
@@ -220,7 +220,7 @@ async def test_no_cashback_network_error_fails_the_watch(monkeypatch):
 
 @pytest.mark.parametrize("depth", range(1, 6))
 def test_cache_cleanup_never_offers_the_configured_chrome_profile(depth, tmp_path):
-    """947425c: the profile is protected wherever it sits under the browser cache."""
+    """The profile is protected wherever it sits under the browser cache."""
     cache = tmp_path / ".external-cache"
     profile = cache.joinpath("browser", *[f"d{i}" for i in range(depth)])
     profile.mkdir(parents=True)
