@@ -69,6 +69,10 @@ _OUT_OF_STOCK_MARKERS: Final[tuple[str, ...]] = (
 )
 
 
+def _to_price(text: str) -> float:
+    return round(float(text.replace(",", "")), 2)
+
+
 @dataclass(slots=True)
 class TargetParser:
     store_id: str
@@ -193,7 +197,7 @@ class TargetParser:
         price_match = _PRICE_NUMBER_RE.search(formatted.group("value"))
         if price_match is None:
             return None
-        return round(float(price_match.group(0).replace(",", "")), 2)
+        return _to_price(price_match.group(0))
 
     @staticmethod
     def _extract_original_price(text: str, current_price: float | None) -> float | None:
@@ -220,7 +224,7 @@ class TargetParser:
         match = _DOM_PRICE_RE.search(window)
         if match is None:
             return None
-        return round(float(match.group("value").replace(",", "")), 2)
+        return _to_price(match.group("value"))
 
     async def _refresh_price_surface(
         self,
