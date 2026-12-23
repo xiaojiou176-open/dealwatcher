@@ -214,18 +214,6 @@ class Settings(BaseSettings):
             safe = "default"
         return self.STORAGE_STATE_DIR / f"storage_state_{safe}.json"
 
-    def build_operator_artifact_path(self, *parts: str) -> Path:
-        path = self.OPERATOR_ARTIFACTS_DIR
-        for part in parts:
-            path /= part
-        return path
-
-    def build_external_cache_path(self, *parts: str) -> Path:
-        path = self.EXTERNAL_CACHE_DIR
-        for part in parts:
-            path /= part
-        return path
-
     def redacted(self) -> dict[str, object]:
         payload = self.model_dump()
         for key in ("LLM_API_KEY", "POSTMARK_SERVER_TOKEN", "POSTMARK_WEBHOOK_TOKEN", "OWNER_BOOTSTRAP_TOKEN"):

@@ -22,12 +22,3 @@ _MIGRATION_NOTES: Final[tuple[MigrationNote, ...]] = (
 
 def get_schema_version_target() -> int:
     return SCHEMA_VERSION_TARGET
-
-
-def describe_migrations(current: int, target: int | None = None) -> list[str]:
-    effective_target = SCHEMA_VERSION_TARGET if target is None else target
-    return [
-        note.summary
-        for note in _MIGRATION_NOTES
-        if current < note.version <= effective_target
-    ]

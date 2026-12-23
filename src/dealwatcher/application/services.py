@@ -27,7 +27,6 @@ from dealwatcher.domain.enums import (
     HealthStatus,
     ResolutionStatus,
     TaskRunStatus,
-    ThresholdType,
     WatchTaskStatus,
 )
 from dealwatcher.infra.config import PROJECT_ROOT, Settings, settings
@@ -57,7 +56,7 @@ from dealwatcher.providers.email import (
     PostmarkEmailProvider,
     SmtpFallbackEmailProvider,
 )
-from dealwatcher.runtime_preflight import is_placeholder, load_settings_values, validate_runtime
+from dealwatcher.runtime_preflight import load_settings_values, validate_runtime
 from dealwatcher.stores import STORE_CAPABILITY_REGISTRY, STORE_REGISTRY
 from dealwatcher.stores.base_adapter import SkipParse
 
@@ -74,16 +73,12 @@ from .compare_evidence import (
     validate_compare_preview_result as validate_compare_preview_result_payload,
 )
 from .runtime_attention import (
-    attention_sort_key,
-    build_attention_guidance,
     build_backoff_until,
     build_notification_readiness_check,
     build_readiness_check,
     build_smoke_readiness_check,
     collect_attention_items,
-    build_task_attention_item,
     build_task_summary,
-    build_watch_group_attention_item,
     build_watch_group_summary,
 )
 from .runtime_notifications import (
@@ -98,8 +93,6 @@ from .runtime_watch_groups import (
     collect_watch_group_member_results,
     classify_watch_group_no_success,
     pick_watch_group_winner,
-    build_watch_group_ai_decision_explain,
-    build_watch_group_decision_explain,
     build_watch_group_detail,
 )
 from .store_onboarding import build_store_onboarding_cockpit
@@ -1617,16 +1610,6 @@ class ProductService:
     async def _build_watch_group_summary(self, session: AsyncSession, group: WatchGroup) -> dict[str, Any]:
         return await build_watch_group_summary(session, group)
 
-    async def _build_task_attention_item(self, session: AsyncSession, task: WatchTask) -> dict[str, Any]:
-        return await build_task_attention_item(session, task)
-
-    async def _build_watch_group_attention_item(
-        self,
-        session: AsyncSession,
-        group: WatchGroup,
-    ) -> dict[str, Any]:
-        return await build_watch_group_attention_item(session, group)
-
     async def _fetch_offer(self, product_url: str, store_key: str, *, zip_code: str) -> Offer | None:
         adapter_cls = STORE_REGISTRY.get(store_key)
         if adapter_cls is None:
@@ -1805,60 +1788,6 @@ class ProductService:
         if binding is None:
             return True
         return bool(binding.enabled)
-
-    def _should_notify(
-        self,
-        task: WatchTask,
-        previous_observation: PriceObservation | None,
-        observation: PriceObservation,
-        effective_price: float,
-    ) -> bool:
-        return should_notify_task(task, previous_observation, observation, effective_price)
-
-    def _should_notify_group(
-        self,
-        group: WatchGroup,
-        previous_run: WatchGroupRun | None,
-        winner: dict[str, Any],
-    ) -> bool:
-        return should_notify_group(group, previous_run, winner)
-
-    async def _dispatch_notifications(
-        self,
-        session: AsyncSession,
-        task: WatchTask,
-        run: TaskRun,
-        observation: PriceObservation,
-        effective_price: float,
-    ) -> list[DeliveryEvent]:
-        return await dispatch_task_notifications(
-            session,
-            task=task,
-            run=run,
-            observation=observation,
-            effective_price=effective_price,
-            email_provider=self.email_provider,
-            now_fn=utcnow,
-        )
-
-    async def _dispatch_group_notifications(
-        self,
-        session: AsyncSession,
-        group: WatchGroup,
-        run: WatchGroupRun,
-        winner: dict[str, Any],
-        *,
-        decision_reason: str,
-    ) -> list[DeliveryEvent]:
-        return await dispatch_group_notifications(
-            session,
-            group=group,
-            run=run,
-            winner=winner,
-            decision_reason=decision_reason,
-            email_provider=self.email_provider,
-            now_fn=utcnow,
-        )
 
     def _prepare_task_run_artifact_dir(self, task: WatchTask, run: TaskRun) -> Path:
         artifact_dir = self.settings.RUNS_DIR / "watch-tasks" / task.id / run.id
@@ -2407,19 +2336,6 @@ class ProductService:
             compare_evidence=compare_evidence,
         )
 
-    async def _build_watch_group_ai_decision_explain(
-        self,
-        *,
-        group: WatchGroup,
-        decision_explain: dict[str, Any],
-    ) -> dict[str, Any]:
-        return await build_watch_group_ai_decision_explain(
-            ai_service=self.ai_service,
-            group_explain_enabled=bool(self.settings.AI_GROUP_EXPLAIN_ENABLED),
-            group=group,
-            decision_explain=decision_explain,
-        )
-
     async def _build_recovery_ai_copilot(
         self,
         *,
@@ -2729,52 +2645,8 @@ class ProductService:
         except Exception:
             self.logger.exception("Failed to write watch group run artifact.")
 
-    async def _build_notification_readiness_check(
-        self,
-        session: AsyncSession,
-        *,
-        checked_at: str,
-    ) -> dict[str, Any]:
-        return await build_notification_readiness_check(
-            session,
-            settings=self.settings,
-            checked_at=checked_at,
-        )
-
-    def _build_smoke_readiness_check(self, *, checked_at: str) -> dict[str, Any]:
-        return build_smoke_readiness_check(
-            smoke_dir=self._get_smoke_artifact_dir(),
-            checked_at=checked_at,
-        )
-
     def _get_smoke_artifact_dir(self) -> Path:
         return SMOKE_ARTIFACTS_DIR
-
-    @staticmethod
-    def _build_readiness_check(
-        *,
-        key: str,
-        label: str,
-        severity: str,
-        status: str,
-        reason: str,
-        message: str,
-        checked_at: str,
-        detail: dict[str, Any],
-    ) -> dict[str, Any]:
-        return build_readiness_check(
-            key=key,
-            label=label,
-            severity=severity,
-            status=status,
-            reason=reason,
-            message=message,
-            checked_at=checked_at,
-            detail=detail,
-        )
-
-    def _attention_sort_key(self, item: dict[str, Any]) -> tuple[Any, ...]:
-        return attention_sort_key(item)
 
     async def _ensure_owner_preference(self, session: AsyncSession, owner: User) -> UserPreference:
         preference = await session.get(UserPreference, owner.id)
@@ -2893,21 +2765,6 @@ class ProductService:
     ) -> str:
         return build_group_decision_reason(previous_run, winner, runner_up)
 
-    def _build_watch_group_decision_explain(
-        self,
-        *,
-        group: WatchGroup,
-        latest_run: WatchGroupRun | None,
-        latest_results: list[dict[str, Any]],
-        member_map: dict[str, WatchGroupMember],
-    ) -> dict[str, Any]:
-        return build_watch_group_decision_explain(
-            group=group,
-            latest_run=latest_run,
-            latest_results=latest_results,
-            member_map=member_map,
-        )
-
     def _apply_task_success_state(self, task: WatchTask) -> None:
         task.last_run_at = utcnow()
         task.last_success_at = utcnow()
@@ -2992,25 +2849,6 @@ class ProductService:
 
     def _build_backoff_until(self, failures: int, *, failure_kind: FailureKind) -> datetime:
         return build_backoff_until(failures, failure_kind=failure_kind, now_fn=utcnow)
-
-    @staticmethod
-    def _build_attention_guidance(
-        *,
-        kind: str,
-        health_status: str,
-        manual_intervention_required: bool,
-        last_failure_kind: str | None,
-        last_error_code: str | None,
-        last_error_message: str | None,
-    ) -> tuple[str, str]:
-        return build_attention_guidance(
-            kind=kind,
-            health_status=health_status,
-            manual_intervention_required=manual_intervention_required,
-            last_failure_kind=last_failure_kind,
-            last_error_code=last_error_code,
-            last_error_message=last_error_message,
-        )
 
     @staticmethod
     def _normalize_task_zip_code(value: str | None, *, fallback: str) -> str:

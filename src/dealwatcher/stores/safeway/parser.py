@@ -154,7 +154,7 @@ class SafewayParser:
             if not availability:
                 return False
             saw_availability = True
-            if "outofstock" not in availability and not availability.endswith("/outofstock"):
+            if "outofstock" not in availability:
                 return False
         return saw_availability
 

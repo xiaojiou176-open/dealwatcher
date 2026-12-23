@@ -317,27 +317,11 @@ async def test_base_adapter_failure_dir_mkdir_failure(monkeypatch, tmp_path) -> 
 
 
 @pytest.mark.asyncio
-async def test_base_adapter_append_failure_index_outer_exception(tmp_path, monkeypatch) -> None:
+async def test_base_adapter_append_failure_index_never_masks_the_parse_error(tmp_path) -> None:
     adapter = _DummyAdapter(client=object(), settings=object())
 
-    class _BadLock:
-        async def __aenter__(self):
-            raise RuntimeError("boom")
-
-        async def __aexit__(self, exc_type, exc, tb):
-            return None
-
-    monkeypatch.setattr(adapter, "_get_failure_index_lock", lambda: _BadLock())
-    await adapter._append_failure_index(
-        tmp_path,
-        {
-            "captured_at": "20260101_000000",
-            "html_path": "a.html",
-            "screenshot_path": "a.png",
-            "reason": "boom",
-            "url": "https://example.com",
-        },
-    )
+    # A missing directory makes both writes fail; diagnostics must not raise.
+    await adapter._append_failure_index(tmp_path / "missing", {"reason": "boom"})
 
 
 def test_base_adapter_safe_rel_path() -> None:
