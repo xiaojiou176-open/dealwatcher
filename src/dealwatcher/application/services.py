@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 from uuid import UUID, uuid4
 
-from sqlalchemy import desc, or_, select
+from sqlalchemy import desc, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from dealwatcher.core.models import AnomalyReason, Offer
@@ -110,8 +110,14 @@ def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def normalize_unexpected_runtime_error(_: Exception) -> tuple[str, str]:
-    return ("unexpected_runtime_error", "unexpected_runtime_error")
+def normalize_runtime_error(exc: Exception) -> tuple[str, str]:
+    """Keeps our own error codes; anything else is masked so driver text never reaches the UI."""
+    code = str(exc) if str(exc) in {"offer_not_parsed", "store_disabled"} else "unexpected_runtime_error"
+    return (code, code)
+
+
+# A worker killed mid-run leaves its run RUNNING forever; past this age it no longer blocks new runs.
+ABANDONED_RUN_AFTER = timedelta(hours=1)
 
 
 SMOKE_ARTIFACTS_DIR = PROJECT_ROOT / ".runtime-cache" / "operator" / "smoke"
@@ -1398,34 +1404,21 @@ class ProductService:
             await session.flush()
             self._safe_write_task_run_artifact(task=task, target=target, run=run)
             return run
-        except ValueError as exc:
-            if str(exc) == "store_disabled":
-                run.status = TaskRunStatus.BLOCKED.value
-                run.error_code = "store_disabled"
-                run.error_message = "store_disabled"
-                run.finished_at = utcnow()
-                self._apply_task_failure_state(
-                    task,
-                    failure_kind=FailureKind.BLOCKED,
-                    error_code="store_disabled",
-                    error_message="store_disabled",
-                )
-                await session.flush()
-                self._safe_write_task_run_artifact(task=task, target=target, run=run)
-                return run
-            raise
         except Exception as exc:
             self.logger.exception("Watch task run failed.")
-            error_code, error_message = normalize_unexpected_runtime_error(exc)
-            run.status = TaskRunStatus.FAILED.value
+            error_code, error_message = normalize_runtime_error(exc)
+            failure_kind = {
+                "store_disabled": FailureKind.BLOCKED,
+                "offer_not_parsed": FailureKind.FETCH_FAILED,
+            }.get(error_code, FailureKind.UNEXPECTED_RUNTIME_ERROR)
+            blocked = failure_kind == FailureKind.BLOCKED
+            run.status = TaskRunStatus.BLOCKED.value if blocked else TaskRunStatus.FAILED.value
             run.error_code = error_code
             run.error_message = error_message
             run.finished_at = utcnow()
             self._apply_task_failure_state(
                 task,
-                failure_kind=FailureKind.FETCH_FAILED
-                if error_code == "offer_not_parsed"
-                else FailureKind.UNEXPECTED_RUNTIME_ERROR,
+                failure_kind=failure_kind,
                 error_code=error_code,
                 error_message=error_message,
             )
@@ -1489,7 +1482,7 @@ class ProductService:
                 ),
                 fetch_cashback_quote_for_target=self._fetch_cashback_quote_for_target,
                 is_store_binding_enabled=self._is_store_binding_enabled,
-                normalize_runtime_error=normalize_unexpected_runtime_error,
+                normalize_runtime_error=normalize_runtime_error,
                 logger=self.logger,
             )
             successful, winner, runner_up = pick_watch_group_winner(results)
@@ -1547,7 +1540,7 @@ class ProductService:
             return run
         except Exception as exc:
             self.logger.exception("Watch group run failed.")
-            error_code, error_message = normalize_unexpected_runtime_error(exc)
+            error_code, error_message = normalize_runtime_error(exc)
             run.status = TaskRunStatus.FAILED.value
             run.error_code = error_code
             run.error_message = error_message
@@ -1581,7 +1574,11 @@ class ProductService:
         results: list[dict[str, Any]] = []
         for task in due_tasks:
             async with self.session_factory() as session:
-                run = await self.run_watch_task(session, task.id, triggered_by="scheduler")
+                try:
+                    run = await self.run_watch_task(session, task.id, triggered_by="scheduler")
+                except ValueError as exc:  # e.g. a manual run is still in flight; the others must still run
+                    self.logger.warning("Skipped due watch task %s: %s", task.id, exc)
+                    continue
                 await session.commit()
                 results.append({"task_id": task.id, "run_id": run.id, "status": run.status})
         return results
@@ -1605,7 +1602,11 @@ class ProductService:
         results: list[dict[str, Any]] = []
         for group in due_groups:
             async with self.session_factory() as session:
-                run = await self.run_watch_group(session, group.id, triggered_by="scheduler")
+                try:
+                    run = await self.run_watch_group(session, group.id, triggered_by="scheduler")
+                except ValueError as exc:  # e.g. a manual run is still in flight; the others must still run
+                    self.logger.warning("Skipped due watch group %s: %s", group.id, exc)
+                    continue
                 await session.commit()
                 results.append({"group_id": group.id, "run_id": run.id, "status": run.status})
         return results
@@ -1642,7 +1643,9 @@ class ProductService:
             runs_dir=copied.RUNS_DIR,
         ) as client:
             adapter = adapter_cls(client, copied)
-            return await adapter.parse_product(product_url)
+            offer = await adapter.parse_product(product_url)
+        # A price of 0 or less is a parse failure, and would satisfy every "price below" alert.
+        return offer if offer is not None and offer.price > 0 else None
 
     async def _fetch_cashback_quote(self, task: WatchTask, target: WatchTarget) -> CashbackQuote | None:
         quote = await self._fetch_cashback_quote_for_target(target.store_key, target.product_url)
@@ -2791,24 +2794,28 @@ class ProductService:
         return preference
 
     async def _ensure_watch_task_not_running(self, session: AsyncSession, task_id: str) -> None:
-        running = await session.scalar(
-            select(TaskRun)
-            .where(TaskRun.watch_task_id == task_id, TaskRun.status == TaskRunStatus.RUNNING.value)
-            .order_by(desc(TaskRun.created_at))
-            .limit(1)
-        )
-        if running is not None:
-            raise ValueError("watch_task_already_running")
+        await self._ensure_no_live_run(session, TaskRun, TaskRun.watch_task_id == task_id, "watch_task_already_running")
 
     async def _ensure_watch_group_not_running(self, session: AsyncSession, group_id: str) -> None:
-        running = await session.scalar(
-            select(WatchGroupRun)
-            .where(WatchGroupRun.watch_group_id == group_id, WatchGroupRun.status == TaskRunStatus.RUNNING.value)
-            .order_by(desc(WatchGroupRun.created_at))
-            .limit(1)
+        await self._ensure_no_live_run(
+            session, WatchGroupRun, WatchGroupRun.watch_group_id == group_id, "watch_group_already_running"
         )
-        if running is not None:
-            raise ValueError("watch_group_already_running")
+
+    async def _ensure_no_live_run(self, session: AsyncSession, model: Any, owned: Any, error_code: str) -> None:
+        running = model.status == TaskRunStatus.RUNNING.value
+        await session.execute(
+            update(model)
+            .where(owned, running, model.started_at < utcnow() - ABANDONED_RUN_AFTER)
+            .values(
+                status=TaskRunStatus.FAILED.value,
+                error_code="run_abandoned",
+                error_message="run_abandoned",
+                finished_at=utcnow(),
+            )
+            .execution_options(synchronize_session=False)
+        )
+        if await session.scalar(select(model.id).where(owned, running).limit(1)) is not None:
+            raise ValueError(error_code)
 
     async def _fetch_cashback_quote_for_target(self, store_key: str, product_url: str) -> dict[str, Any] | None:
         if self.cashback_provider is None:

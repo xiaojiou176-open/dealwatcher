@@ -39,3 +39,18 @@ async def test_cashback_monitor_provider_parses_percent(monkeypatch) -> None:
     assert quote is not None
     assert quote.rate_type == "percent"
     assert quote.rate_value == 12.5
+
+
+@pytest.mark.asyncio
+async def test_cashback_monitor_network_error_means_no_quote(monkeypatch) -> None:
+    class _DownClient(_FakeClient):
+        async def get(self, url: str):
+            raise httpx.ConnectError("unreachable")
+
+    monkeypatch.setattr("dealwatcher.providers.cashback.cashback_monitor.httpx.AsyncClient", _DownClient)
+
+    quote = await CashbackMonitorProvider().fetch_quote(
+        CashbackQuotePayload(merchant_key="sayweee", product_url="https://www.sayweee.com/p/1")
+    )
+
+    assert quote is None

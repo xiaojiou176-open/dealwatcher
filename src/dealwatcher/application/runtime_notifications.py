@@ -78,7 +78,12 @@ async def dispatch_task_notifications(
     for rule in rules:
         latest_delivery = await session.scalar(
             select(DeliveryEvent)
-            .where(DeliveryEvent.watch_task_id == task.id, DeliveryEvent.recipient == rule.recipient_email)
+            # A failed send told the user nothing, so it must not start the cooldown.
+            .where(
+                DeliveryEvent.watch_task_id == task.id,
+                DeliveryEvent.recipient == rule.recipient_email,
+                DeliveryEvent.status != DeliveryStatus.FAILED.value,
+            )
             .order_by(desc(DeliveryEvent.created_at))
             .limit(1)
         )
@@ -143,7 +148,11 @@ async def dispatch_group_notifications(
 
     latest_delivery = await session.scalar(
         select(DeliveryEvent)
-        .where(DeliveryEvent.watch_group_id == group.id, DeliveryEvent.recipient == group.recipient_email)
+        .where(
+            DeliveryEvent.watch_group_id == group.id,
+            DeliveryEvent.recipient == group.recipient_email,
+            DeliveryEvent.status != DeliveryStatus.FAILED.value,
+        )
         .order_by(desc(DeliveryEvent.created_at))
         .limit(1)
     )

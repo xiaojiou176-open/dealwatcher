@@ -103,3 +103,17 @@ async def test_ranch99_parser_missing_payload_returns_none() -> None:
     parser = Ranch99Parser(store_id="ranch99", context=PriceContext(region="98004"))
     offer = await parser.parse(page)
     assert offer is None
+
+
+@pytest.mark.asyncio
+async def test_ranch99_parser_ignores_zero_sale_price() -> None:
+    payload = _payload().replace('"salePrice": 4.49', '"salePrice": 0')
+    page = _FakePage(
+        "https://www.99ranch.com/product-details/1615424/8899/078895126389",
+        {"script#__NEXT_DATA__": payload},
+    )
+
+    offer = await Ranch99Parser(store_id="ranch99", context=PriceContext(region="98004")).parse(page)
+
+    assert offer is not None
+    assert offer.price == 4.49
