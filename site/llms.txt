@@ -1,6 +1,6 @@
 # Dealwatcher
 
-> AI-enhanced, compare-first grocery price intelligence with compare preview, compare-aware watch groups, effective price, recovery guidance, and safe read-only MCP access.
+> AI-enhanced, compare-first grocery price intelligence with compare preview, compare-aware watch groups, price history, recovery guidance, and safe read-only MCP access.
 
 ## Primary entrypoints
 
@@ -53,7 +53,7 @@
 - Compare multiple grocery product URLs before creating a watch task or compare-aware watch group.
 - Keep compare candidates alive inside a watch group so the best current option can change over time.
 - Use optional AI-assisted explanations to explain compare evidence, watch-group decisions, and recovery guidance without replacing deterministic product truth.
-- Track listed price together with cashback-adjusted effective price and runtime health signals.
+- Track listed price and runtime health signals, with unverified cashback quotes shown for reference.
 - Review task runs, group runs, price history, and delivery events from one UI.
 - Expose compare, watch, runtime, notification, and store cockpit truth through a thin read-only MCP server.
 - Print repo-owned client starter metadata through `python -m dealwatcher.mcp client-starters --json`.
