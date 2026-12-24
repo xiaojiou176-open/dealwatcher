@@ -7,7 +7,7 @@ This file is the shortest truthful distribution ledger for Dealwatcher.
 | Surface | Exact public receipt today | Repo state now | Honest public claim |
 | --- | --- | --- | --- |
 | GitHub repo | [`github.com/xiaojiou176-open/dealwatcher`](https://github.com/xiaojiou176-open/dealwatcher) | public canonical repo under `xiaojiou176-open/dealwatcher` | live |
-| GitHub Pages | [`xiaojiou176-open.github.io/dealwatcher/`](https://xiaojiou176-open.github.io/dealwatcher/) | homepage, compare preview, proof, FAQ, builders, comparison, community | live |
+| GitHub Pages | [`xiaojiou176.codes`](https://xiaojiou176.codes/) | homepage, compare preview, proof, FAQ, builders, comparison, community | live |
 | GitHub release/tag | [`releases/latest`](https://github.com/xiaojiou176-open/dealwatcher/releases/latest) | one canonical public release `v0.1.2` | live |
 | Python package | [`pypi.org/project/dealwatcher/`](https://pypi.org/project/dealwatcher/) | `dealwatcher==1.0.1` is published on PyPI and matches the current MCP package surface | live |
 | Official MCP Registry | [`registry.modelcontextprotocol.io/v0.1/servers?search=dealwatcher`](https://registry.modelcontextprotocol.io/v0.1/servers?search=dealwatcher) | `io.github.xiaojiou176-open/dealwatcher` is published and searchable | live |

@@ -140,22 +140,22 @@ def main() -> int:
             findings.append(f"{path.relative_to(ROOT)} missing expected OG image: {asset}")
 
     robots = (SITE / "robots.txt").read_text(encoding="utf-8") if (SITE / "robots.txt").exists() else ""
-    if "Sitemap: https://xiaojiou176-open.github.io/dealwatcher/sitemap.xml" not in robots:
+    if "Sitemap: https://xiaojiou176.codes/sitemap.xml" not in robots:
         findings.append("site/robots.txt missing canonical sitemap URL")
 
     sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8") if (SITE / "sitemap.xml").exists() else ""
     for required_url in (
-        "https://xiaojiou176-open.github.io/dealwatcher/",
-        "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/quick-start.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/compare-preview.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/compare-vs-tracker.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/proof.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/use-cases.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/community.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/faq.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/feed.xml",
-        "https://xiaojiou176-open.github.io/dealwatcher/llms.txt",
+        "https://xiaojiou176.codes/",
+        "https://xiaojiou176.codes/builders.html",
+        "https://xiaojiou176.codes/quick-start.html",
+        "https://xiaojiou176.codes/compare-preview.html",
+        "https://xiaojiou176.codes/compare-vs-tracker.html",
+        "https://xiaojiou176.codes/proof.html",
+        "https://xiaojiou176.codes/use-cases.html",
+        "https://xiaojiou176.codes/community.html",
+        "https://xiaojiou176.codes/faq.html",
+        "https://xiaojiou176.codes/feed.xml",
+        "https://xiaojiou176.codes/llms.txt",
     ):
         if required_url not in sitemap:
             findings.append(f"site/sitemap.xml missing URL: {required_url}")

@@ -148,7 +148,7 @@
     "skills": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/skills/README.md",
     "substrate_phase1": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/roadmaps/dealwatcher-api-mcp-substrate-phase1.md"
   },
-  "public_builder_page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
+  "public_builder_page_url": "https://xiaojiou176.codes/builders.html",
   "client_starter_urls": {
     "claude_code": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/prompts/claude-code-starter.md",
     "codex": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/prompts/codex-starter.md",
@@ -179,8 +179,8 @@
   },
   "export_kind": "public_builder_starter_pack",
   "static_surface": "github_pages_proof",
-  "page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
-  "mirror_url": "https://xiaojiou176-open.github.io/dealwatcher/data/builder-starter-pack.json",
+  "page_url": "https://xiaojiou176.codes/builders.html",
+  "mirror_url": "https://xiaojiou176.codes/data/builder-starter-pack.json",
   "repo_distribution_artifact_urls": {
     "claude_code_bundle": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/plugins/dealwatcher-builder-pack/.claude-plugin/plugin.json",
     "codex_bundle": "https://github.com/xiaojiou176-open/dealwatcher/blob/main/plugins/dealwatcher-builder-pack/.codex-plugin/plugin.json",

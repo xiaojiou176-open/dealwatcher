@@ -18,12 +18,12 @@ SITE_LLMS = ROOT / "site" / "llms.txt"
 REQUIRED_SNIPPETS = {
     README: [
         "## Start Here",
-        "https://xiaojiou176-open.github.io/dealwatcher/compare-preview.html#sample-compare-demo",
-        "https://xiaojiou176-open.github.io/dealwatcher/quick-start.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
-        "Specialist route: [Builder Route](https://xiaojiou176-open.github.io/dealwatcher/builders.html)",
-        "https://xiaojiou176-open.github.io/dealwatcher/compare-preview.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/proof.html",
+        "https://xiaojiou176.codes/compare-preview.html#sample-compare-demo",
+        "https://xiaojiou176.codes/quick-start.html",
+        "https://xiaojiou176.codes/builders.html",
+        "Specialist route: [Builder Route](https://xiaojiou176.codes/builders.html)",
+        "https://xiaojiou176.codes/compare-preview.html",
+        "https://xiaojiou176.codes/proof.html",
         "./site/builders.html",
         "./site/llms.txt",
         "./site/data/builder-client-catalog.json",
@@ -64,11 +64,11 @@ REQUIRED_SNIPPETS = {
         "https://github.com/xiaojiou176-open/dealwatcher#roadmap",
     ],
     SITE_LLMS: [
-        "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
-        "https://xiaojiou176-open.github.io/dealwatcher/data/builder-client-catalog.json",
-        "https://xiaojiou176-open.github.io/dealwatcher/data/builder-client-starters.json",
-        "https://xiaojiou176-open.github.io/dealwatcher/data/builder-starter-pack.json",
-        "https://xiaojiou176-open.github.io/dealwatcher/data/builder-client-configs.json",
+        "https://xiaojiou176.codes/builders.html",
+        "https://xiaojiou176.codes/data/builder-client-catalog.json",
+        "https://xiaojiou176.codes/data/builder-client-starters.json",
+        "https://xiaojiou176.codes/data/builder-starter-pack.json",
+        "https://xiaojiou176.codes/data/builder-client-configs.json",
         "https://github.com/xiaojiou176-open/dealwatcher/releases/latest",
         "https://github.com/xiaojiou176-open/dealwatcher#start-here",
         "https://github.com/xiaojiou176-open/dealwatcher#roadmap",
@@ -164,9 +164,9 @@ def _assert_first_hop_targets(path: Path, findings: list[str]) -> None:
 def _assert_readme_start_here_order(text: str, findings: list[str]) -> None:
     try:
         start_here = text.index("## Start Here")
-        compare_preview = text.index("https://xiaojiou176-open.github.io/dealwatcher/compare-preview.html#sample-compare-demo", start_here)
-        quick_start = text.index("https://xiaojiou176-open.github.io/dealwatcher/quick-start.html", start_here)
-        builders = text.index("https://xiaojiou176-open.github.io/dealwatcher/builders.html", start_here)
+        compare_preview = text.index("https://xiaojiou176.codes/compare-preview.html#sample-compare-demo", start_here)
+        quick_start = text.index("https://xiaojiou176.codes/quick-start.html", start_here)
+        builders = text.index("https://xiaojiou176.codes/builders.html", start_here)
     except ValueError as exc:
         findings.append(f"README.md missing ordered Start Here route evidence: {exc}")
         return
