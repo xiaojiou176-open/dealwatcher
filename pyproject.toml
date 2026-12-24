@@ -50,7 +50,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://xiaojiou176-open.github.io/dealwatcher/"
+Homepage = "https://xiaojiou176.codes/"
 Repository = "https://github.com/xiaojiou176-open/dealwatcher"
 Documentation = "https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/README.md"
 Issues = "https://github.com/xiaojiou176-open/dealwatcher/issues"

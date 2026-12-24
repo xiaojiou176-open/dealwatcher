@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-PUBLIC_SITE_ROOT = "https://xiaojiou176-open.github.io/dealwatcher"
+PUBLIC_SITE_ROOT = "https://xiaojiou176.codes"
 PUBLIC_GITHUB_BLOB_ROOT = "https://github.com/xiaojiou176-open/dealwatcher/blob/main"
 PUBLIC_GITHUB_TREE_ROOT = "https://github.com/xiaojiou176-open/dealwatcher/tree/main"
 

@@ -4,30 +4,30 @@
 
 ## Primary entrypoints
 
-- Home: https://xiaojiou176-open.github.io/dealwatcher/
-- Compare Preview: https://xiaojiou176-open.github.io/dealwatcher/compare-preview.html
-- Quick Start: https://xiaojiou176-open.github.io/dealwatcher/quick-start.html
-- Builders: https://xiaojiou176-open.github.io/dealwatcher/builders.html
-- Comparison: https://xiaojiou176-open.github.io/dealwatcher/compare-vs-tracker.html
-- Proof: https://xiaojiou176-open.github.io/dealwatcher/proof.html
-- Community: https://xiaojiou176-open.github.io/dealwatcher/community.html
-- FAQ: https://xiaojiou176-open.github.io/dealwatcher/faq.html
-- Feed: https://xiaojiou176-open.github.io/dealwatcher/feed.xml
+- Home: https://xiaojiou176.codes/
+- Compare Preview: https://xiaojiou176.codes/compare-preview.html
+- Quick Start: https://xiaojiou176.codes/quick-start.html
+- Builders: https://xiaojiou176.codes/builders.html
+- Comparison: https://xiaojiou176.codes/compare-vs-tracker.html
+- Proof: https://xiaojiou176.codes/proof.html
+- Community: https://xiaojiou176.codes/community.html
+- FAQ: https://xiaojiou176.codes/faq.html
+- Feed: https://xiaojiou176.codes/feed.xml
 
 ## Builder entrypoints
 
 - Human path: builder pack -> phase-1 contract -> local runtime exports -> compare preview
 - Machine path mirror: builders page -> static client catalog index -> static client starters mirror -> static starter pack mirror -> static all-clients bundle mirror -> phase-1 contract -> local runtime export surfaces -> compare preview
-- Static builder client catalog: https://xiaojiou176-open.github.io/dealwatcher/data/builder-client-catalog.json
-- Static client starters mirror: https://xiaojiou176-open.github.io/dealwatcher/data/builder-client-starters.json
-- Static builder starter pack mirror: https://xiaojiou176-open.github.io/dealwatcher/data/builder-starter-pack.json
-- Static all-clients config mirror: https://xiaojiou176-open.github.io/dealwatcher/data/builder-client-configs.json
-- Repo-owned builder frontdoor: https://xiaojiou176-open.github.io/dealwatcher/builders.html
+- Static builder client catalog: https://xiaojiou176.codes/data/builder-client-catalog.json
+- Static client starters mirror: https://xiaojiou176.codes/data/builder-client-starters.json
+- Static builder starter pack mirror: https://xiaojiou176.codes/data/builder-starter-pack.json
+- Static all-clients config mirror: https://xiaojiou176.codes/data/builder-client-configs.json
+- Repo-owned builder frontdoor: https://xiaojiou176.codes/builders.html
 - Native bundle candidates for the plugin platforms that already support them: https://github.com/xiaojiou176-open/dealwatcher/tree/main/plugins/dealwatcher-builder-pack
 - Claude Code repo marketplace: https://github.com/xiaojiou176-open/dealwatcher/blob/main/.claude-plugin/marketplace.json
 - Codex repo marketplace: https://github.com/xiaojiou176-open/dealwatcher/blob/main/marketplace.json
-- Listing-prep distribution assets: https://xiaojiou176-open.github.io/dealwatcher/assets/social/social-preview-1280x640.png , https://xiaojiou176-open.github.io/dealwatcher/proof.html , https://xiaojiou176-open.github.io/dealwatcher/data/builder-client-catalog.json
-- SEO crawl surfaces for the same frontdoor: https://xiaojiou176-open.github.io/dealwatcher/llms.txt , https://xiaojiou176-open.github.io/dealwatcher/sitemap.xml , https://xiaojiou176-open.github.io/dealwatcher/feed.xml
+- Listing-prep distribution assets: https://xiaojiou176.codes/assets/social/social-preview-1280x640.png , https://xiaojiou176.codes/proof.html , https://xiaojiou176.codes/data/builder-client-catalog.json
+- SEO crawl surfaces for the same frontdoor: https://xiaojiou176.codes/llms.txt , https://xiaojiou176.codes/sitemap.xml , https://xiaojiou176.codes/feed.xml
 - API / MCP substrate contract: https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/roadmaps/dealwatcher-api-mcp-substrate-phase1.md
 - Builder starter pack: https://github.com/xiaojiou176-open/dealwatcher/tree/main/docs/integrations
 - Client config recipes: https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/config-recipes.md
@@ -45,7 +45,7 @@
 - Per-client recipes: https://github.com/xiaojiou176-open/dealwatcher/tree/main/docs/integrations/recipes
 - Wrapper examples: https://github.com/xiaojiou176-open/dealwatcher/tree/main/docs/integrations/examples
 - Builder skill pack: https://github.com/xiaojiou176-open/dealwatcher/tree/main/docs/integrations/skills
-- Product-safe first action after wiring: https://xiaojiou176-open.github.io/dealwatcher/compare-preview.html
+- Product-safe first action after wiring: https://xiaojiou176.codes/compare-preview.html
 - Official distribution reality by client: https://github.com/xiaojiou176-open/dealwatcher/blob/main/docs/integrations/README.md#official-distribution-reality-by-client
 
 ## Product shape

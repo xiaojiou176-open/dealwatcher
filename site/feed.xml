@@ -2,9 +2,9 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Dealwatcher Updates</title>
   <subtitle>Canonical release and changelog entrypoints for Dealwatcher.</subtitle>
-  <link href="https://xiaojiou176-open.github.io/dealwatcher/feed.xml" rel="self" />
-  <link href="https://xiaojiou176-open.github.io/dealwatcher/" />
-  <id>https://xiaojiou176-open.github.io/dealwatcher/feed.xml</id>
+  <link href="https://xiaojiou176.codes/feed.xml" rel="self" />
+  <link href="https://xiaojiou176.codes/" />
+  <id>https://xiaojiou176.codes/feed.xml</id>
   <updated>2026-03-25T11:02:00Z</updated>
   <author>
     <name>Dealwatcher</name>

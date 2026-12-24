@@ -43,7 +43,7 @@ This extension exists to hand the current product page into the local Dealwatche
 
 ## Support URLs
 
-- Homepage: `https://xiaojiou176-open.github.io/dealwatcher/`
+- Homepage: `https://xiaojiou176.codes/`
 - Support: `https://github.com/xiaojiou176-open/dealwatcher/blob/main/SUPPORT.md`
 - Privacy / security: `https://github.com/xiaojiou176-open/dealwatcher/blob/main/SECURITY.md`
 - Source: `https://github.com/xiaojiou176-open/dealwatcher`

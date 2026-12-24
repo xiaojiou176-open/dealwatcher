@@ -19,7 +19,7 @@ EXPECTED_OWNER_LOGIN = "xiaojiou176-open"
 EXPECTED_OWNER_TYPE = "Organization"
 EXPECTED_HTML_URL = "https://github.com/xiaojiou176-open/dealwatcher"
 EXPECTED_DESCRIPTION = "Open-source compare-first grocery price tracking with compare-aware watch groups, effective price, health, and alert history."
-EXPECTED_HOMEPAGE = "https://xiaojiou176-open.github.io/dealwatcher/"
+EXPECTED_HOMEPAGE = "https://xiaojiou176.codes/"
 EXPECTED_ORG_SECURITY_CONFIGURATION_ID = 240284
 EXPECTED_ORG_SECURITY_SETTINGS = {
     "advanced_security": "enabled",

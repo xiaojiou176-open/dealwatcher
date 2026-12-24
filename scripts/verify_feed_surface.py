@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / "site" / "feed.xml"
 ATOM_NS = {"atom": "http://www.w3.org/2005/Atom"}
-CANONICAL_SITE_URL = "https://xiaojiou176-open.github.io/dealwatcher/"
+CANONICAL_SITE_URL = "https://xiaojiou176.codes/"
 CANONICAL_FEED_URL = f"{CANONICAL_SITE_URL}feed.xml"
 REQUIRED_ENTRIES = {
     "Latest release notes": "https://github.com/xiaojiou176-open/dealwatcher/releases/latest",

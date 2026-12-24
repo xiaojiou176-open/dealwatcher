@@ -2,8 +2,8 @@
   "surface_version": "phase1",
   "export_kind": "public_builder_client_starters",
   "static_surface": "github_pages_proof",
-  "page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
-  "mirror_url": "https://xiaojiou176-open.github.io/dealwatcher/data/builder-client-starters.json",
+  "page_url": "https://xiaojiou176.codes/builders.html",
+  "mirror_url": "https://xiaojiou176.codes/data/builder-client-starters.json",
   "client_count": 5,
   "client_ids": [
     "claude-code",
@@ -73,7 +73,7 @@
         "Do not claim recommendation is available through builder or MCP surfaces."
       ],
       "page_fragment": "#client-claude-code",
-      "page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html#client-claude-code"
+      "page_url": "https://xiaojiou176.codes/builders.html#client-claude-code"
     },
     {
       "client": "codex",
@@ -128,7 +128,7 @@
         "Do not use MCP for durable writes."
       ],
       "page_fragment": "#client-codex",
-      "page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html#client-codex"
+      "page_url": "https://xiaojiou176.codes/builders.html#client-codex"
     },
     {
       "client": "openhands",
@@ -181,7 +181,7 @@
         "Do not expose recommendation as a builder feature."
       ],
       "page_fragment": "#client-openhands",
-      "page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html#client-openhands"
+      "page_url": "https://xiaojiou176.codes/builders.html#client-openhands"
     },
     {
       "client": "opencode",
@@ -234,7 +234,7 @@
         "Do not assume SDK semantics exist."
       ],
       "page_fragment": "#client-opencode",
-      "page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html#client-opencode"
+      "page_url": "https://xiaojiou176.codes/builders.html#client-opencode"
     },
     {
       "client": "openclaw",
@@ -291,7 +291,7 @@
         "Do not treat local-first proof surfaces as hosted control plane guarantees."
       ],
       "page_fragment": "#client-openclaw",
-      "page_url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html#client-openclaw"
+      "page_url": "https://xiaojiou176.codes/builders.html#client-openclaw"
     }
   ]
 }

@@ -1023,13 +1023,13 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Dealwatcher vs. 普通价格追踪器 | 先 Compare，再进入跟踪",
-        "url": "https://xiaojiou176-open.github.io/dealwatcher/compare-vs-tracker.html",
+        "url": "https://xiaojiou176.codes/compare-vs-tracker.html",
         "description": "看看 Dealwatcher 如何从 Compare Preview、compare-aware watch groups、AI 辅助解释，以及面向 Codex、Claude Code、OpenHands、OpenCode、OpenClaw 的带 proof 只读表面出发，与普通价格追踪器拉开差距。",
         "keywords": "Dealwatcher, 普通价格追踪器, compare-first, Compare Preview, compare-aware watch groups, 只读 proof surface, Claude Code, Codex, OpenHands, OpenCode, OpenClaw",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
+          "url": "https://xiaojiou176.codes/"
         },
         "about": [
           "compare-first 杂货价格情报",
@@ -1084,9 +1084,9 @@
         "name": "Dealwatcher",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web, macOS, Linux, Windows",
-        "url": "https://xiaojiou176-open.github.io/dealwatcher/",
+        "url": "https://xiaojiou176.codes/",
         "description": "以 compare-first 为核心的价格情报产品，推荐先走 Compare Preview，再看 Proof，再进入本地 Quick Start，另外保留一条专业 Builders 路线。",
-        "softwareHelp": "https://xiaojiou176-open.github.io/dealwatcher/faq.html",
+        "softwareHelp": "https://xiaojiou176.codes/faq.html",
         "keywords": "Dealwatcher, Compare Preview, Proof, Quick Start, Builders, compare-first 价格情报",
         "featureList": [
           "以 compare-first 为核心的商品 URL 验证",
@@ -1206,13 +1206,13 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Dealwatcher Compare Preview | 先 Compare，再进入跟踪",
-        "url": "https://xiaojiou176-open.github.io/dealwatcher/compare-preview.html",
+        "url": "https://xiaojiou176.codes/compare-preview.html",
         "description": "打开一个只读样例 Compare Preview，然后按你的目标选择 Quick Start、Proof 或 Builders：分别对应本地运行栈、验证链路和只读 agent 接线。",
         "keywords": "Dealwatcher Compare Preview, compare-first, 只读样例, Quick Start, Proof, Builders",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
+          "url": "https://xiaojiou176.codes/"
         },
         "about": [
           "以 compare-first 为核心的商品 URL 验证",
@@ -1344,7 +1344,7 @@
         "@type": "TechArticle",
         "headline": "Dealwatcher Proof | AI 解释、恢复指引与只读 MCP 证据",
         "name": "Dealwatcher Proof | AI 解释、恢复指引与只读 MCP 证据",
-        "url": "https://xiaojiou176-open.github.io/dealwatcher/proof.html",
+        "url": "https://xiaojiou176.codes/proof.html",
         "description": "查看 Dealwatcher 的 AI 辅助 compare 解释、面向 Claude Code、Codex、OpenHands、OpenCode 的只读 MCP/API 访问、运行命令与 recommendation 边界背后的证据。",
         "keywords": "Dealwatcher proof, 只读 MCP, Claude Code, Codex, OpenHands, OpenCode, AI 辅助解释, compare-first",
         "about": [
@@ -1356,7 +1356,7 @@
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
+          "url": "https://xiaojiou176.codes/"
         }
       },
       "statusAdapterTitle": "Live adapter 证据",
@@ -1719,7 +1719,7 @@
         "@type": "TechArticle",
         "headline": "Dealwatcher Builders | 只读 Builder 前门与 Runtime 路线",
         "name": "Dealwatcher Builders",
-        "url": "https://xiaojiou176-open.github.io/dealwatcher/builders.html",
+        "url": "https://xiaojiou176.codes/builders.html",
         "description": "通过一条诚实路线来理解 Dealwatcher 这个 local-first 的只读决策后端：先走 human path，再走 machine path，最后才进入本地 runtime export 表面。",
         "keywords": "Dealwatcher builders, read-only builder frontdoor, llms.txt, sitemap.xml, builder starter pack JSON, Codex MCP, Claude Code MCP, OpenHands MCP, OpenCode MCP, OpenClaw MCP",
         "about": [
@@ -1734,7 +1734,7 @@
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
+          "url": "https://xiaojiou176.codes/"
         }
       }
     },
@@ -1805,7 +1805,7 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Dealwatcher Use Cases",
-        "url": "https://xiaojiou176-open.github.io/dealwatcher/use-cases.html",
+        "url": "https://xiaojiou176.codes/use-cases.html",
         "description": "查看 compare-first 生鲜比较、compare-aware watch groups、价格跟踪、AI 辅助解释与运维恢复的使用场景。",
         "about": [
           "跨门店生鲜比较",
@@ -1817,7 +1817,7 @@
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
+          "url": "https://xiaojiou176.codes/"
         }
       }
     },
@@ -1947,7 +1947,7 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Dealwatcher Community",
-        "url": "https://xiaojiou176-open.github.io/dealwatcher/community.html",
+        "url": "https://xiaojiou176.codes/community.html",
         "description": "Dealwatcher 的公开入口：讨论、路线图问题、门店请求、发布更新与支持流程。",
         "about": [
           "GitHub Discussions",
@@ -1958,7 +1958,7 @@
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
+          "url": "https://xiaojiou176.codes/"
         }
       }
     },
@@ -1978,12 +1978,12 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Dealwatcher | 页面不存在",
-        "url": "https://xiaojiou176-open.github.io/dealwatcher/404.html",
+        "url": "https://xiaojiou176.codes/404.html",
         "description": "你要找的页面不存在。请改去 Dealwatcher 首页、Quick Start 或 FAQ。",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Dealwatcher",
-          "url": "https://xiaojiou176-open.github.io/dealwatcher/"
+          "url": "https://xiaojiou176.codes/"
         }
       }
     }

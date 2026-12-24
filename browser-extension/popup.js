@@ -75,7 +75,7 @@ async function init() {
   });
 
   document.getElementById("open-docs").addEventListener("click", async () => {
-    await chrome.tabs.create({ url: "https://xiaojiou176-open.github.io/dealwatcher/quick-start.html" });
+    await chrome.tabs.create({ url: "https://xiaojiou176.codes/quick-start.html" });
   });
 }
 
