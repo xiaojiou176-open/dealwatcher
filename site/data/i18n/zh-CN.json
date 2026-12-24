@@ -285,7 +285,7 @@
         "limitedUnofficial": "有限 / 非官方支持"
       },
       "fetchedSummary": "这一行已经有足够的实时 offer 证据，可以进入 watch 流程。",
-      "officialFullSummary": "这一行已经处在官方完整产品路径里。Compare intake、watch 创建、compare-aware group、recovery 和 cashback-aware 复核都可以走。",
+      "officialFullSummary": "这一行已经处在官方完整产品路径里。Compare intake、watch 创建、compare-aware group、recovery 和 返现报价复核都可以走。",
       "officialPartialSummary": "这一行属于官方部分支持门店路径。Compare intake 是真实可用的，但更广的门店能力仍然有意延后。",
       "fetchFailedSummary": "这个 URL 虽然受支持，但抓取仍然失败，所以它现在还不应该驱动长期决策。",
       "outOfStockSummary": "这个商品当前缺货，所以这行暂时没有可比较的实时报价。",
@@ -998,7 +998,7 @@
       "rowContextDealwatch": "可以继续活在 compare-aware watch groups 里",
       "rowEffectiveTitle": "到手价",
       "rowEffectiveTracker": "通常只看标价",
-      "rowEffectiveDealwatch": "返现感知的到手价属于任务闭环的一部分",
+      "rowEffectiveDealwatch": "未核实的返现报价显示在标价旁边，不从标价里扣",
       "rowRunEvidenceTitle": "运行证据",
       "rowRunEvidenceTracker": "通常不可见",
       "rowRunEvidenceDealwatch": "运行记录、价格历史、健康度和投递事件都能在 UI 中看到",
@@ -1094,7 +1094,7 @@
           "本地运行栈 quick-start 路径",
           "只读 builder 前门",
           "compare-aware watch groups",
-          "返现感知的到手价跟踪",
+          "价格跟踪，附未核实的返现报价供参考",
           "建立在确定性证据之上的 AI 辅助解释"
         ],
         "offers": {
@@ -1142,8 +1142,8 @@
       "proofSummary": "Dealwatcher 不是一个披着营销壳的产品名片。首页只负责把承诺讲短，proof 页负责承接命令、路由和验证器，证明这些话为什么可信。",
       "proofCardCompareTitle": "Compare-first 入口",
       "proofCardCompareSummary": "Compare Preview 会在你把某一项变成 watch task 或 compare-aware watch group 之前，先用规范化候选和可解释匹配理由验证跨门店 URL。",
-      "proofCardEffectiveTitle": "到手价视角",
-      "proofCardEffectiveSummary": "跟踪返现后的到手价，而不是把标价当成唯一真相面。",
+      "proofCardEffectiveTitle": "返现仅供参考",
+      "proofCardEffectiveSummary": "返现报价记为未核实，提醒和排名用的价格不会因此调低。",
       "proofCardTaskTitle": "任务与运行历史",
       "proofCardTaskSummary": "任务详情会把价格历史、运行记录、返现证据、健康状态和投递事件放在同一个面板里。",
       "proofCardLocalTitle": "Local-first 产品形态",
@@ -1185,7 +1185,14 @@
       "communityLinkStore": "建议下一个门店",
       "communityLinkStories": "Compare Preview 故事",
       "footerSummary": "Dealwatcher 是开源、local-first 的产品仓库，不是托管 SaaS。",
-      "footerCta": "给仓库点个 Star"
+      "footerCta": "给仓库点个 Star",
+      "aboutTitle": "谁在做 Dealwatcher",
+      "aboutSummary": "Dealwatcher 是一个独立开发的开源项目（MIT 许可证）。目前处于早期阶段，免费使用，还没有付费方案。",
+      "aboutStatusTitle": "目前进展",
+      "aboutStatusSummary": "Compare Preview、监控组、价格跟踪和提醒历史都在本地运行。暂时没有托管服务。",
+      "aboutGrokTitle": "用 Grok 做解释",
+      "aboutGrokSummary": "价格和胜出项由确定性代码算出。可选的解释层使用 OpenAI 兼容的对话接口，我们计划让它跑在 Grok API 上。",
+      "aboutContactTitle": "联系"
     },
     "comparePreviewPage": {
       "title": "Dealwatcher Compare Preview | 先 Compare，再进入跟踪",
@@ -1493,9 +1500,9 @@
       "questionReadonlyTitle": "Compare Preview 真的是只读吗？",
       "questionReadonlyAnswer": "是。Compare Preview 的职责就是先检查商品 URL，再决定要不要创建 watch task 或 compare-aware watch group。",
       "q5Title": "现在支持返现和通知吗？",
-      "q5Answer": "支持。runtime 已经把返现后的到手价、提醒投递历史，以及任务健康度 / 退避信号放进同一个产品闭环里。",
+      "q5Answer": "返现报价会记录并标为未核实，不从价格里扣。runtime 同时保留提醒投递历史，以及任务健康度 / 退避信号。",
       "questionCashbackTitle": "现在支持返现和通知吗？",
-      "questionCashbackAnswer": "支持。runtime 已经把返现后的到手价、提醒投递历史，以及任务健康度 / 退避信号放进同一个产品闭环里。",
+      "questionCashbackAnswer": "返现报价会记录并标为未核实，不从价格里扣。runtime 同时保留提醒投递历史，以及任务健康度 / 退避信号。",
       "q6Title": "本地最应该先打开哪一页？",
       "q6Answer": "先看 `#compare`。本地应用默认先落在这里，因为 Compare Preview 仍然是最快看懂“这个目标值不值得进 watch task，还是该继续留在 compare-aware group 里”的入口。",
       "questionFirstPageTitle": "本地最应该先打开哪一页？",
@@ -1553,7 +1560,7 @@
             "name": "现在支持返现和通知吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "支持。runtime 已经把返现后的到手价、提醒投递历史，以及任务健康度 / 退避信号放进同一个产品闭环里。"
+              "text": "返现报价会记录并标为未核实，不从价格里扣。runtime 同时保留提醒投递历史，以及任务健康度 / 退避信号。"
             }
           },
           {
@@ -1733,7 +1740,7 @@
     },
     "useCasesPage": {
       "title": "Dealwatcher Use Cases | 先 Compare，再用 AI 辅助解释进入长期跟踪",
-      "description": "查看 Dealwatcher 如何匹配跨门店生鲜比较、AI 辅助决策解释、compare-aware watch groups、恢复指引和返现感知价格跟踪。",
+      "description": "查看 Dealwatcher 如何匹配跨门店生鲜比较、AI 辅助决策解释、compare-aware watch groups、恢复指引和附返现参考的价格跟踪。",
       "eyebrow": "使用场景",
       "brandTagline": "Dealwatcher 当前最强的落点在哪里。",
       "heroTitle": "Dealwatcher 现在最适合解决什么问题",
@@ -1750,10 +1757,10 @@
       "case3Summary": "当正确答案会随时间变化时，保留多个候选，让系统持续挑出当前更优选项。",
       "cardGroupsTitle": "对比感知监控分组",
       "cardGroupsSummary": "当正确答案会随时间变化时，保留多个候选，让系统持续挑出当前更优选项。",
-      "case4Title": "返现感知的价格跟踪",
-      "case4Summary": "当到手价比标价更重要时，让这个上下文在任务详情里持续可见。",
-      "cardCashbackTitle": "返现感知的价格跟踪",
-      "cardCashbackSummary": "当到手价比标价更重要时，让这个上下文在任务详情里持续可见。",
+      "case4Title": "返现仅作参考",
+      "case4Summary": "在任务详情里查看未核实的返现报价，它不改变提醒用的价格。",
+      "cardCashbackTitle": "返现仅作参考",
+      "cardCashbackSummary": "在任务详情里查看未核实的返现报价，它不改变提醒用的价格。",
       "case5Title": "AI 辅助决策解释",
       "case5Summary": "让 AI 帮你解释 compare 证据、赢家变化和恢复指引，同时继续让确定性分数、风险说明和 task/group 真相做主。",
       "cardAiTitle": "AI 辅助决策解释",
@@ -1799,11 +1806,11 @@
         "@type": "CollectionPage",
         "name": "Dealwatcher Use Cases",
         "url": "https://xiaojiou176-open.github.io/dealwatcher/use-cases.html",
-        "description": "查看 compare-first 生鲜比较、compare-aware watch groups、返现感知跟踪、AI 辅助解释与运维恢复的使用场景。",
+        "description": "查看 compare-first 生鲜比较、compare-aware watch groups、价格跟踪、AI 辅助解释与运维恢复的使用场景。",
         "about": [
           "跨门店生鲜比较",
           "对比感知监控分组",
-          "返现感知价格跟踪",
+          "附返现参考的价格跟踪",
           "AI 辅助决策解释",
           "运维恢复与门店维护"
         ],

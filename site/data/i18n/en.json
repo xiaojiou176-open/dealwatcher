@@ -285,7 +285,7 @@
         "limitedUnofficial": "limited unofficial"
       },
       "fetchedSummary": "This row has enough live offer evidence to move into the watch flow.",
-      "officialFullSummary": "This row is on the full official product path. Compare intake, watch creation, compare-aware groups, recovery, and cashback-aware review are all available.",
+      "officialFullSummary": "This row is on the full official product path. Compare intake, watch creation, compare-aware groups, recovery, and cashback quote review are all available.",
       "officialPartialSummary": "This row is on an official partial store path. Compare intake is real, but some broader store capabilities are still intentionally deferred.",
       "fetchFailedSummary": "The URL is supported, but the fetch still failed, so this row should not drive a durable decision yet.",
       "outOfStockSummary": "The item is out of stock, so this row has no live offer to compare yet.",
@@ -998,7 +998,7 @@
       "rowContextDealwatch": "Can stay alive inside compare-aware watch groups",
       "rowEffectiveTitle": "Effective price",
       "rowEffectiveTracker": "Often listed price only",
-      "rowEffectiveDealwatch": "Cashback-aware effective price is part of the task loop",
+      "rowEffectiveDealwatch": "Unverified cashback quotes are shown beside the listed price, never subtracted from it",
       "rowRunEvidenceTitle": "Run evidence",
       "rowRunEvidenceTracker": "Often invisible",
       "rowRunEvidenceDealwatch": "Runs, price history, health, and delivery events are visible in the UI",
@@ -1094,7 +1094,7 @@
           "Local runtime quick-start path",
           "Read-only builder frontdoor",
           "Compare-aware watch groups",
-          "Cashback-aware effective price tracking",
+          "Price tracking with unverified cashback quotes shown for reference",
           "AI-assisted explanation on top of deterministic evidence"
         ],
         "offers": {
@@ -1142,8 +1142,8 @@
       "proofSummary": "Dealwatcher is not a marketing shell pretending to be a product. The homepage keeps the promise short, and the proof page carries the command, route, and verifier trail that makes the claim believable.",
       "proofCardCompareTitle": "Compare-first intake",
       "proofCardCompareSummary": "Compare Preview lets you validate cross-store URLs with normalized candidates and explainable match reasons before turning one into a watch task or compare-aware watch group.",
-      "proofCardEffectiveTitle": "Effective price awareness",
-      "proofCardEffectiveSummary": "Track cashback-adjusted price instead of treating listed price as the only truth surface.",
+      "proofCardEffectiveTitle": "Cashback shown for reference",
+      "proofCardEffectiveSummary": "Cashback quotes are recorded as unverified and never lower the price used for alerts or ranking.",
       "proofCardTaskTitle": "Task and run history",
       "proofCardTaskSummary": "Task detail exposes price history, runs, cashback evidence, health state, and delivery events in one panel.",
       "proofCardLocalTitle": "Local-first product shape",
@@ -1185,7 +1185,14 @@
       "communityLinkStore": "Suggest the next store",
       "communityLinkStories": "Compare Preview stories",
       "footerSummary": "Dealwatcher is an open-source, local-first product repository. It is not a hosted SaaS.",
-      "footerCta": "Star the repository"
+      "footerCta": "Star the repository",
+      "aboutTitle": "Who builds Dealwatcher",
+      "aboutSummary": "Dealwatcher is an independent, open-source project under the MIT license. It is early stage, free to use, and has no paid plan today.",
+      "aboutStatusTitle": "Where it stands",
+      "aboutStatusSummary": "Compare Preview, watch groups, price tracking, and alert history run locally. There is no hosted service yet.",
+      "aboutGrokTitle": "Explanations with Grok",
+      "aboutGrokSummary": "Prices and winners come from deterministic code. The optional explanation layer speaks the OpenAI-compatible chat API, and we plan to run it on the Grok API.",
+      "aboutContactTitle": "Contact"
     },
     "comparePreviewPage": {
       "title": "Dealwatcher Compare Preview | Compare First, Then Track",
@@ -1493,9 +1500,9 @@
       "questionReadonlyTitle": "Is Compare Preview read-only?",
       "questionReadonlyAnswer": "Yes. Compare Preview helps you inspect product URLs before creating a watch task or compare-aware watch group.",
       "q5Title": "Does it support cashback and notifications?",
-      "q5Answer": "Yes. The runtime includes cashback-aware effective price, alert delivery history, and task health / backoff signals.",
+      "q5Answer": "Cashback quotes are recorded and shown as unverified; they are not subtracted from prices. The runtime also keeps alert delivery history and task health / backoff signals.",
       "questionCashbackTitle": "Does it support cashback and notifications?",
-      "questionCashbackAnswer": "Yes. The runtime includes cashback-aware effective price, alert delivery history, and task health / backoff signals.",
+      "questionCashbackAnswer": "Cashback quotes are recorded and shown as unverified; they are not subtracted from prices. The runtime also keeps alert delivery history and task health / backoff signals.",
       "q6Title": "What is the best first page to open locally?",
       "q6Answer": "Start at `#compare`. The local app now opens there by default because Compare Preview is still the fastest way to understand whether the product target is worth turning into a watch task or should remain inside a compare-aware group.",
       "questionFirstPageTitle": "What is the best first page to open locally?",
@@ -1553,7 +1560,7 @@
             "name": "Does it support cashback and notifications?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The runtime includes cashback-aware effective price, alert delivery history, and task health / backoff signals."
+              "text": "Cashback quotes are recorded and shown as unverified; they are not subtracted from prices. The runtime also keeps alert delivery history and task health / backoff signals."
             }
           },
           {
@@ -1730,7 +1737,7 @@
     },
     "useCasesPage": {
       "title": "Dealwatcher Use Cases | Compare First, Then Track with AI-Assisted Explanations",
-      "description": "See how Dealwatcher fits cross-store grocery comparison, AI-assisted decision explanation, compare-aware watch groups, recovery guidance, and cashback-aware price tracking.",
+      "description": "See how Dealwatcher fits cross-store grocery comparison, AI-assisted decision explanation, compare-aware watch groups, recovery guidance, and price tracking.",
       "eyebrow": "Use Cases",
       "brandTagline": "Where Dealwatcher is strongest today.",
       "heroTitle": "Where Dealwatcher fits best right now",
@@ -1747,10 +1754,10 @@
       "case3Summary": "Keep multiple candidate URLs alive when the right answer may change over time and you still want the system to pick the best current option.",
       "cardGroupsTitle": "Compare-aware watch groups",
       "cardGroupsSummary": "Keep multiple candidate URLs alive when the right answer may change over time and you still want the system to pick the best current option.",
-      "case4Title": "Cashback-aware tracking",
-      "case4Summary": "Understand when the effective price matters more than the listed price and keep that context visible in task detail.",
-      "cardCashbackTitle": "Cashback-aware tracking",
-      "cardCashbackSummary": "Understand when the effective price matters more than the listed price and keep that context visible in task detail.",
+      "case4Title": "Cashback as a reference",
+      "case4Summary": "See unverified cashback quotes in task detail without letting them change the price used for alerts.",
+      "cardCashbackTitle": "Cashback as a reference",
+      "cardCashbackSummary": "See unverified cashback quotes in task detail without letting them change the price used for alerts.",
       "case5Title": "AI-assisted decision explanation",
       "case5Summary": "Use AI to explain compare evidence, winner changes, and recovery guidance while keeping deterministic scores, risk notes, and task/group truth primary.",
       "cardAiTitle": "AI-assisted decision explanation",
@@ -1796,11 +1803,11 @@
         "@type": "CollectionPage",
         "name": "Dealwatcher Use Cases",
         "url": "https://xiaojiou176-open.github.io/dealwatcher/use-cases.html",
-        "description": "Use-case overview for compare-first grocery comparison, compare-aware watch groups, cashback-aware tracking, AI-assisted explanation, and operator recovery.",
+        "description": "Use-case overview for compare-first grocery comparison, compare-aware watch groups, price tracking, AI-assisted explanation, and operator recovery.",
         "about": [
           "Cross-store grocery comparison",
           "Compare-aware watch groups",
-          "Cashback-aware price tracking",
+          "Price tracking with cashback reference quotes",
           "AI-assisted decision explanation",
           "Operator recovery and store maintenance"
         ],
