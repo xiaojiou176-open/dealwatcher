@@ -66,7 +66,8 @@ jobs:
           python scripts/verify_root_allowlist.py
 
   test:
-    runs-on: ubuntu-latest
+    # Playwright Chromium is not supported on Ubuntu 26.04 yet.
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
